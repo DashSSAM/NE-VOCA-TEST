@@ -392,6 +392,7 @@
       <div class="actions-row" id="startActions" style="margin-top:20px;">
         <button class="btn-gold" id="startExamBtn" onclick="startExam()" disabled>승급 시험 시작 (100문항)</button>
         <button class="btn-ghost" onclick="resetStudentData()">현재 학생 기록 초기화</button>
+        <button class="btn-ghost" onclick="adminSetTier()">원장님 단계 수정</button>
       </div>
     </div>
 
@@ -653,6 +654,34 @@
     let timeLeft = TIME_LIMIT_SEC;
     let locked = false;
     let lastPassed = false;
+
+    const ADMIN_PIN = "5019";
+
+    function adminSetTier() {
+      if (!currentStudent) {
+        alert("먼저 학생 이름을 불러와 주세요.");
+        return;
+      }
+      const pin = prompt("원장님 비밀번호를 입력하세요.");
+      if (pin !== ADMIN_PIN) {
+        alert("비밀번호가 일치하지 않습니다.");
+        return;
+      }
+      const nextTier = prompt(
+        `${currentStudent} 학생의 단계를 입력하세요 (0:노예, 1:시민, 2:기사, 3:귀족, 4:왕, 5:종결자)`
+      );
+      if (nextTier === null) return;
+      const idx = parseInt(nextTier, 10);
+      if (Number.isNaN(idx) || idx < 0 || idx >= TIERS.length) {
+        alert("0부터 5 사이의 숫자만 입력하세요.");
+        return;
+      }
+      currentTier = idx;
+      localStorage.setItem(getStorageKey(currentStudent), String(currentTier));
+      updateHUD();
+      renderTiers();
+      showToast(`${currentStudent} 학생 단계가 [${TIERS[currentTier].name}]로 변경되었습니다.`);
+    }
 
     function getStorageKey(name) {
       return "etc_voca_tier_" + name.trim();
