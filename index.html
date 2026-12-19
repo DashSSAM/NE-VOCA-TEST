@@ -391,7 +391,6 @@
 
       <div class="actions-row" id="startActions" style="margin-top:20px;">
         <button class="btn-gold" id="startExamBtn" onclick="startExam()" disabled>승급 시험 시작 (100문항)</button>
-        <button class="btn-ghost" onclick="startSampleExam()">빠른 체험 (10문항)</button>
         <button class="btn-ghost" onclick="resetStudentData()">현재 학생 기록 초기화</button>
       </div>
     </div>
@@ -749,16 +748,6 @@
         return;
       }
       beginQuiz(100);
-    }
-
-    function startSampleExam() {
-      if (!currentStudent) {
-        currentStudent = "체험학생";
-        currentTier = 0;
-        updateHUD();
-        renderTiers();
-      }
-      beginQuiz(10);
     }
 
     function beginQuiz(count) {
