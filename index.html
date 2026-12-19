@@ -952,7 +952,7 @@
       const wrongSummary = wrongList.length
         ? wrongList.map(w => `${w.word}(${w.meaning})`).join(", ")
         : "없음";
-      const text = `${today}	${currentStudent}	${TIERS[currentTier].name}	${correctCount}/${total}	${status}	오답: ${wrongSummary}`;
+      const text = `${today}\t${currentStudent}\t${TIERS[currentTier].name}\t${correctCount}/${total}\t${status}\t오답: ${wrongSummary}`;
       navigator.clipboard.writeText(text).then(() => {
         showToast("노션/엑셀용 결과가 복사되었습니다!");
       }).catch(() => {
