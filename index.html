@@ -456,7 +456,7 @@
       <div class="day-test-box">
         <h3>📅 Day TEST (자유 구간 테스트)</h3>
         <p>원하는 Day 구간을 설정하세요 (예: Day 1 ~ Day 5, Day 9 ~ Day 17).<br>
-          Day 60 이후 단어는 <strong>Extra Day</strong>로 표시되며, 최종 승급 테스트(5단계)에 포함됩니다.<br>
+          Day 60 이후 단어는 <strong>Extra Day</strong>로 표시되며, 구간별 테스트(Day TEST / Extra Day TEST)에서만 출제되고 최종 승급 테스트(5단계)에서는 제외됩니다.<br>
           선택한 Day별로 <strong>균등 비율</strong>로 랜덤 출제되며, 최대 100문항(100단어 미만이면 해당 구간 100% 출제)입니다.</p>
         <div class="day-range-row">
           <span>Day</span>
@@ -621,8 +621,8 @@
         range: "ALL CLEAR",
         dayStart: 49,
         dayEnd: 60,
-        ratioText: "Extra 75% + 4단계 10% + 3단계 10% + 2단계 5%",
-        mix: { 5: 75, 4: 10, 3: 10, 2: 5 },
+        ratioText: "4단계 55% + 3단계 30% + 2단계 15% (Extra 제외)",
+        mix: { 4: 55, 3: 30, 2: 15 },
         color: "#f43f5e",
         svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="46" fill="#4c0519" stroke="#fbbf24" stroke-width="5"/>
@@ -884,18 +884,20 @@
           : Math.round(totalCount * (pct / 100));
         plannedCount += need;
 
-        // 5단계(종결자)는 Extra Day(tier 5) 풀을 우선 사용하고, 부족 시 4단계로 fallback
-        let pool = WORD_BANK.filter(w => w.tier === tNum);
-        if (tNum === 5 && pool.length === 0) {
-          pool = WORD_BANK.filter(w => w.tier === 4);
+        // 레벨별 테스트(최종 5단계 포함)에서는 Extra Day(Day 60 이후) 단어를 제외
+        const nonExtraBank = WORD_BANK.filter(w => !w.isExtra && w.day <= 60);
+        let pool = nonExtraBank.filter(w => w.tier === tNum);
+        if (pool.length === 0) {
+          pool = nonExtraBank.filter(w => w.tier === 4);
         }
         selected.push(...sampleUniquePrioritized(pool, need, usedWords, recentSet));
       });
 
-      // 2차: 특정 구간 단어 부족으로 아직 totalCount가 안 찼다면, 인접 레벨의 미출제 단어로 보충 (중복 0%)
+      // 2차: 특정 구간 단어 부족으로 아직 totalCount가 안 찼다면, Extra 제외 인접 레벨의 미출제 단어로 보충 (중복 0%)
       if (selected.length < totalCount) {
         const remaining = totalCount - selected.length;
-        const fallbackPool = WORD_BANK.slice().sort((a, b) => {
+        const nonExtraBank = WORD_BANK.filter(w => !w.isExtra && w.day <= 60);
+        const fallbackPool = nonExtraBank.slice().sort((a, b) => {
           const da = Math.abs(a.tier - Math.min(targetTier, 4));
           const db = Math.abs(b.tier - Math.min(targetTier, 4));
           return da - db;
@@ -905,7 +907,8 @@
 
       const finalItems = shuffle(selected);
       saveRecentWords(currentStudent, finalItems);
-      return finalItems.map(item => makeQuestionObj(item, WORD_BANK));
+      const nonExtraBankFinal = WORD_BANK.filter(w => !w.isExtra && w.day <= 60);
+      return finalItems.map(item => makeQuestionObj(item, nonExtraBankFinal));
     }
 
     // 자유 Day 구간 테스트 출제 (Day별 균등 배분, 중복 0% 보장, 최대 100문항, 100단어 미만 시 해당 구간 100% 출제)
