@@ -882,45 +882,82 @@
       };
     }
 
-    function sampleWithRepeat(pool, count) {
-      const result = [];
-      if (!pool.length) return result;
-      let bag = shuffle(pool);
-      for (let i = 0; i < count; i++) {
-        if (bag.length === 0) bag = shuffle(pool);
-        result.push(bag.pop());
-      }
-      return result;
+    function getLastWordsKey(name) {
+      return "etc_voca_last_words_" + (name || "guest").trim();
     }
 
-    // 레벨별 누적 비율 출제 (총 100문항)
+    function getRecentWordsSet(name) {
+      try {
+        const raw = localStorage.getItem(getLastWordsKey(name));
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveRecentWords(name, questions) {
+      try {
+        const words = questions.map(q => q.word);
+        localStorage.setItem(getLastWordsKey(name), JSON.stringify(words));
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    // 중복 없이 뽑되, 직전 시험에 나왔던 단어는 후순위로 미루기
+    function sampleUniquePrioritized(pool, count, usedWords, recentSet) {
+      const available = pool.filter(w => !usedWords.has(w.word));
+      const fresh = shuffle(available.filter(w => !recentSet.has(w.word)));
+      const seen = shuffle(available.filter(w => recentSet.has(w.word)));
+      const ordered = fresh.concat(seen);
+      const picked = ordered.slice(0, count);
+      picked.forEach(w => usedWords.add(w.word));
+      return picked;
+    }
+
+    // 레벨별 누적 비율 출제 (중복 0% 보장 + 직전 시험 단어 후순위 + 부족 시 인접 레벨 보충)
     function buildLevelQuestions(targetTier, totalCount) {
       const tierInfo = TIERS[targetTier] || TIERS[0];
       const mix = tierInfo.mix;
+      const usedWords = new Set();
+      const recentSet = getRecentWordsSet(currentStudent);
       const selected = [];
       const entries = Object.entries(mix);
-      let usedCount = 0;
+      let plannedCount = 0;
 
+      // 1차: 레벨별 지정 비율에 따라 중복 없이 추출
       entries.forEach(([tKey, pct], idx) => {
         const tNum = parseInt(tKey, 10);
         const need = (idx === entries.length - 1)
-          ? (totalCount - usedCount)
+          ? (totalCount - plannedCount)
           : Math.round(totalCount * (pct / 100));
-        usedCount += need;
+        plannedCount += need;
 
         // 5단계(종결자)는 4단계 풀(고난도)을 현재 구간 풀로 사용
         const poolTier = (tNum === 5) ? 4 : tNum;
-        let pool = WORD_BANK.filter(w => w.tier === poolTier);
-        if (pool.length === 0) pool = WORD_BANK;
-
-        selected.push(...sampleWithRepeat(pool, need));
+        const pool = WORD_BANK.filter(w => w.tier === poolTier);
+        selected.push(...sampleUniquePrioritized(pool, need, usedWords, recentSet));
       });
 
+      // 2차: 특정 구간 단어 부족으로 아직 totalCount가 안 찼다면, 인접 레벨의 미출제 단어로 보충 (중복 0%)
+      if (selected.length < totalCount) {
+        const remaining = totalCount - selected.length;
+        const fallbackPool = WORD_BANK.slice().sort((a, b) => {
+          const da = Math.abs(a.tier - Math.min(targetTier, 4));
+          const db = Math.abs(b.tier - Math.min(targetTier, 4));
+          return da - db;
+        });
+        selected.push(...sampleUniquePrioritized(fallbackPool, remaining, usedWords, recentSet));
+      }
+
       const finalItems = shuffle(selected);
+      saveRecentWords(currentStudent, finalItems);
       return finalItems.map(item => makeQuestionObj(item, WORD_BANK));
     }
 
-    // 자유 Day 구간 테스트 출제 (Day별 균등 배분, 최대 100문항, 100단어 미만 시 해당 구간 100% 출제)
+    // 자유 Day 구간 테스트 출제 (Day별 균등 배분, 중복 0% 보장, 최대 100문항, 100단어 미만 시 해당 구간 100% 출제)
     function buildDayQuestions(startDay, endDay, maxCount) {
       const days = [];
       for (let d = startDay; d <= endDay; d++) days.push(d);
@@ -928,12 +965,18 @@
       const rangeWords = WORD_BANK.filter(w => w.day >= startDay && w.day <= endDay);
       if (rangeWords.length === 0) return [];
 
-      // 선택한 구간의 단어가 100개 미만이면 중복 없이 100% 출제
+      const recentSet = getRecentWordsSet(currentStudent);
+
+      // 선택한 구간의 단어가 100개 이하이면 중복 없이 100% 출제 (직전 시험 단어 후순위)
       if (rangeWords.length <= maxCount) {
-        return shuffle(rangeWords).map(item => makeQuestionObj(item, rangeWords));
+        const usedWords = new Set();
+        const picked = sampleUniquePrioritized(rangeWords, rangeWords.length, usedWords, recentSet);
+        saveRecentWords(currentStudent, picked);
+        return shuffle(picked).map(item => makeQuestionObj(item, rangeWords));
       }
 
-      // 선택한 구간의 단어가 100개 초과이면 Day별 균등 비율(100% / Day수)로 랜덤 배분
+      // 선택한 구간의 단어가 100개 초과이면 Day별 균등 비율(100% / Day수)로 중복 없이 랜덤 배분
+      const usedWords = new Set();
       const perDayBase = Math.floor(maxCount / days.length);
       let remainder = maxCount % days.length;
       const selected = [];
@@ -943,17 +986,19 @@
         const quota = perDayBase + (remainder > 0 ? 1 : 0);
         if (remainder > 0) remainder--;
         if (dayPool.length > 0 && quota > 0) {
-          selected.push(...sampleWithRepeat(dayPool, Math.min(quota, dayPool.length)));
+          selected.push(...sampleUniquePrioritized(dayPool, quota, usedWords, recentSet));
         }
       });
 
-      // 혹시 일부 Day에 단어가 적어 총 100개가 안 찼다면 나머지 구간에서 보충
+      // 일부 Day에 단어가 적어 총 100개가 안 찼다면 같은 구간 내 미출제 단어로 보충
       if (selected.length < maxCount) {
         const remaining = maxCount - selected.length;
-        selected.push(...sampleWithRepeat(rangeWords, remaining));
+        selected.push(...sampleUniquePrioritized(rangeWords, remaining, usedWords, recentSet));
       }
 
-      return shuffle(selected.slice(0, maxCount)).map(item => makeQuestionObj(item, rangeWords));
+      const finalItems = shuffle(selected.slice(0, maxCount));
+      saveRecentWords(currentStudent, finalItems);
+      return finalItems.map(item => makeQuestionObj(item, rangeWords));
     }
 
     function startExam() {
