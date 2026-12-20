@@ -105,7 +105,7 @@
       align-items: center;
       justify-content: center;
     }
-    input[type="text"] {
+    input[type="text"], input[type="number"] {
       background: #0f172a;
       border: 1px solid var(--border);
       color: var(--text);
@@ -114,8 +114,12 @@
       font-size: 15px;
       outline: none;
     }
-    input[type="text"]:focus {
+    input[type="text"]:focus, input[type="number"]:focus {
       border-color: var(--accent);
+    }
+    input[type="number"] {
+      width: 90px;
+      text-align: center;
     }
 
     button {
@@ -128,21 +132,27 @@
       transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
     }
     button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary {
       background: var(--accent);
       color: #082f49;
     }
-    .btn-primary:hover { background: #7dd3fc; }
+    .btn-primary:hover:not(:disabled) { background: #7dd3fc; }
     .btn-gold {
       background: var(--gold);
       color: #1c1917;
     }
-    .btn-gold:hover { background: #fbbf24; }
+    .btn-gold:hover:not(:disabled) { background: #fbbf24; }
+    .btn-green {
+      background: var(--green);
+      color: #052e16;
+    }
+    .btn-green:hover:not(:disabled) { background: #4ade80; }
     .btn-ghost {
       background: var(--panel-light);
       color: var(--text);
     }
-    .btn-ghost:hover { opacity: 0.9; }
+    .btn-ghost:hover:not(:disabled) { opacity: 0.9; }
 
     /* 계급 카드 그리드 */
     .tier-grid {
@@ -182,6 +192,12 @@
       color: var(--muted);
       margin-top: 4px;
     }
+    .tier-ratio {
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
     .tier-badge {
       display: inline-block;
       margin-top: 6px;
@@ -194,6 +210,33 @@
     .tier-card.active .tier-badge { background: var(--gold); color: #1c1917; font-weight: 800; }
     .tier-card.cleared .tier-badge { background: var(--green); color: #052e16; font-weight: 800; }
 
+    /* Day TEST 패널 */
+    .day-test-box {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #0f172a;
+      border: 1px dashed var(--accent);
+      text-align: center;
+    }
+    .day-test-box h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--accent);
+    }
+    .day-test-box p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .day-range-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
     /* 시험 영역 */
     .hidden { display: none !important; }
     .quiz-top {
@@ -205,6 +248,10 @@
       color: var(--muted);
       gap: 10px;
       flex-wrap: wrap;
+    }
+    .wrong-pill {
+      color: #fca5a5;
+      font-weight: 800;
     }
     .timer-wrap {
       margin-bottom: 18px;
@@ -241,6 +288,12 @@
       border-radius: 14px;
       border: 1px solid var(--border);
       margin-bottom: 16px;
+    }
+    .q-meta {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
     }
     .q-word {
       font-size: 38px;
@@ -298,6 +351,10 @@
     .result-banner.pass {
       border-color: var(--gold);
       background: radial-gradient(circle at top, rgba(245, 158, 11, 0.18), #0f172a 70%);
+    }
+    .result-banner.fail {
+      border-color: var(--red);
+      background: radial-gradient(circle at top, rgba(239, 68, 68, 0.15), #0f172a 70%);
     }
     .result-banner svg {
       width: 112px;
@@ -377,7 +434,7 @@
   <div class="container">
     <div class="header-title">
       <h1>영어종결센터 능률VOCA 어원편 5단계 승급 테스트</h1>
-      <p>문항당 제한시간 10초 · 자동 넘김 · 오답 영어/뜻 직접 복습 · 단계별 엠블럼 승급</p>
+      <p>문항당 10초 · 레벨 테스트 3개 오답 시 즉시 탈락 · 단계별 누적 비율 출제 · 자유 Day TEST</p>
     </div>
 
     <!-- 시작/대시보드 카드 -->
@@ -390,17 +447,32 @@
       <div class="tier-grid" id="tierGrid"></div>
 
       <div class="actions-row" id="startActions" style="margin-top:20px;">
-        <button class="btn-gold" id="startExamBtn" onclick="startExam()" disabled>승급 시험 시작 (100문항)</button>
+        <button class="btn-gold" id="startExamBtn" onclick="startExam()" disabled>승급 시험 시작 (100문항 · 3오답 탈락)</button>
         <button class="btn-ghost" onclick="resetStudentData()">현재 학생 기록 초기화</button>
         <button class="btn-ghost" onclick="adminSetTier()">원장님 단계 수정</button>
+      </div>
+
+      <!-- 자유 Day 구간 테스트 -->
+      <div class="day-test-box">
+        <h3>📅 Day TEST (자유 구간 테스트)</h3>
+        <p>원하는 Day 구간을 설정하세요 (예: Day 1 ~ Day 5, Day 9 ~ Day 17).<br>
+          선택한 Day별로 <strong>균등 비율</strong>로 랜덤 출제되며, 최대 100문항(100단어 미만이면 해당 구간 100% 출제)입니다.</p>
+        <div class="day-range-row">
+          <span>Day</span>
+          <input type="number" id="dayStartInput" min="1" max="60" value="1" />
+          <span>~</span>
+          <span>Day</span>
+          <input type="number" id="dayEndInput" min="1" max="60" value="5" />
+          <button class="btn-green" onclick="startDayTest()">Day TEST 시작</button>
+        </div>
       </div>
     </div>
 
     <!-- 퀴즈 카드 -->
     <div class="card hidden" id="quizCard">
       <div class="quiz-top">
-        <span id="quizProgress">문제 1 / 10</span>
-        <span id="quizScore">정답 0 · 오답 0</span>
+        <span id="quizProgress">문제 1 / 100</span>
+        <span id="quizScore">정답 0 · <span class="wrong-pill">오답 0 / 3</span></span>
         <span id="quizTierLabel">단계: 노예</span>
       </div>
 
@@ -415,6 +487,7 @@
       </div>
 
       <div class="question-box">
+        <div class="q-meta" id="qMeta">Day 1</div>
         <div class="q-word" id="qWord">predict</div>
         <div class="q-hint" id="qHint">알맞은 뜻을 10초 안에 선택하세요</div>
       </div>
@@ -460,13 +533,16 @@
   <div class="toast" id="toast">복사되었습니다!</div>
 
   <script>
-    // 6단계 계급 정보 & 학생 흥미 유발 SVG 엠블럼
+    // 6단계 계급 정보 & 레벨별 출제 비율 (합계 100%)
     const TIERS = [
       {
         id: 0,
         name: "노예",
         range: "Day 1 ~ 12",
-        passRate: 0.98,
+        dayStart: 1,
+        dayEnd: 12,
+        ratioText: "0단계 100%",
+        mix: { 0: 100 },
         color: "#94a3b8",
         svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="46" fill="#1e293b" stroke="#94a3b8" stroke-width="5"/>
@@ -480,7 +556,10 @@
         id: 1,
         name: "시민",
         range: "Day 13 ~ 24",
-        passRate: 0.98,
+        dayStart: 13,
+        dayEnd: 24,
+        ratioText: "현재 80% + 0단계 20%",
+        mix: { 1: 80, 0: 20 },
         color: "#38bdf8",
         svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="46" fill="#0c4a6e" stroke="#38bdf8" stroke-width="5"/>
@@ -493,7 +572,10 @@
         id: 2,
         name: "기사",
         range: "Day 25 ~ 36",
-        passRate: 0.98,
+        dayStart: 25,
+        dayEnd: 36,
+        ratioText: "현재 80% + 1단계 10% + 0단계 10%",
+        mix: { 2: 80, 1: 10, 0: 10 },
         color: "#22c55e",
         svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="46" fill="#064e3b" stroke="#22c55e" stroke-width="5"/>
@@ -505,7 +587,10 @@
         id: 3,
         name: "귀족",
         range: "Day 37 ~ 48",
-        passRate: 0.98,
+        dayStart: 37,
+        dayEnd: 48,
+        ratioText: "현재 80% + 2단계 10% + 1단계 5% + 0단계 5%",
+        mix: { 3: 80, 2: 10, 1: 5, 0: 5 },
         color: "#a855f7",
         svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="46" fill="#3b0764" stroke="#c084fc" stroke-width="5"/>
@@ -517,7 +602,10 @@
         id: 4,
         name: "왕",
         range: "Day 49 ~ 60",
-        passRate: 0.98,
+        dayStart: 49,
+        dayEnd: 60,
+        ratioText: "현재 80% + 3단계 10% + 2단계 5% + 1단계 5%",
+        mix: { 4: 80, 3: 10, 2: 5, 1: 5 },
         color: "#f59e0b",
         svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="46" fill="#451a03" stroke="#f59e0b" stroke-width="5"/>
@@ -529,7 +617,10 @@
         id: 5,
         name: "종결자",
         range: "ALL CLEAR",
-        passRate: 0.98,
+        dayStart: 49,
+        dayEnd: 60,
+        ratioText: "현재 75% + 4단계 10% + 3단계 10% + 2단계 5%",
+        mix: { 5: 75, 4: 10, 3: 10, 2: 5 },
         color: "#f43f5e",
         svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="46" fill="#4c0519" stroke="#fbbf24" stroke-width="5"/>
@@ -539,8 +630,8 @@
       }
     ];
 
-    // 능률VOCA 어원편 기본 내장 단어 샘플 (원하시는 전체 단어 배열로 교체 가능)
-    const WORD_BANK = [
+    // 능률VOCA 어원편 기본 내장 단어 샘플 (day, tier 태그 포함 — 원하시는 전체 단어 배열로 교체 가능)
+    const RAW_WORD_BANK = [
       { word: "predict", meaning: "예측하다" },
       { word: "progress", meaning: "진보, 발전" },
       { word: "project", meaning: "계획, 투영하다" },
@@ -643,9 +734,28 @@
       { word: "symphony", meaning: "교향곡" }
     ];
 
+    // 각 단어에 day(1~60) 및 tier(0~5) 자동 매핑 (직접 day/tier가 있는 단어는 그대로 유지)
+    const WORD_BANK = RAW_WORD_BANK.map((item, idx) => {
+      const day = item.day ? item.day : (idx % 60) + 1;
+      let tier = item.tier;
+      if (tier === undefined) {
+        if (day <= 12) tier = 0;
+        else if (day <= 24) tier = 1;
+        else if (day <= 36) tier = 2;
+        else if (day <= 48) tier = 3;
+        else tier = 4;
+      }
+      return { word: item.word, meaning: item.meaning, day, tier };
+    });
+
     const TIME_LIMIT_SEC = 10;
+    const MAX_WRONG_LEVEL_TEST = 3; // 레벨별 3개 틀릴 시 즉시 탈락
+    const ADMIN_PIN = "5019";
+
     let currentStudent = "";
     let currentTier = 0;
+    let quizMode = "level"; // "level" | "day"
+    let dayRangeLabel = "";
     let quizQuestions = [];
     let currentIndex = 0;
     let correctCount = 0;
@@ -654,8 +764,7 @@
     let timeLeft = TIME_LIMIT_SEC;
     let locked = false;
     let lastPassed = false;
-
-    const ADMIN_PIN = "5019";
+    let failedByThreeWrongs = false;
 
     function adminSetTier() {
       if (!currentStudent) {
@@ -715,6 +824,7 @@
             ${t.svg}
             <div class="tier-name" style="color:${t.color}">${t.name}</div>
             <div class="tier-range">${t.range}</div>
+            <div class="tier-ratio">${t.ratioText}</div>
             <div class="tier-badge">${statusText}</div>
           </div>
         `;
@@ -758,17 +868,92 @@
       return copy;
     }
 
-    function buildQuestions(count) {
-      const pool = shuffle(WORD_BANK);
-      const selected = [];
+    function makeQuestionObj(item, distractorPool) {
+      const candidates = distractorPool.filter(w => w.word !== item.word);
+      const source = candidates.length >= 3 ? candidates : WORD_BANK.filter(w => w.word !== item.word);
+      const distractors = shuffle(source).slice(0, 3).map(w => w.meaning);
+      const options = shuffle([item.meaning, ...distractors]);
+      return {
+        word: item.word,
+        meaning: item.meaning,
+        day: item.day,
+        tier: item.tier,
+        options
+      };
+    }
+
+    function sampleWithRepeat(pool, count) {
+      const result = [];
+      if (!pool.length) return result;
+      let bag = shuffle(pool);
       for (let i = 0; i < count; i++) {
-        selected.push(pool[i % pool.length]);
+        if (bag.length === 0) bag = shuffle(pool);
+        result.push(bag.pop());
       }
-      return selected.map(item => {
-        const distractors = shuffle(WORD_BANK.filter(w => w.word !== item.word)).slice(0, 3).map(w => w.meaning);
-        const options = shuffle([item.meaning, ...distractors]);
-        return { word: item.word, meaning: item.meaning, options };
+      return result;
+    }
+
+    // 레벨별 누적 비율 출제 (총 100문항)
+    function buildLevelQuestions(targetTier, totalCount) {
+      const tierInfo = TIERS[targetTier] || TIERS[0];
+      const mix = tierInfo.mix;
+      const selected = [];
+      const entries = Object.entries(mix);
+      let usedCount = 0;
+
+      entries.forEach(([tKey, pct], idx) => {
+        const tNum = parseInt(tKey, 10);
+        const need = (idx === entries.length - 1)
+          ? (totalCount - usedCount)
+          : Math.round(totalCount * (pct / 100));
+        usedCount += need;
+
+        // 5단계(종결자)는 4단계 풀(고난도)을 현재 구간 풀로 사용
+        const poolTier = (tNum === 5) ? 4 : tNum;
+        let pool = WORD_BANK.filter(w => w.tier === poolTier);
+        if (pool.length === 0) pool = WORD_BANK;
+
+        selected.push(...sampleWithRepeat(pool, need));
       });
+
+      const finalItems = shuffle(selected);
+      return finalItems.map(item => makeQuestionObj(item, WORD_BANK));
+    }
+
+    // 자유 Day 구간 테스트 출제 (Day별 균등 배분, 최대 100문항, 100단어 미만 시 해당 구간 100% 출제)
+    function buildDayQuestions(startDay, endDay, maxCount) {
+      const days = [];
+      for (let d = startDay; d <= endDay; d++) days.push(d);
+
+      const rangeWords = WORD_BANK.filter(w => w.day >= startDay && w.day <= endDay);
+      if (rangeWords.length === 0) return [];
+
+      // 선택한 구간의 단어가 100개 미만이면 중복 없이 100% 출제
+      if (rangeWords.length <= maxCount) {
+        return shuffle(rangeWords).map(item => makeQuestionObj(item, rangeWords));
+      }
+
+      // 선택한 구간의 단어가 100개 초과이면 Day별 균등 비율(100% / Day수)로 랜덤 배분
+      const perDayBase = Math.floor(maxCount / days.length);
+      let remainder = maxCount % days.length;
+      const selected = [];
+
+      shuffle(days).forEach(day => {
+        const dayPool = WORD_BANK.filter(w => w.day === day);
+        const quota = perDayBase + (remainder > 0 ? 1 : 0);
+        if (remainder > 0) remainder--;
+        if (dayPool.length > 0 && quota > 0) {
+          selected.push(...sampleWithRepeat(dayPool, Math.min(quota, dayPool.length)));
+        }
+      });
+
+      // 혹시 일부 Day에 단어가 적어 총 100개가 안 찼다면 나머지 구간에서 보충
+      if (selected.length < maxCount) {
+        const remaining = maxCount - selected.length;
+        selected.push(...sampleWithRepeat(rangeWords, remaining));
+      }
+
+      return shuffle(selected.slice(0, maxCount)).map(item => makeQuestionObj(item, rangeWords));
     }
 
     function startExam() {
@@ -776,15 +961,41 @@
         alert("학생 이름을 먼저 입력하고 불러오기 해주세요.");
         return;
       }
-      beginQuiz(100);
+      quizMode = "level";
+      dayRangeLabel = "";
+      quizQuestions = buildLevelQuestions(currentTier, 100);
+      beginQuiz();
     }
 
-    function beginQuiz(count) {
-      quizQuestions = buildQuestions(count);
+    function startDayTest() {
+      const startVal = parseInt(document.getElementById("dayStartInput").value, 10);
+      const endVal = parseInt(document.getElementById("dayEndInput").value, 10);
+      if (Number.isNaN(startVal) || Number.isNaN(endVal) || startVal < 1 || endVal > 60 || startVal > endVal) {
+        alert("Day 구간을 올바르게 입력해 주세요. (1 ~ 60, 시작 Day ≤ 끝 Day)");
+        return;
+      }
+      const questions = buildDayQuestions(startVal, endVal, 100);
+      if (questions.length === 0) {
+        alert("선택한 Day 구간에 등록된 단어가 없습니다.");
+        return;
+      }
+      if (!currentStudent) {
+        const nameInput = document.getElementById("studentNameInput").value.trim();
+        currentStudent = nameInput || "게스트";
+        updateHUD();
+      }
+      quizMode = "day";
+      dayRangeLabel = `Day ${startVal} ~ Day ${endVal}`;
+      quizQuestions = questions;
+      beginQuiz();
+    }
+
+    function beginQuiz() {
       currentIndex = 0;
       correctCount = 0;
       wrongList = [];
       lastPassed = false;
+      failedByThreeWrongs = false;
       document.getElementById("homeCard").classList.add("hidden");
       document.getElementById("resultCard").classList.add("hidden");
       document.getElementById("quizCard").classList.remove("hidden");
@@ -833,8 +1044,14 @@
       locked = false;
       const q = quizQuestions[currentIndex];
       document.getElementById("quizProgress").textContent = `문제 ${currentIndex + 1} / ${quizQuestions.length}`;
-      document.getElementById("quizScore").textContent = `정답 ${correctCount} · 오답 ${wrongList.length}`;
-      document.getElementById("quizTierLabel").textContent = `단계: ${TIERS[currentTier].name}`;
+      if (quizMode === "level") {
+        document.getElementById("quizScore").innerHTML = `정답 ${correctCount} · <span class="wrong-pill">오답 ${wrongList.length} / ${MAX_WRONG_LEVEL_TEST}</span>`;
+        document.getElementById("quizTierLabel").textContent = `단계: ${TIERS[currentTier].name}`;
+      } else {
+        document.getElementById("quizScore").innerHTML = `정답 ${correctCount} · <span class="wrong-pill">오답 ${wrongList.length}</span>`;
+        document.getElementById("quizTierLabel").textContent = `Day TEST (${dayRangeLabel})`;
+      }
+      document.getElementById("qMeta").textContent = `Day ${q.day}`;
       document.getElementById("qWord").textContent = q.word;
       document.getElementById("qHint").textContent = "알맞은 뜻을 10초 안에 선택하세요 (초과 시 자동 오답 처리)";
 
@@ -844,6 +1061,15 @@
       `).join("");
 
       startTimer();
+    }
+
+    function checkInstantFail() {
+      if (quizMode === "level" && wrongList.length >= MAX_WRONG_LEVEL_TEST) {
+        failedByThreeWrongs = true;
+        finishQuiz();
+        return true;
+      }
+      return false;
     }
 
     function selectAnswer(idx) {
@@ -863,10 +1089,12 @@
         correctCount++;
       } else {
         btns[idx].classList.add("wrong");
-        wrongList.push({ word: q.word, meaning: q.meaning, reason: "오답" });
+        wrongList.push({ word: q.word, meaning: q.meaning, day: q.day, reason: "오답" });
       }
 
-      setTimeout(goNext, 450);
+      setTimeout(() => {
+        if (!checkInstantFail()) goNext();
+      }, 450);
     }
 
     function handleTimeout() {
@@ -878,9 +1106,11 @@
         b.disabled = true;
         if (q.options[i] === q.meaning) b.classList.add("correct");
       });
-      wrongList.push({ word: q.word, meaning: q.meaning, reason: "시간초과" });
-      document.getElementById("qHint").textContent = "⏰ 시간 초과! 다음 문제로 넘어갑니다.";
-      setTimeout(goNext, 400);
+      wrongList.push({ word: q.word, meaning: q.meaning, day: q.day, reason: "시간초과" });
+      document.getElementById("qHint").textContent = "⏰ 시간 초과! 오답 처리됩니다.";
+      setTimeout(() => {
+        if (!checkInstantFail()) goNext();
+      }, 400);
     }
 
     function goNext() {
@@ -898,36 +1128,48 @@
       document.getElementById("resultCard").classList.remove("hidden");
 
       const total = quizQuestions.length;
-      const passNeed = Math.ceil(total * 0.98);
-      const passed = correctCount >= passNeed;
-      lastPassed = passed;
-
       const banner = document.getElementById("resultBanner");
       const badgeSvg = document.getElementById("resultBadgeSvg");
       const title = document.getElementById("resultTitle");
       const scoreText = document.getElementById("resultScoreText");
       const sub = document.getElementById("resultSub");
 
-      let displayTierIdx = currentTier;
-      if (passed) {
-        banner.classList.add("pass");
-        if (currentTier < TIERS.length - 1) {
-          currentTier++;
-          displayTierIdx = currentTier;
-          localStorage.setItem(getStorageKey(currentStudent), String(currentTier));
-        }
-        title.textContent = `🎉 통과했습니다! [${TIERS[displayTierIdx].name}] 달성!`;
-        sub.textContent = `합격 기준(${passNeed}개 이상)을 달성했습니다. 축하합니다!`;
-      } else {
-        banner.classList.remove("pass");
-        title.textContent = "아쉽지만 불합격입니다. 오답을 복습하세요!";
-        sub.textContent = `합격 기준: ${passNeed}개 이상 (현재 ${correctCount}개)`;
-      }
+      banner.classList.remove("pass", "fail");
 
-      badgeSvg.innerHTML = TIERS[displayTierIdx].svg;
-      scoreText.textContent = `${correctCount} / ${total}`;
-      updateHUD();
-      renderTiers();
+      if (quizMode === "day") {
+        // Day TEST 결과 화면
+        lastPassed = true;
+        banner.classList.add("pass");
+        badgeSvg.innerHTML = TIERS[currentTier].svg;
+        title.textContent = `📅 Day TEST 완료! (${dayRangeLabel})`;
+        scoreText.textContent = `${correctCount} / ${total}`;
+        sub.textContent = `오답 ${wrongList.length}개 · 아래에서 틀린 단어를 직접 복습하세요.`;
+      } else {
+        // 레벨 테스트 결과 화면 (3개 오답 시 즉시 탈락)
+        const passed = !failedByThreeWrongs && wrongList.length < MAX_WRONG_LEVEL_TEST;
+        lastPassed = passed;
+        let displayTierIdx = currentTier;
+
+        if (passed) {
+          banner.classList.add("pass");
+          if (currentTier < TIERS.length - 1) {
+            currentTier++;
+            displayTierIdx = currentTier;
+            localStorage.setItem(getStorageKey(currentStudent), String(currentTier));
+          }
+          title.textContent = `🎉 통과했습니다! [${TIERS[displayTierIdx].name}] 달성!`;
+          sub.textContent = `오답 ${wrongList.length}개로 합격 기준(2개 이하)을 통과했습니다!`;
+        } else {
+          banner.classList.add("fail");
+          title.textContent = "❌ 3개 오답으로 즉시 탈락했습니다!";
+          sub.textContent = `진행 위치: ${currentIndex + 1} / ${total}문항 (오답 3개 누적 시 자동 종료)`;
+        }
+
+        badgeSvg.innerHTML = TIERS[displayTierIdx].svg;
+        scoreText.textContent = `${correctCount} / ${total}`;
+        updateHUD();
+        renderTiers();
+      }
 
       const reviewSec = document.getElementById("wrongReviewSection");
       const tbody = document.getElementById("wrongTableBody");
@@ -937,7 +1179,7 @@
         reviewSec.classList.remove("hidden");
         tbody.innerHTML = wrongList.map((w, i) => `
           <tr>
-            <td><strong>${w.word}</strong><br><span style="font-size:11px;color:#f87171;">${w.reason}</span></td>
+            <td><strong>${w.word}</strong><br><span style="font-size:11px;color:#f87171;">Day ${w.day} · ${w.reason}</span></td>
             <td>${w.meaning}</td>
             <td><input type="text" class="wrong-input" id="eng_${i}" data-ans="${w.word}" placeholder="영어 입력" /></td>
             <td><input type="text" class="wrong-input" id="kor_${i}" data-ans="${w.meaning}" placeholder="뜻 입력" /></td>
@@ -966,11 +1208,12 @@
     function copyReport() {
       const today = new Date().toISOString().slice(0, 10);
       const total = quizQuestions.length;
-      const status = lastPassed ? "통과" : "재시험";
+      const modeText = quizMode === "day" ? `DayTEST(${dayRangeLabel})` : TIERS[currentTier].name;
+      const status = quizMode === "day" ? "완료" : (lastPassed ? "통과" : "탈락(3오답)");
       const wrongSummary = wrongList.length
         ? wrongList.map(w => `${w.word}(${w.meaning})`).join(", ")
         : "없음";
-      const text = `${today}\t${currentStudent}\t${TIERS[currentTier].name}\t${correctCount}/${total}\t${status}\t오답: ${wrongSummary}`;
+      const text = `${today}\t${currentStudent}\t${modeText}\t${correctCount}/${total}\t${status}\t오답: ${wrongSummary}`;
       navigator.clipboard.writeText(text).then(() => {
         showToast("노션/엑셀용 결과가 복사되었습니다!");
       }).catch(() => {
