@@ -908,32 +908,43 @@
       return finalItems.map(item => makeQuestionObj(item, nonExtraBankFinal));
     }
 
-    // 자유 Day 구간 테스트 출제 (Day별 균등 배분, 중복 0% 보장, 최대 100문항, 100단어 미만 시 해당 구간 100% 출제)
+    // 자유 Day 구간 테스트 출제 (Day별 구간 정확히 구분 + 100문항 미만 시 전체 출제)
     function buildDayQuestions(startDay, endDay, maxCount) {
       const days = [];
       for (let d = startDay; d <= endDay; d++) days.push(d);
 
-      const rangeWords = WORD_BANK.filter(w => w.day >= startDay && w.day <= endDay);
+      // 1. Extra Day(Day 60 초과) 제외하고 정확히 startDay ~ endDay 구간만 필터링
+      const rawRangeWords = WORD_BANK.filter(
+        w => !w.isExtra && w.day <= 60 && w.day >= startDay && w.day <= endDay
+      );
+
+      // 2. 같은 단어가 중복 등록되어 있을 수 있으므로 구간 내 고유 단어 기준으로 정리
+      const uniqueMap = new Map();
+      for (const item of rawRangeWords) {
+        if (!uniqueMap.has(item.word)) {
+          uniqueMap.set(item.word, item);
+        }
+      }
+      const rangeWords = Array.from(uniqueMap.values());
       if (rangeWords.length === 0) return [];
 
       const recentSet = getRecentWordsSet(currentStudent);
 
-      // 선택한 구간의 단어가 100개 이하이면 중복 없이 100% 출제 (직전 시험 단어 후순위)
+      // 3. 선택한 구간의 전체 문제가 100개 이하(미만 포함)이면 중복 없이 100% 전체 출제
       if (rangeWords.length <= maxCount) {
-        const usedWords = new Set();
-        const picked = sampleUniquePrioritized(rangeWords, rangeWords.length, usedWords, recentSet);
+        const picked = shuffle(rangeWords);
         saveRecentWords(currentStudent, picked);
-        return shuffle(picked).map(item => makeQuestionObj(item, rangeWords));
+        return picked.map(item => makeQuestionObj(item, rangeWords));
       }
 
-      // 선택한 구간의 단어가 100개 초과이면 Day별 균등 비율(100% / Day수)로 중복 없이 랜덤 배분
+      // 4. 100개 초과이면 Day별 균등 비율로 중복 없이 배분
       const usedWords = new Set();
       const perDayBase = Math.floor(maxCount / days.length);
       let remainder = maxCount % days.length;
       const selected = [];
 
       shuffle(days).forEach(day => {
-        const dayPool = WORD_BANK.filter(w => w.day === day);
+        const dayPool = rangeWords.filter(w => w.day === day);
         const quota = perDayBase + (remainder > 0 ? 1 : 0);
         if (remainder > 0) remainder--;
         if (dayPool.length > 0 && quota > 0) {
