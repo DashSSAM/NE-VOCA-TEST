@@ -134,7 +134,7 @@
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
 
     .home-hero {
@@ -194,28 +194,12 @@
       box-shadow: 0 6px 18px rgba(198, 161, 91, 0.14);
     }
 
-    .grade-btn.active:hover,
-    .grade-btn.active.selected,
-    .grade-btn.active:focus-visible {
+    .grade-btn.active:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-hover);
       background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%);
       color: #fff;
       border-color: var(--navy);
-      outline: 2px solid var(--gold);
-      outline-offset: 2px;
-    }
-
-    .grade-btn.active.selected .grade-badge,
-    .grade-btn.active:focus-visible .grade-badge {
-      background: rgba(229, 203, 148, 0.2);
-      color: var(--gold-light);
-      border-color: rgba(229, 203, 148, 0.45);
-    }
-
-    .grade-btn.active.selected .grade-sub,
-    .grade-btn.active:focus-visible .grade-sub {
-      color: rgba(255, 255, 255, 0.82);
     }
 
     .grade-btn.active:hover .grade-badge {
@@ -929,7 +913,7 @@
       </div>
 
       <div class="grade-grid">
-        <button id="btn-m1-test" type="button" class="grade-btn active" aria-pressed="false">
+        <button class="grade-btn active" onclick="openMiddle1()">
           <div class="grade-badge">OPEN</div>
           <div class="grade-title">중1 TEST</div>
           <div class="grade-sub">실전 문법 완성 평가</div>
@@ -1048,9 +1032,7 @@
   {
     "category": "be동사",
     "lesson": "Lesson 1",
-    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?
-
-______ is funny and smart.",
+    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?\n\n______ is funny and smart.",
     "options": [
       "① He",
       "② She",
@@ -1064,11 +1046,7 @@ ______ is funny and smart.",
   {
     "category": "be동사",
     "lesson": "Lesson 1",
-    "q": "다음 빈칸에 들어갈 말이 알맞게 짝지어진 것은?
-
-• I ______ tall.
-• My sister ______ thirteen.
-• We ______ hungry now.",
+    "q": "다음 빈칸에 들어갈 말이 알맞게 짝지어진 것은?\n\n• I ______ tall.\n• My sister ______ thirteen.\n• We ______ hungry now.",
     "options": [
       "① are - is - is",
       "② am - is - are",
@@ -1138,10 +1116,7 @@ ______ is funny and smart.",
   {
     "category": "be동사",
     "lesson": "Lesson 1",
-    "q": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은?
-
-A: Was Suji late for school?
-B: ________ She always gets up early.",
+    "q": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은?\n\nA: Was Suji late for school?\nB: ________ She always gets up early.",
     "options": [
       "① Yes, she was.",
       "② Yes, she wasn't.",
@@ -1155,10 +1130,7 @@ B: ________ She always gets up early.",
   {
     "category": "be동사",
     "lesson": "Lesson 1",
-    "q": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은?
-
-A: Are you in the movie club?
-B: ________ I'm in the cooking club.",
+    "q": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은?\n\nA: Are you in the movie club?\nB: ________ I'm in the cooking club.",
     "options": [
       "① Yes, I am.",
       "② Yes, I was.",
@@ -1172,9 +1144,7 @@ B: ________ I'm in the cooking club.",
   {
     "category": "be동사",
     "lesson": "Lesson 1",
-    "q": "다음 글의 빈칸 (A), (B)에 들어갈 말이 차례대로 알맞게 짝지어진 것은?
-
-He (A)______ a middle school student. He is a high school student. He is very tall, but I (B)______ tall.",
+    "q": "다음 글의 빈칸 (A), (B)에 들어갈 말이 차례대로 알맞게 짝지어진 것은?\n\nHe (A)______ a middle school student. He is a high school student. He is very tall, but I (B)______ tall.",
     "options": [
       "① not is - not am",
       "② are not - is not",
@@ -1216,13 +1186,7 @@ He (A)______ a middle school student. He is a high school student. He is very ta
   {
     "category": "be동사",
     "lesson": "Lesson 1",
-    "q": "다음 중 어법상 옳은 문장의 개수는?
-
-• He is my English teacher.
-• You are so kind.
-• My friend and I am in the same class.
-• This's my book.
-• This is my sister, Sumi.",
+    "q": "다음 중 어법상 옳은 문장의 개수는?\n\n• He is my English teacher.\n• You are so kind.\n• My friend and I am in the same class.\n• This's my book.\n• This is my sister, Sumi.",
     "options": [
       "① 1개",
       "② 2개",
@@ -1250,10 +1214,7 @@ He (A)______ a middle school student. He is a high school student. He is very ta
   {
     "category": "일반동사",
     "lesson": "Lesson 1",
-    "q": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은?
-
-A: Do you cook dinner?
-B: ________ I cook lunch.",
+    "q": "다음 대화의 빈칸에 들어갈 말로 알맞은 것은?\n\nA: Do you cook dinner?\nB: ________ I cook lunch.",
     "options": [
       "① Yes, I do.",
       "② Yes, you do.",
@@ -1267,10 +1228,7 @@ B: ________ I cook lunch.",
   {
     "category": "일반동사",
     "lesson": "Lesson 1",
-    "q": "다음 대화의 의미가 통하도록 괄호 안의 단어를 알맞게 배열한 것은?
-
-A: (do / get up / you / when) in the morning?
-B: I get up at 6:30.",
+    "q": "다음 대화의 의미가 통하도록 괄호 안의 단어를 알맞게 배열한 것은?\n\nA: (do / get up / you / when) in the morning?\nB: I get up at 6:30.",
     "options": [
       "① Do when you get up",
       "② Do you when get up",
@@ -1368,13 +1326,7 @@ B: I get up at 6:30.",
   {
     "category": "일반동사",
     "lesson": "Lesson 1",
-    "q": "다음 중 어법상 옳은 문장의 개수는?
-
-• I play badminton every day.
-• I play not soccer on Sundays.
-• Does you like strawberries?
-• I read the TV guide from cover to cover.
-• Do they watch too much TV?",
+    "q": "다음 중 어법상 옳은 문장의 개수는?\n\n• I play badminton every day.\n• I play not soccer on Sundays.\n• Does you like strawberries?\n• I read the TV guide from cover to cover.\n• Do they watch too much TV?",
     "options": [
       "① 1개",
       "② 2개",
@@ -1402,9 +1354,7 @@ B: I get up at 6:30.",
   {
     "category": "현재진행형",
     "lesson": "Lesson 2",
-    "q": "다음 문장의 밑줄 친 부분과 의미가 같은 것은?
-
-I'm going to write a letter to Jack.",
+    "q": "다음 문장의 밑줄 친 부분과 의미가 같은 것은?\n\nI'm going to write a letter to Jack.",
     "options": [
       "① can",
       "② will",
@@ -1425,9 +1375,7 @@ I'm going to write a letter to Jack.",
   {
     "category": "현재진행형",
     "lesson": "Lesson 2",
-    "q": "다음 문장의 빈칸에 들어갈 수 없는 것은?
-
-What is ______ doing?",
+    "q": "다음 문장의 빈칸에 들어갈 수 없는 것은?\n\nWhat is ______ doing?",
     "options": [
       "① his brother",
       "② Cathy",
@@ -1504,10 +1452,7 @@ What is ______ doing?",
   {
     "category": "현재진행형",
     "lesson": "Lesson 2",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-A: ____________
-B: No, I'm not playing the violin. I'm reading a book.",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\nA: ____________\nB: No, I'm not playing the violin. I'm reading a book.",
     "options": [
       "① Are you playing the violin?",
       "② Do you play the violin?",
@@ -1521,9 +1466,7 @@ B: No, I'm not playing the violin. I'm reading a book.",
   {
     "category": "현재진행형",
     "lesson": "Lesson 2",
-    "q": "다음 물음에 대한 대답으로 알맞은 것은?
-
-Q: What is Minsu doing?",
+    "q": "다음 물음에 대한 대답으로 알맞은 것은?\n\nQ: What is Minsu doing?",
     "options": [
       "① He is a pilot.",
       "② He always does his best.",
@@ -1551,9 +1494,7 @@ Q: What is Minsu doing?",
   {
     "category": "현재진행형",
     "lesson": "Lesson 2",
-    "q": "다음 질문에 대한 응답으로 알맞지 않은 것은?
-
-What are you doing?",
+    "q": "다음 질문에 대한 응답으로 알맞지 않은 것은?\n\nWhat are you doing?",
     "options": [
       "① I'm eating ice cream.",
       "② I'm having a cute sister.",
@@ -1567,9 +1508,7 @@ What are you doing?",
   {
     "category": "조동사 (can, will)",
     "lesson": "Lesson 2",
-    "q": "다음 중 빈칸에 들어갈 말로 어색한 것은?
-
-Andy can ____________.",
+    "q": "다음 중 빈칸에 들어갈 말로 어색한 것은?\n\nAndy can ____________.",
     "options": [
       "① clean his room",
       "② play the guitar",
@@ -1583,9 +1522,7 @@ Andy can ____________.",
   {
     "category": "조동사 (can, will)",
     "lesson": "Lesson 2",
-    "q": "다음 문장의 밑줄 친 부분과 다른 의미로 쓰인 것은?
-
-Can you play the violin?",
+    "q": "다음 문장의 밑줄 친 부분과 다른 의미로 쓰인 것은?\n\nCan you play the violin?",
     "options": [
       "① Can I speak to Mr. Han?",
       "② All of us can play the drums.",
@@ -1620,9 +1557,7 @@ Can you play the violin?",
   {
     "category": "조동사 (can, will)",
     "lesson": "Lesson 2",
-    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?
-
-I will go to the cinema ________.",
+    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?\n\nI will go to the cinema ________.",
     "options": [
       "① today",
       "② on the weekend",
@@ -1636,9 +1571,7 @@ I will go to the cinema ________.",
   {
     "category": "조동사 (can, will)",
     "lesson": "Lesson 2",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-I will ____________.",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\nI will ____________.",
     "options": [
       "① be not a scientist",
       "② plays computer games",
@@ -1652,9 +1585,7 @@ I will ____________.",
   {
     "category": "조동사 (can, will)",
     "lesson": "Lesson 2",
-    "q": "다음 우리말을 영어로 바르게 옮긴 것은?
-
-그녀는 내일 테니스를 치지 않을 것이다.",
+    "q": "다음 우리말을 영어로 바르게 옮긴 것은?\n\n그녀는 내일 테니스를 치지 않을 것이다.",
     "options": [
       "① She won't play tennis tomorrow.",
       "② She want to play tennis tomorrow.",
@@ -1738,9 +1669,7 @@ I will ____________.",
   {
     "category": "동사의 과거형",
     "lesson": "Lesson 3",
-    "q": "다음 동사를 과거형 변화의 규칙 여부에 따라 알맞게 분류한 것은?
-
-listen, drink, sit, show, cut, leave, stop",
+    "q": "다음 동사를 과거형 변화의 규칙 여부에 따라 알맞게 분류한 것은?\n\nlisten, drink, sit, show, cut, leave, stop",
     "options": [
       "① 불규칙: drink, sit, cut, leave / 규칙: listen, show, stop",
       "② 불규칙: drink, sit, leave / 규칙: listen, show, stop, cut",
@@ -1754,9 +1683,7 @@ listen, drink, sit, show, cut, leave, stop",
   {
     "category": "동사의 과거형",
     "lesson": "Lesson 3",
-    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?
-
-Sally won first prize in the contest ________.",
+    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?\n\nSally won first prize in the contest ________.",
     "options": [
       "① yesterday",
       "② last month",
@@ -1770,10 +1697,7 @@ Sally won first prize in the contest ________.",
   {
     "category": "동사의 과거형",
     "lesson": "Lesson 3",
-    "q": "다음 대화의 빈칸에 들어갈 말로 알맞지 않은 것은?
-
-A: What did your sister do during summer vacation?
-B: ________________________",
+    "q": "다음 대화의 빈칸에 들어갈 말로 알맞지 않은 것은?\n\nA: What did your sister do during summer vacation?\nB: ________________________",
     "options": [
       "① She went to an English camp.",
       "② She visits my grandparents.",
@@ -1787,9 +1711,7 @@ B: ________________________",
   {
     "category": "동사의 과거형",
     "lesson": "Lesson 3",
-    "q": "다음 우리말을 바르게 영작한 것은?
-
-너는 오늘 아침에 학교에서 Suji를 만났니?",
+    "q": "다음 우리말을 바르게 영작한 것은?\n\n너는 오늘 아침에 학교에서 Suji를 만났니?",
     "options": [
       "① Did you met Suji at school this morning?",
       "② Do you meet Suji at school this morning?",
@@ -1845,13 +1767,7 @@ B: ________________________",
   {
     "category": "동사의 과거형",
     "lesson": "Lesson 3",
-    "q": "다음 중 어법상 옳은 문장끼리 알맞게 짝지어진 것은?
-
-(A) Did they excited about the news?
-(B) He said he will be here at 8 o'clock.
-(C) How did you get ready for the school marathon?
-(D) Bill cuts the paper into small pieces at that time.
-(E) She stayed at home all day and listened to music.",
+    "q": "다음 중 어법상 옳은 문장끼리 알맞게 짝지어진 것은?\n\n(A) Did they excited about the news?\n(B) He said he will be here at 8 o'clock.\n(C) How did you get ready for the school marathon?\n(D) Bill cuts the paper into small pieces at that time.\n(E) She stayed at home all day and listened to music.",
     "options": [
       "① (A), (B)",
       "② (A), (C)",
@@ -1865,13 +1781,7 @@ B: ________________________",
   {
     "category": "동사의 과거형",
     "lesson": "Lesson 3",
-    "q": "다음 글에서 어법상 어색한 문장은?
-
-① Rabbit and Turtle had a race.
-② Rabbit run fast.
-③ Rabbit stopped running and slept.
-④ Turtle passed sleeping Rabbit.
-⑤ Turtle won the race.",
+    "q": "다음 글에서 어법상 어색한 문장은?\n\n① Rabbit and Turtle had a race.\n② Rabbit run fast.\n③ Rabbit stopped running and slept.\n④ Turtle passed sleeping Rabbit.\n⑤ Turtle won the race.",
     "options": [
       "①",
       "②",
@@ -1885,9 +1795,7 @@ B: ________________________",
   {
     "category": "명령문",
     "lesson": "Lesson 3",
-    "q": "다음 우리말과 같도록 빈칸에 알맞은 것은?
-
-________ shy. (부끄러워하지 마시오.)",
+    "q": "다음 우리말과 같도록 빈칸에 알맞은 것은?\n\n________ shy. (부끄러워하지 마시오.)",
     "options": [
       "① Do",
       "② Don't",
@@ -1901,10 +1809,7 @@ ________ shy. (부끄러워하지 마시오.)",
   {
     "category": "명령문",
     "lesson": "Lesson 3",
-    "q": "다음 두 명령문의 빈칸에 들어갈 말이 바르게 짝지어진 것은?
-
-• ________ quiet in the library.
-• ________ run in the classroom.",
+    "q": "다음 두 명령문의 빈칸에 들어갈 말이 바르게 짝지어진 것은?\n\n• ________ quiet in the library.\n• ________ run in the classroom.",
     "options": [
       "① Be - Don't",
       "② Do - Don't",
@@ -2023,13 +1928,7 @@ ________ shy. (부끄러워하지 마시오.)",
   {
     "category": "명령문",
     "lesson": "Lesson 3",
-    "q": "다음 중 어법상 올바른 문장의 개수는?
-
-• Be honest to your friends.
-• Don't be late for school.
-• Doesn't worry about him too much.
-• Please is nice to your friends.
-• Ask not me any questions.",
+    "q": "다음 중 어법상 올바른 문장의 개수는?\n\n• Be honest to your friends.\n• Don't be late for school.\n• Doesn't worry about him too much.\n• Please is nice to your friends.\n• Ask not me any questions.",
     "options": [
       "① 1개",
       "② 2개",
@@ -2043,9 +1942,7 @@ ________ shy. (부끄러워하지 마시오.)",
   {
     "category": "동명사",
     "lesson": "Lesson 4",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-________ pictures is fun for them.",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\n________ pictures is fun for them.",
     "options": [
       "① Taking",
       "② Taked",
@@ -2059,9 +1956,7 @@ ________ pictures is fun for them.",
   {
     "category": "동명사",
     "lesson": "Lesson 4",
-    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?
-
-Did you ________ cleaning your rooms?",
+    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?\n\nDid you ________ cleaning your rooms?",
     "options": [
       "① hope",
       "② enjoy",
@@ -2075,10 +1970,7 @@ Did you ________ cleaning your rooms?",
   {
     "category": "동명사",
     "lesson": "Lesson 4",
-    "q": "다음 빈칸에 공통으로 들어갈 알맞은 말은?
-
-• Thanks for ________ me.
-• ________ other people is natural.",
+    "q": "다음 빈칸에 공통으로 들어갈 알맞은 말은?\n\n• Thanks for ________ me.\n• ________ other people is natural.",
     "options": [
       "① help",
       "② helping",
@@ -2092,9 +1984,7 @@ Did you ________ cleaning your rooms?",
   {
     "category": "동명사",
     "lesson": "Lesson 4",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-John enjoys ________ pictures with his friends.",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\nJohn enjoys ________ pictures with his friends.",
     "options": [
       "① to take",
       "② took",
@@ -2206,9 +2096,7 @@ John enjoys ________ pictures with his friends.",
   {
     "category": "be going to (미래)",
     "lesson": "Lesson 4",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-What is ________ going to do this weekend?",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\nWhat is ________ going to do this weekend?",
     "options": [
       "① his sister",
       "② they",
@@ -2222,9 +2110,7 @@ What is ________ going to do this weekend?",
   {
     "category": "be going to (미래)",
     "lesson": "Lesson 4",
-    "q": "다음 빈칸에 들어갈 말로 어색한 것은?
-
-Mina and I are going to the concert ________. Now I am very excited.",
+    "q": "다음 빈칸에 들어갈 말로 어색한 것은?\n\nMina and I are going to the concert ________. Now I am very excited.",
     "options": [
       "① tomorrow",
       "② this afternoon",
@@ -2238,10 +2124,7 @@ Mina and I are going to the concert ________. Now I am very excited.",
   {
     "category": "be going to (미래)",
     "lesson": "Lesson 4",
-    "q": "다음 문장의 빈칸에 공통으로 들어갈 말로 알맞은 것은?
-
-• He is ________ to go to China tomorrow.
-• Where are you ________ now?",
+    "q": "다음 문장의 빈칸에 공통으로 들어갈 말로 알맞은 것은?\n\n• He is ________ to go to China tomorrow.\n• Where are you ________ now?",
     "options": [
       "① going",
       "② doing",
@@ -2367,9 +2250,7 @@ Mina and I are going to the concert ________. Now I am very excited.",
   {
     "category": "비교급",
     "lesson": "Lesson 5",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-The elephant is ________ than the mouse.",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\nThe elephant is ________ than the mouse.",
     "options": [
       "① big",
       "② biger",
@@ -2411,10 +2292,7 @@ The elephant is ________ than the mouse.",
   {
     "category": "비교급",
     "lesson": "Lesson 5",
-    "q": "다음 빈칸에 공통으로 들어갈 말로 알맞은 것은?
-
-A: Which do you like ________, pizza or chicken?
-B: I like chicken ________.",
+    "q": "다음 빈칸에 공통으로 들어갈 말로 알맞은 것은?\n\nA: Which do you like ________, pizza or chicken?\nB: I like chicken ________.",
     "options": [
       "① well",
       "② good",
@@ -2617,9 +2495,7 @@ B: I like chicken ________.",
   {
     "category": "최상급",
     "lesson": "Lesson 5",
-    "q": "다음 우리말을 바르게 영작한 것은?
-
-그녀는 세계에서 가장 유명한 가수들 중 하나이다.",
+    "q": "다음 우리말을 바르게 영작한 것은?\n\n그녀는 세계에서 가장 유명한 가수들 중 하나이다.",
     "options": [
       "① She is the most famous singer in the world.",
       "② She is the most famous singers of the world.",
@@ -2703,9 +2579,7 @@ B: I like chicken ________.",
   {
     "category": "There is/are",
     "lesson": "Lesson 5",
-    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?
-
-There are ________ in the living room.",
+    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?\n\nThere are ________ in the living room.",
     "options": [
       "① two pencils",
       "② many books",
@@ -2719,10 +2593,7 @@ There are ________ in the living room.",
   {
     "category": "There is/are",
     "lesson": "Lesson 5",
-    "q": "다음 질문에 대한 응답으로 알맞은 것은?
-
-A: Is there a TV set in the living room?
-B: ________________",
+    "q": "다음 질문에 대한 응답으로 알맞은 것은?\n\nA: Is there a TV set in the living room?\nB: ________________",
     "options": [
       "① Yes, it is.",
       "② Yes, there is.",
@@ -2736,10 +2607,7 @@ B: ________________",
   {
     "category": "There is/are",
     "lesson": "Lesson 5",
-    "q": "다음 질문에 대한 응답으로 알맞은 것은?
-
-A: Are there some pictures in your room?
-B: ________________",
+    "q": "다음 질문에 대한 응답으로 알맞은 것은?\n\nA: Are there some pictures in your room?\nB: ________________",
     "options": [
       "① Yes, they are.",
       "② No, they aren't.",
@@ -2753,11 +2621,7 @@ B: ________________",
   {
     "category": "There is/are",
     "lesson": "Lesson 5",
-    "q": "다음 중 빈칸에 들어갈 말이 차례대로 나열된 것은?
-
-• There ______ a supermarket.
-• There ______ two schools.
-• There ______ three bookstores.",
+    "q": "다음 중 빈칸에 들어갈 말이 차례대로 나열된 것은?\n\n• There ______ a supermarket.\n• There ______ two schools.\n• There ______ three bookstores.",
     "options": [
       "① is - are - are",
       "② are - is - is",
@@ -2862,9 +2726,7 @@ B: ________________",
   {
     "category": "to부정사 (명사적 용법)",
     "lesson": "Lesson 6",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-Jane hopes ________ many pictures.",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\nJane hopes ________ many pictures.",
     "options": [
       "① take",
       "② to take",
@@ -2878,9 +2740,7 @@ Jane hopes ________ many pictures.",
   {
     "category": "to부정사 (명사적 용법)",
     "lesson": "Lesson 6",
-    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?
-
-I ________ to take a trip around the world.",
+    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?\n\nI ________ to take a trip around the world.",
     "options": [
       "① plan",
       "② hope",
@@ -2894,9 +2754,7 @@ I ________ to take a trip around the world.",
   {
     "category": "to부정사 (명사적 용법)",
     "lesson": "Lesson 6",
-    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?
-
-She ________ to buy a new camera.",
+    "q": "다음 빈칸에 들어갈 말로 알맞지 않은 것은?\n\nShe ________ to buy a new camera.",
     "options": [
       "① gave up",
       "② hope",
@@ -2910,9 +2768,7 @@ She ________ to buy a new camera.",
   {
     "category": "to부정사 (명사적 용법)",
     "lesson": "Lesson 6",
-    "q": "다음 우리말을 영어로 바르게 옮긴 것은?
-
-그녀는 수영하러 가고 싶어 하지 않는다.",
+    "q": "다음 우리말을 영어로 바르게 옮긴 것은?\n\n그녀는 수영하러 가고 싶어 하지 않는다.",
     "options": [
       "① She don't wants going to swim.",
       "② She doesn't want to go swimming.",
@@ -2968,9 +2824,7 @@ She ________ to buy a new camera.",
   {
     "category": "to부정사 (명사적 용법)",
     "lesson": "Lesson 6",
-    "q": "다음 문장의 밑줄 친 부분과 쓰임이 같은 것은?
-
-I need to study English very hard.",
+    "q": "다음 문장의 밑줄 친 부분과 쓰임이 같은 것은?\n\nI need to study English very hard.",
     "options": [
       "① I am glad to meet you.",
       "② I have many books to read.",
@@ -3026,9 +2880,7 @@ I need to study English very hard.",
   {
     "category": "접속사 that",
     "lesson": "Lesson 6",
-    "q": "다음 우리말을 영어로 바르게 옮긴 것은?
-
-당신이 좋은 시간을 보내기를 희망합니다.",
+    "q": "다음 우리말을 영어로 바르게 옮긴 것은?\n\n당신이 좋은 시간을 보내기를 희망합니다.",
     "options": [
       "① I hoped that you have a great time.",
       "② I hope that you have a great time.",
@@ -3042,10 +2894,7 @@ I need to study English very hard.",
   {
     "category": "접속사 that",
     "lesson": "Lesson 6",
-    "q": "다음 밑줄 친 우리말을 바르게 영작한 것은?
-
-A: What do you think of the story?
-B: 나는 그것이 매우 재미있다고 생각해.",
+    "q": "다음 밑줄 친 우리말을 바르게 영작한 것은?\n\nA: What do you think of the story?\nB: 나는 그것이 매우 재미있다고 생각해.",
     "options": [
       "① That is very interesting I think.",
       "② I think it is that very interesting.",
@@ -3185,9 +3034,7 @@ B: 나는 그것이 매우 재미있다고 생각해.",
   {
     "category": "접속사 that",
     "lesson": "Lesson 6",
-    "q": "다음 문장의 밑줄 친 that과 쓰임이 다른 것은?
-
-We hope that we can help you in the near future.",
+    "q": "다음 문장의 밑줄 친 that과 쓰임이 다른 것은?\n\nWe hope that we can help you in the near future.",
     "options": [
       "① I know that I'm not alone any more.",
       "② Your dad heard of that story about you.",
@@ -3222,9 +3069,7 @@ We hope that we can help you in the near future.",
   {
     "category": "to부정사 (부사적 용법)",
     "lesson": "Lesson 7",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-Minsu went to the bakery ________ some bread.",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\nMinsu went to the bakery ________ some bread.",
     "options": [
       "① to bake",
       "② to baking",
@@ -3238,10 +3083,7 @@ Minsu went to the bakery ________ some bread.",
   {
     "category": "to부정사 (부사적 용법)",
     "lesson": "Lesson 7",
-    "q": "다음 두 문장을 의미가 같도록 한 문장으로 고칠 때 빈칸에 알맞은 말은?
-
-She wore sunglasses. She needed to protect her eyes.
-= She wore sunglasses ________ her eyes.",
+    "q": "다음 두 문장을 의미가 같도록 한 문장으로 고칠 때 빈칸에 알맞은 말은?\n\nShe wore sunglasses. She needed to protect her eyes.\n= She wore sunglasses ________ her eyes.",
     "options": [
       "① protect",
       "② protected",
@@ -3255,9 +3097,7 @@ She wore sunglasses. She needed to protect her eyes.
   {
     "category": "to부정사 (부사적 용법)",
     "lesson": "Lesson 7",
-    "q": "다음 우리말을 영어로 바르게 옮긴 것은?
-
-민준이는 학교에 늦지 않기 위해 8시에 도착했다.",
+    "q": "다음 우리말을 영어로 바르게 옮긴 것은?\n\n민준이는 학교에 늦지 않기 위해 8시에 도착했다.",
     "options": [
       "① Minjun arrives at 8:00 not to be late for school.",
       "② Minjun arrived at 8:00 to not late for school.",
@@ -3327,9 +3167,7 @@ She wore sunglasses. She needed to protect her eyes.
   {
     "category": "to부정사 (부사적 용법)",
     "lesson": "Lesson 7",
-    "q": "다음 문장의 밑줄 친 부분과 쓰임이 같은 것은?
-
-People go to the park to play badminton.",
+    "q": "다음 문장의 밑줄 친 부분과 쓰임이 같은 것은?\n\nPeople go to the park to play badminton.",
     "options": [
       "① I have a book to buy.",
       "② He grew up to be a doctor.",
@@ -3413,9 +3251,7 @@ People go to the park to play badminton.",
   {
     "category": "시간 접속사 (when, before, after)",
     "lesson": "Lesson 7",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-I'll give Ms. Kim the message when she ________ back.",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\nI'll give Ms. Kim the message when she ________ back.",
     "options": [
       "① come",
       "② comes",
@@ -3429,10 +3265,7 @@ I'll give Ms. Kim the message when she ________ back.",
   {
     "category": "시간 접속사 (when, before, after)",
     "lesson": "Lesson 7",
-    "q": "다음 빈칸에 공통으로 들어갈 말로 알맞은 것은?
-
-• ________ does your school start?
-• ________ I arrived at school, there was nobody in the classroom.",
+    "q": "다음 빈칸에 공통으로 들어갈 말로 알맞은 것은?\n\n• ________ does your school start?\n• ________ I arrived at school, there was nobody in the classroom.",
     "options": [
       "① Who",
       "② What",
@@ -3446,9 +3279,7 @@ I'll give Ms. Kim the message when she ________ back.",
   {
     "category": "시간 접속사 (when, before, after)",
     "lesson": "Lesson 7",
-    "q": "다음 우리말을 어법에 맞게 영어로 옮긴 것은?
-
-숙제가 끝나면 자러 갈 거야.",
+    "q": "다음 우리말을 어법에 맞게 영어로 옮긴 것은?\n\n숙제가 끝나면 자러 갈 거야.",
     "options": [
       "① I go to bed when I finish my homework.",
       "② I will go to bed when I will finish my homework.",
@@ -3497,9 +3328,7 @@ I'll give Ms. Kim the message when she ________ back.",
   {
     "category": "시간 접속사 (when, before, after)",
     "lesson": "Lesson 7",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-We need to warm up ________ we enter the pool.",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\nWe need to warm up ________ we enter the pool.",
     "options": [
       "① after",
       "② because",
@@ -3513,10 +3342,7 @@ We need to warm up ________ we enter the pool.",
   {
     "category": "시간 접속사 (when, before, after)",
     "lesson": "Lesson 7",
-    "q": "다음 두 문장이 같은 의미가 되도록 빈칸에 들어갈 말로 알맞은 것은?
-
-Mike takes a shower after he has dinner.
-= Mike has dinner ________ he takes a shower.",
+    "q": "다음 두 문장이 같은 의미가 되도록 빈칸에 들어갈 말로 알맞은 것은?\n\nMike takes a shower after he has dinner.\n= Mike has dinner ________ he takes a shower.",
     "options": [
       "① if",
       "② which",
@@ -3530,9 +3356,7 @@ Mike takes a shower after he has dinner.
   {
     "category": "시간 접속사 (when, before, after)",
     "lesson": "Lesson 7",
-    "q": "다음 주어진 문장과 의미가 같은 것은?
-
-Before she goes to bed, she writes a diary.",
+    "q": "다음 주어진 문장과 의미가 같은 것은?\n\nBefore she goes to bed, she writes a diary.",
     "options": [
       "① Before she writes a diary, she goes to bed.",
       "② After she writes a diary, she goes to bed.",
@@ -3574,9 +3398,7 @@ Before she goes to bed, she writes a diary.",
   {
     "category": "수여동사 (4형식)",
     "lesson": "Lesson 8",
-    "q": "다음 문장의 빈칸에 들어갈 말로 어색한 것은?
-
-Susan ________ 10 dollars to her sister.",
+    "q": "다음 문장의 빈칸에 들어갈 말로 어색한 것은?\n\nSusan ________ 10 dollars to her sister.",
     "options": [
       "① saved",
       "② sent",
@@ -3590,10 +3412,7 @@ Susan ________ 10 dollars to her sister.",
   {
     "category": "수여동사 (4형식)",
     "lesson": "Lesson 8",
-    "q": "다음 빈칸에 공통으로 들어갈 말로 알맞은 것은?
-
-• My father bought a cap ________ me.
-• I thought about it ________ a long time.",
+    "q": "다음 빈칸에 공통으로 들어갈 말로 알맞은 것은?\n\n• My father bought a cap ________ me.\n• I thought about it ________ a long time.",
     "options": [
       "① in",
       "② on",
@@ -3607,9 +3426,7 @@ Susan ________ 10 dollars to her sister.",
   {
     "category": "수여동사 (4형식)",
     "lesson": "Lesson 8",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-Dad ________ a new bike for my brother.",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\nDad ________ a new bike for my brother.",
     "options": [
       "① bought",
       "② brought",
@@ -3623,9 +3440,7 @@ Dad ________ a new bike for my brother.",
   {
     "category": "수여동사 (4형식)",
     "lesson": "Lesson 8",
-    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?
-
-Mina ________ lots of things for Jim.",
+    "q": "다음 빈칸에 들어갈 말로 알맞은 것은?\n\nMina ________ lots of things for Jim.",
     "options": [
       "① made",
       "② gave",
@@ -3639,9 +3454,7 @@ Mina ________ lots of things for Jim.",
   {
     "category": "수여동사 (4형식)",
     "lesson": "Lesson 8",
-    "q": "다음 문장의 빈칸에 들어갈 말로 어색한 것은?
-
-Chris ________ the book to Jane yesterday.",
+    "q": "다음 문장의 빈칸에 들어갈 말로 어색한 것은?\n\nChris ________ the book to Jane yesterday.",
     "options": [
       "① sent",
       "② gave",
@@ -3655,9 +3468,7 @@ Chris ________ the book to Jane yesterday.",
   {
     "category": "수여동사 (4형식)",
     "lesson": "Lesson 8",
-    "q": "다음 중 빈칸에 들어갈 말로 어색한 것은?
-
-Jack should give ________ this gift today.",
+    "q": "다음 중 빈칸에 들어갈 말로 어색한 것은?\n\nJack should give ________ this gift today.",
     "options": [
       "① you",
       "② her",
@@ -3671,9 +3482,7 @@ Jack should give ________ this gift today.",
   {
     "category": "수여동사 (4형식)",
     "lesson": "Lesson 8",
-    "q": "다음 중 빈칸에 들어갈 말로 어색한 것은?
-
-Miss Kim ________ us a book.",
+    "q": "다음 중 빈칸에 들어갈 말로 어색한 것은?\n\nMiss Kim ________ us a book.",
     "options": [
       "① gave",
       "② sent",
@@ -3687,9 +3496,7 @@ Miss Kim ________ us a book.",
   {
     "category": "수여동사 (4형식)",
     "lesson": "Lesson 8",
-    "q": "다음 우리말을 영어로 바르게 옮긴 것은?
-
-나는 나의 친구에게 두 장의 콘서트 티켓을 주었다.",
+    "q": "다음 우리말을 영어로 바르게 옮긴 것은?\n\n나는 나의 친구에게 두 장의 콘서트 티켓을 주었다.",
     "options": [
       "① I gave two concert tickets my friend.",
       "② I gave my friend two concert tickets.",
@@ -3731,10 +3538,7 @@ Miss Kim ________ us a book.",
   {
     "category": "비인칭 주어 it",
     "lesson": "Lesson 8",
-    "q": "다음 빈칸에 공통으로 들어갈 알맞은 것은?
-
-• ________ was the first day of school today.
-• ________ is 9 o'clock now.",
+    "q": "다음 빈칸에 공통으로 들어갈 알맞은 것은?\n\n• ________ was the first day of school today.\n• ________ is 9 o'clock now.",
     "options": [
       "① Here",
       "② There",
@@ -3748,10 +3552,7 @@ Miss Kim ________ us a book.",
   {
     "category": "비인칭 주어 it",
     "lesson": "Lesson 8",
-    "q": "다음 대화의 빈칸에 들어갈 말로 알맞지 않은 것은?
-
-A: What's the weather like there?
-B: It's ________.",
+    "q": "다음 대화의 빈칸에 들어갈 말로 알맞지 않은 것은?\n\nA: What's the weather like there?\nB: It's ________.",
     "options": [
       "① misty",
       "② winning",
@@ -3765,9 +3566,7 @@ B: It's ________.",
   {
     "category": "비인칭 주어 it",
     "lesson": "Lesson 8",
-    "q": "다음 질문에 대한 대답으로 알맞은 것은?
-
-What's the weather like there?",
+    "q": "다음 질문에 대한 대답으로 알맞은 것은?\n\nWhat's the weather like there?",
     "options": [
       "① It's ten a.m.",
       "② It's cold and rainy.",
@@ -4261,33 +4060,10 @@ What's the weather like there?",
       if (viewId !== "view-quiz") {
         setQuizMode(false);
       }
-      if (viewId === "view-home") {
-        const btn = document.getElementById("btn-m1-test");
-        if (btn) {
-          btn.classList.remove("selected");
-          btn.setAttribute("aria-pressed", "false");
-        }
-      }
       ["view-home", "view-m1-menu", "view-quiz", "view-result"].forEach(v => {
         const el = document.getElementById(v);
-        if (!el) return;
-        if (v === viewId) {
-          el.classList.remove("hidden");
-          el.style.display = "";
-        } else {
-          el.classList.add("hidden");
-          el.style.display = "none";
-        }
+        if (el) el.classList.toggle("hidden", v !== viewId);
       });
-    }
-
-    function handleMiddle1Button(btnEl) {
-      const btn = btnEl || document.getElementById("btn-m1-test");
-      if (btn) {
-        btn.classList.add("selected");
-        btn.setAttribute("aria-pressed", "true");
-      }
-      openMiddle1();
     }
 
     function openMiddle1() {
@@ -4365,23 +4141,9 @@ What's the weather like there?",
       startQuiz(pool, `중1 구간 테스트 (${pool.length}문제)`);
     }
 
-    function initApp() {
-      const m1Btn = document.getElementById("btn-m1-test");
-      if (m1Btn && !m1Btn.dataset.bound) {
-        m1Btn.dataset.bound = "1";
-        m1Btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          handleMiddle1Button(m1Btn);
-        });
-      }
+    document.addEventListener("DOMContentLoaded", () => {
       renderMiddle1Menu();
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initApp);
-    } else {
-      initApp();
-    }
+    });
 
     // 키보드 1~5 단축키 지원
     document.addEventListener("keydown", (e) => {
