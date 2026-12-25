@@ -572,6 +572,255 @@
       display: none;
     }
 
+    /* 5초 준비 오버레이 */
+    .prep-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(145deg, #07101d 0%, var(--navy) 55%, var(--navy-mid) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #fff;
+    }
+
+    .prep-box {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(229, 203, 148, 0.5);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    .prep-badge {
+      display: inline-block;
+      background: rgba(229, 203, 148, 0.16);
+      border: 1px solid rgba(229, 203, 148, 0.5);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .prep-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .prep-sub {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 24px;
+    }
+
+    .prep-countdown {
+      font-size: 5rem;
+      font-weight: 900;
+      line-height: 1;
+      color: #38bdf8;
+      text-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+      margin: 8px 0 22px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prep-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .prep-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #38bdf8, var(--gold-light));
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .prep-tip {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 18px;
+    }
+
+    /* 퀴즈 화면 한 화면 집중 레이아웃 */
+    body.quiz-mode header,
+    body.quiz-mode footer.site-footer {
+      display: none;
+    }
+
+    body.quiz-mode main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    body.quiz-mode #view-quiz.card {
+      padding: 20px 26px;
+      height: calc(100vh - 28px);
+      max-height: 860px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .quiz-top-wrap {
+      flex-shrink: 0;
+    }
+
+    body.quiz-mode .quiz-meta {
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    body.quiz-mode .progress-bar-bg {
+      height: 12px;
+      margin-bottom: 14px;
+    }
+
+    body.quiz-mode .progress-bar-fill {
+      transition: none;
+      width: 100%;
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    /* 타이머 색상 상태 (30초: 파랑 / 10초: 주황 / 5초: 빨강) */
+    .timer-badge.timer-blue {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1.5px solid rgba(29, 78, 216, 0.35);
+    }
+
+    .timer-badge.timer-orange {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1.5px solid rgba(234, 88, 12, 0.45);
+    }
+
+    .timer-badge.timer-red {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1.5px solid rgba(185, 28, 28, 0.55);
+      animation: timerPulse 0.75s ease-in-out infinite;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .progress-bar-fill.bar-blue {
+      background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+    }
+
+    .progress-bar-fill.bar-orange {
+      background: linear-gradient(90deg, #ea580c, #fb923c);
+    }
+
+    .progress-bar-fill.bar-red {
+      background: linear-gradient(90deg, #b91c1c, #ef4444);
+    }
+
+    .quiz-body-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(320px, 1.05fr) minmax(380px, 1.15fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    body.quiz-mode .question-box {
+      margin-bottom: 0;
+      padding: 20px 22px;
+      font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+      line-height: 1.62;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* 5지선다: 왼쪽 3개, 오른쪽 2개 배치 */
+    .options-grid-3x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-content: center;
+    }
+
+    .options-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .options-col-right {
+      justify-content: center;
+    }
+
+    body.quiz-mode .option-btn {
+      padding: 14px 16px;
+      font-size: clamp(0.92rem, 1.15vw, 1.02rem);
+      line-height: 1.42;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+    }
+
+    .quiz-bottom-bar {
+      flex-shrink: 0;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      body.quiz-mode {
+        height: auto;
+      }
+      body.quiz-mode main {
+        height: auto;
+        display: block;
+      }
+      body.quiz-mode #view-quiz.card {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+      }
+      .quiz-body-grid {
+        grid-template-columns: 1fr;
+      }
+      .options-grid-3x2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media print {
       body {
         background: #fff;
@@ -626,6 +875,20 @@
     </div>
   </header>
 
+  <div id="prep-overlay" class="prep-overlay hidden" aria-live="assertive">
+    <div class="prep-box">
+      <div class="prep-badge">READY · 준비 시간</div>
+      <div id="prep-title" class="prep-title">잠시 후 시험이 시작됩니다</div>
+      <div class="prep-sub">문제가 화면에 나타나기 전까지 잠시만 기다려 주세요.</div>
+      <div id="prep-countdown" class="prep-countdown">5</div>
+      <div class="prep-bar-bg">
+        <div id="prep-bar-fill" class="prep-bar-fill"></div>
+      </div>
+      <div class="prep-tip">문제당 <strong>30초</strong> 제한 · 한 화면에서 바로 풀어보세요!</div>
+      <button class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="cancelPrep()">준비 취소 (메뉴로)</button>
+    </div>
+  </div>
+
   <main>
     <section id="view-home" class="card">
       <div class="home-hero">
@@ -673,20 +936,20 @@
       <div class="level-banner" style="margin-bottom:22px;">
         <div>
           <h3>Level 1 TEST (전체 범위)</h3>
-          <p>중1 문법 전 영역에서 <strong>랜덤 30문제</strong>가 출제됩니다. (문제당 10초 제한)</p>
+          <p>중1 문법 전 영역에서 <strong>랜덤 30문제</strong>가 출제됩니다. (문제당 30초 제한)</p>
         </div>
         <button class="btn btn-gold" onclick="startLevel1Test()">Level 1 시작 (30문제)</button>
       </div>
 
       <div class="section-box">
         <h3>1. 문법별 테스트</h3>
-        <p class="desc">영역을 선택하면 해당 문법에서 <strong>랜덤 10문제</strong>가 출제됩니다. (문제당 10초 제한)</p>
+        <p class="desc">영역을 선택하면 해당 문법에서 <strong>랜덤 10문제</strong>가 출제됩니다. (문제당 30초 제한)</p>
         <div id="single-grammar-grid" class="grammar-grid"></div>
       </div>
 
       <div class="section-box">
         <h3>2. 문법 구간 테스트 (최대 4가지 선택)</h3>
-        <p class="desc">2가지 선택 시 <strong>10문제</strong>, 3~4가지 선택 시 <strong>20문제</strong>가 출제됩니다. (문제당 10초 제한)</p>
+        <p class="desc">2가지 선택 시 <strong>10문제</strong>, 3~4가지 선택 시 <strong>20문제</strong>가 출제됩니다. (문제당 30초 제한)</p>
         <div id="range-grammar-grid" class="grammar-grid"></div>
         <div class="range-footer">
           <div id="range-status" style="font-weight:700; font-size:0.92rem; color:var(--navy);">
@@ -701,23 +964,28 @@
     </section>
 
     <section id="view-quiz" class="card hidden">
-      <div class="quiz-meta">
-        <span id="quiz-title-label">테스트 진행 중</span>
-        <span id="quiz-progress-label">1 / 10</span>
-        <span id="quiz-timer" class="timer-badge">10초</span>
-      </div>
-      <div class="progress-bar-bg">
-        <div id="quiz-progress-fill" class="progress-bar-fill" style="width:100%;"></div>
-      </div>
-
-      <div class="question-box">
-        <div id="quiz-cat-tag" class="question-cat-tag">문법</div>
-        <div id="quiz-question-text">문제 내용</div>
+      <div class="quiz-top-wrap">
+        <div class="quiz-meta">
+          <span id="quiz-title-label">테스트 진행 중</span>
+          <span id="quiz-progress-label">1 / 10</span>
+          <span id="quiz-timer" class="timer-badge timer-blue">30.0초</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="quiz-progress-fill" class="progress-bar-fill bar-blue"></div>
+        </div>
       </div>
 
-      <div id="quiz-options" class="options-list"></div>
+      <div class="quiz-body-grid">
+        <div class="question-box">
+          <div id="quiz-cat-tag" class="question-cat-tag">문법</div>
+          <div id="quiz-question-text">문제 내용</div>
+        </div>
 
-      <div style="margin-top:20px; text-align:right;">
+        <div id="quiz-options" class="options-grid-3x2"></div>
+      </div>
+
+      <div class="quiz-bottom-bar">
+        <span>30초 파랑 · 10초 주황 · 5초 빨강 · 키보드 1~5 선택 가능</span>
         <button class="btn btn-outline" onclick="quitQuiz()">테스트 중단하기</button>
       </div>
     </section>
@@ -3176,153 +3444,122 @@
   }
 ];
 
-    const TIME_LIMIT = 10;
+    const TIME_LIMIT = 30;
+    const PREP_SECONDS = 5;
+
     let selectedRange = [];
     let currentQuiz = [];
     let currentQuizTitle = "";
     let currentIndex = 0;
     let userAnswers = [];
-    let timerInterval = null;
-    let timeLeft = TIME_LIMIT;
 
-    const CATEGORIES = [];
-    const CAT_MAP = {};
-    QUESTIONS.forEach(q => {
-      if (!CAT_MAP[q.category]) {
-        CAT_MAP[q.category] = { items: [] };
-        CATEGORIES.push(q.category);
+    let timerRafId = null;
+    let questionStartTime = 0;
+    let questionDeadline = 0;
+    let isAnswering = false;
+
+    let prepInterval = null;
+    let prepRafId = null;
+    let prepDeadline = 0;
+
+    function setQuizMode(enabled) {
+      document.body.classList.toggle("quiz-mode", enabled);
+    }
+
+    function stopAllTimers() {
+      if (timerRafId !== null) {
+        cancelAnimationFrame(timerRafId);
+        timerRafId = null;
       }
-      CAT_MAP[q.category].items.push(q);
-    });
-
-    function showView(id) {
-      ["view-home", "view-m1-menu", "view-quiz", "view-result"].forEach(v => {
-        document.getElementById(v).classList.add("hidden");
-      });
-      document.getElementById(id).classList.remove("hidden");
-      window.scrollTo(0, 0);
-    }
-
-    function openMiddle1() {
-      renderMenus();
-      showView("view-m1-menu");
-    }
-
-    function renderMenus() {
-      const singleGrid = document.getElementById("single-grammar-grid");
-      const rangeGrid = document.getElementById("range-grammar-grid");
-      singleGrid.innerHTML = "";
-      rangeGrid.innerHTML = "";
-
-      CATEGORIES.forEach(cat => {
-        const sBtn = document.createElement("button");
-        sBtn.className = "grammar-chip";
-        sBtn.innerHTML = `<div class="chip-title">${cat}</div>`;
-        sBtn.onclick = () => startSingleTest(cat);
-        singleGrid.appendChild(sBtn);
-
-        const rBtn = document.createElement("button");
-        rBtn.className = "grammar-chip";
-        rBtn.id = "range-chip-" + cat;
-        if (selectedRange.includes(cat)) rBtn.classList.add("selected");
-        rBtn.innerHTML = `<div class="chip-title">${cat}</div>`;
-        rBtn.onclick = () => toggleRangeCat(cat, rBtn);
-        rangeGrid.appendChild(rBtn);
-      });
-      updateRangeUI();
-    }
-
-    function toggleRangeCat(cat, btnEl) {
-      if (selectedRange.includes(cat)) {
-        selectedRange = selectedRange.filter(c => c !== cat);
-        btnEl.classList.remove("selected");
-      } else {
-        if (selectedRange.length >= 4) {
-          alert("구간 테스트는 최대 4가지 문법까지 선택할 수 있습니다.");
-          return;
-        }
-        selectedRange.push(cat);
-        btnEl.classList.add("selected");
+      if (prepInterval !== null) {
+        clearInterval(prepInterval);
+        prepInterval = null;
       }
-      updateRangeUI();
-    }
-
-    function clearRangeSelection() {
-      selectedRange = [];
-      document.querySelectorAll("#range-grammar-grid .grammar-chip").forEach(el => el.classList.remove("selected"));
-      updateRangeUI();
-    }
-
-    function updateRangeUI() {
-      const status = document.getElementById("range-status");
-      const startBtn = document.getElementById("btn-start-range");
-      const count = selectedRange.length;
-
-      if (count < 2) {
-        status.textContent = `선택됨: ${count} / 4 (2개 이상 선택하세요)`;
-        startBtn.disabled = true;
-        startBtn.textContent = "구간 테스트 시작";
-      } else if (count === 2) {
-        status.textContent = `선택됨: 2 / 4 (${selectedRange.join(", ")}) → 10문제 출제`;
-        startBtn.disabled = false;
-        startBtn.textContent = "구간 테스트 시작 (10문제)";
-      } else {
-        status.textContent = `선택됨: ${count} / 4 (${selectedRange.join(", ")}) → 20문제 출제`;
-        startBtn.disabled = false;
-        startBtn.textContent = "구간 테스트 시작 (20문제)";
+      if (prepRafId !== null) {
+        cancelAnimationFrame(prepRafId);
+        prepRafId = null;
       }
-    }
-
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function startSingleTest(cat) {
-      const pool = shuffle(CAT_MAP[cat].items);
-      const count = Math.min(10, pool.length);
-      startQuiz(pool.slice(0, count), `[문법별] ${cat} (${count}문제)`);
-    }
-
-    function startRangeTest() {
-      if (selectedRange.length < 2) return;
-      let pool = [];
-      selectedRange.forEach(cat => {
-        pool = pool.concat(CAT_MAP[cat].items);
-      });
-      pool = shuffle(pool);
-      const targetCount = selectedRange.length === 2 ? 10 : 20;
-      const finalCount = Math.min(targetCount, pool.length);
-      startQuiz(pool.slice(0, finalCount), `[구간] ${selectedRange.join(" · ")} (${finalCount}문제)`);
-    }
-
-    function startLevel1Test() {
-      const pool = shuffle(QUESTIONS);
-      const count = Math.min(30, pool.length);
-      startQuiz(pool.slice(0, count), `[Level 1 TEST] 중1 전체 범위 (${count}문제)`);
     }
 
     function startQuiz(items, title) {
+      stopAllTimers();
       currentQuiz = items;
       currentQuizTitle = title;
       currentIndex = 0;
       userAnswers = [];
+      isAnswering = false;
       document.getElementById("quiz-title-label").textContent = title;
-      showView("view-quiz");
-      renderQuestion();
+      startPrepCountdown(title);
+    }
+
+    function startPrepCountdown(title) {
+      setQuizMode(false);
+      if (id !== "view-quiz") { setQuizMode(false); }
+      ["view-home", "view-m1-menu", "view-quiz", "view-result"].forEach(v => {
+        document.getElementById(v).classList.add("hidden");
+      });
+
+      const overlay = document.getElementById("prep-overlay");
+      const titleEl = document.getElementById("prep-title");
+      const countEl = document.getElementById("prep-countdown");
+      const barEl = document.getElementById("prep-bar-fill");
+
+      titleEl.textContent = `${title} · 5초 후 시작합니다`;
+      countEl.textContent = String(PREP_SECONDS);
+      barEl.style.transform = "scaleX(1)";
+      overlay.classList.remove("hidden");
+
+      const prepDurationMs = PREP_SECONDS * 1000;
+      const startMs = performance.now();
+      prepDeadline = startMs + prepDurationMs;
+
+      function tickPrepBar(now) {
+        const remaining = Math.max(0, prepDeadline - now);
+        const ratio = remaining / prepDurationMs;
+        barEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        if (remaining > 0) {
+          prepRafId = requestAnimationFrame(tickPrepBar);
+        }
+      }
+      prepRafId = requestAnimationFrame(tickPrepBar);
+
+      prepInterval = setInterval(() => {
+        const remainingSec = Math.ceil((prepDeadline - performance.now()) / 1000);
+        if (remainingSec > 0) {
+          countEl.textContent = String(remainingSec);
+        } else {
+          clearInterval(prepInterval);
+          prepInterval = null;
+          if (prepRafId !== null) {
+            cancelAnimationFrame(prepRafId);
+            prepRafId = null;
+          }
+          overlay.classList.add("hidden");
+          setQuizMode(true);
+          showView("view-quiz");
+          renderQuestion();
+        }
+      }, 100);
+    }
+
+    function cancelPrep() {
+      stopAllTimers();
+      document.getElementById("prep-overlay").classList.add("hidden");
+      setQuizMode(false);
+      showView("view-m1-menu");
     }
 
     function renderQuestion() {
-      clearInterval(timerInterval);
+      if (timerRafId !== null) {
+        cancelAnimationFrame(timerRafId);
+        timerRafId = null;
+      }
       if (currentIndex >= currentQuiz.length) {
         showResult();
         return;
       }
 
+      isAnswering = false;
       const q = currentQuiz[currentIndex];
       document.getElementById("quiz-progress-label").textContent = `${currentIndex + 1} / ${currentQuiz.length}`;
       document.getElementById("quiz-cat-tag").textContent = q.category;
@@ -3330,38 +3567,89 @@
 
       const optContainer = document.getElementById("quiz-options");
       optContainer.innerHTML = "";
+
+      // 5지선다: 왼쪽 3개(0, 1, 2), 오른쪽 2개(3, 4)
+      const leftCol = document.createElement("div");
+      leftCol.className = "options-col";
+      const rightCol = document.createElement("div");
+      rightCol.className = "options-col options-col-right";
+
       q.options.forEach((optText, idx) => {
         const btn = document.createElement("button");
         btn.className = "option-btn";
         btn.textContent = optText;
         btn.onclick = () => selectAnswer(idx);
-        optContainer.appendChild(btn);
+        if (idx < 3) {
+          leftCol.appendChild(btn);
+        } else {
+          rightCol.appendChild(btn);
+        }
       });
+
+      optContainer.appendChild(leftCol);
+      optContainer.appendChild(rightCol);
 
       startTimer();
     }
 
-    function startTimer() {
-      timeLeft = TIME_LIMIT;
-      updateTimerUI();
-      timerInterval = setInterval(() => {
-        timeLeft--;
-        updateTimerUI();
-        if (timeLeft <= 0) {
-          clearInterval(timerInterval);
-          selectAnswer(-1);
-        }
-      }, 1000);
+    function applyTimerColor(secondsLeft) {
+      const badge = document.getElementById("quiz-timer");
+      const bar = document.getElementById("quiz-progress-fill");
+
+      badge.classList.remove("timer-blue", "timer-orange", "timer-red");
+      bar.classList.remove("bar-blue", "bar-orange", "bar-red");
+
+      if (secondsLeft <= 5.0) {
+        badge.classList.add("timer-red");
+        bar.classList.add("bar-red");
+      } else if (secondsLeft <= 10.0) {
+        badge.classList.add("timer-orange");
+        bar.classList.add("bar-orange");
+      } else {
+        badge.classList.add("timer-blue");
+        bar.classList.add("bar-blue");
+      }
     }
 
-    function updateTimerUI() {
-      document.getElementById("quiz-timer").textContent = `${timeLeft}초`;
-      const pct = Math.max(0, (timeLeft / TIME_LIMIT) * 100);
-      document.getElementById("quiz-progress-fill").style.width = pct + "%";
+    function startTimer() {
+      const durationMs = TIME_LIMIT * 1000;
+      questionStartTime = performance.now();
+      questionDeadline = questionStartTime + durationMs;
+
+      const badge = document.getElementById("quiz-timer");
+      const bar = document.getElementById("quiz-progress-fill");
+
+      badge.textContent = `${TIME_LIMIT.toFixed(1)}초`;
+      bar.style.transform = "scaleX(1)";
+      applyTimerColor(TIME_LIMIT);
+
+      function tick(now) {
+        const remainingMs = Math.max(0, questionDeadline - now);
+        const remainingSec = remainingMs / 1000;
+        const ratio = remainingMs / durationMs;
+
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        badge.textContent = `${Math.ceil(remainingSec)}초`;
+        applyTimerColor(remainingSec);
+
+        if (remainingMs <= 0) {
+          timerRafId = null;
+          selectAnswer(-1);
+          return;
+        }
+        timerRafId = requestAnimationFrame(tick);
+      }
+
+      timerRafId = requestAnimationFrame(tick);
     }
 
     function selectAnswer(chosenIdx) {
-      clearInterval(timerInterval);
+      if (isAnswering) return;
+      isAnswering = true;
+      if (timerRafId !== null) {
+        cancelAnimationFrame(timerRafId);
+        timerRafId = null;
+      }
       userAnswers.push(chosenIdx);
       currentIndex++;
       renderQuestion();
@@ -3369,7 +3657,8 @@
 
     function quitQuiz() {
       if (confirm("진행 중인 테스트를 중단하고 메뉴로 돌아가시겠습니까?")) {
-        clearInterval(timerInterval);
+        stopAllTimers();
+        setQuizMode(false);
         showView("view-m1-menu");
       }
     }
@@ -3436,8 +3725,23 @@
         });
       }
 
+      stopAllTimers();
+      setQuizMode(false);
       showView("view-result");
     }
+
+    // 키보드 1~5 단축키 지원
+    document.addEventListener("keydown", (e) => {
+      const quizView = document.getElementById("view-quiz");
+      if (quizView.classList.contains("hidden")) return;
+      if (["1", "2", "3", "4", "5"].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        const q = currentQuiz[currentIndex];
+        if (q && idx < q.options.length) {
+          selectAnswer(idx);
+        }
+      }
+    });
   </script>
 </body>
 </html>
