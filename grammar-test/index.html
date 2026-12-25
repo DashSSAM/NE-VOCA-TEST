@@ -6,18 +6,24 @@
   <title>영어종결센터 문법 완성 테스트</title>
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #3b82f6;
-      --primary-dark: #172554;
-      --accent: #0f766e;
-      --accent-hover: #0d9488;
-      --danger: #dc2626;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --radius: 14px;
+      --navy: #0c192c;
+      --navy-mid: #162b4d;
+      --gold: #c6a15b;
+      --gold-light: #e5cb94;
+      --gold-pale: #faf5e8;
+      --teal: #0f766e;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f8f9fb;
+      --ink: #0f172a;
+      --muted: #526071;
+      --line: #dde3ec;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 12px 32px rgba(12, 25, 44, 0.06);
+      --shadow-hover: 0 16px 36px rgba(12, 25, 44, 0.12);
     }
 
     * {
@@ -28,173 +34,320 @@
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(198, 161, 91, 0.10), transparent 42%),
+        radial-gradient(circle at 92% 8%, rgba(22, 43, 77, 0.07), transparent 45%),
+        var(--bg);
+      color: var(--ink);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      line-height: 1.5;
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      background: linear-gradient(135deg, #07101d 0%, var(--navy) 52%, var(--navy-mid) 100%);
       color: #fff;
-      padding: 18px 24px;
-      text-align: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      padding: 22px 24px;
+      border-bottom: 2px solid rgba(198, 161, 91, 0.55);
+      box-shadow: 0 8px 28px rgba(7, 16, 29, 0.22);
     }
 
-    header h1 {
-      font-size: 1.45rem;
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: left;
+      flex-wrap: wrap;
+    }
+
+    .brand-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(229, 203, 148, 0.18), rgba(198, 161, 91, 0.06));
+      border: 1px solid rgba(229, 203, 148, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .header-copy h1 {
+      font-size: 1.5rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    header p {
+    .header-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(229, 203, 148, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .header-copy p {
       font-size: 0.88rem;
-      opacity: 0.85;
-      margin-top: 4px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 3px;
     }
 
     main {
       flex: 1;
       width: 100%;
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 0 16px 40px;
+      max-width: 980px;
+      margin: 28px auto;
+      padding: 0 18px 48px;
     }
 
     .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy), var(--gold), var(--navy-mid));
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Home Screen */
+    .home-hero {
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 26px;
+    }
+
+    .hero-crest {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold-pale);
+      border: 1px solid rgba(198, 161, 91, 0.45);
+      color: var(--navy);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .home-hero h2 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+    }
+
+    .home-hero p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 8px;
+    }
+
     .grade-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 16px;
-      margin-top: 24px;
     }
 
     .grade-btn {
-      background: #fff;
-      border: 2px solid #e2e8f0;
-      border-radius: var(--radius);
-      padding: 28px 18px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 26px 18px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       text-align: center;
+      position: relative;
     }
 
     .grade-btn.active {
-      border-color: var(--primary-light);
-      background: #eff6ff;
+      background: linear-gradient(180deg, #ffffff 0%, #f8f6ef 100%);
+      border-color: var(--gold);
+      box-shadow: 0 6px 18px rgba(198, 161, 91, 0.14);
     }
 
     .grade-btn.active:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
-      background: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%);
       color: #fff;
-      border-color: var(--primary);
+      border-color: var(--navy);
+    }
+
+    .grade-btn.active:hover .grade-badge {
+      background: rgba(229, 203, 148, 0.2);
+      color: var(--gold-light);
+      border-color: rgba(229, 203, 148, 0.45);
     }
 
     .grade-btn.active:hover .grade-sub {
-      color: #dbeafe;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .grade-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #8a6623;
+      background: var(--gold-pale);
+      border: 1px solid rgba(198, 161, 91, 0.4);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .grade-btn.disabled {
-      opacity: 0.55;
+      opacity: 0.58;
       cursor: not-allowed;
-      background: #f8fafc;
+      background: #f5f7fa;
+    }
+
+    .grade-btn.disabled .grade-badge {
+      background: #e9eef5;
+      color: var(--muted);
+      border-color: transparent;
     }
 
     .grade-title {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
       margin-bottom: 6px;
+      letter-spacing: -0.02em;
     }
 
     .grade-sub {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    /* Mode Menu */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
     }
 
     .btn {
       border: none;
       border-radius: 10px;
       padding: 10px 18px;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: var(--navy);
       color: #fff;
     }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:hover { background: var(--navy-mid); }
 
     .btn-accent {
-      background: var(--accent);
+      background: var(--teal);
       color: #fff;
     }
-    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-accent:hover { background: #115e59; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4b26a, var(--gold));
+      color: var(--navy);
+    }
+    .btn-gold:hover { filter: brightness(1.04); }
 
     .btn-outline {
       background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
+      color: var(--ink);
+      border: 1px solid var(--line);
     }
-    .btn-outline:hover { background: #f8fafc; }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
+    .btn-outline:hover {
+      background: var(--surface-alt);
+      border-color: #c2ccd9;
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
+    .level-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 65%, #1e3a5f 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      border: 1px solid rgba(229, 203, 148, 0.35);
+      box-shadow: 0 10px 24px rgba(12, 25, 44, 0.14);
+    }
+
+    .level-banner h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .level-banner p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 4px;
+    }
+
     .section-box {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
       margin-bottom: 20px;
-      background: #f8fafc;
+      background: var(--surface-alt);
     }
 
     .section-box h3 {
       font-size: 1.1rem;
       font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
+      color: var(--navy);
+      margin-bottom: 5px;
     }
 
     .section-box p.desc {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .grammar-grid {
@@ -205,78 +358,48 @@
 
     .grammar-chip {
       background: #fff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      padding: 14px 15px;
       cursor: pointer;
       text-align: left;
-      transition: all 0.15s;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 64px;
     }
 
     .grammar-chip:hover {
-      border-color: var(--primary-light);
-      background: #eff6ff;
+      border-color: var(--gold);
+      background: var(--gold-pale);
+      transform: translateY(-1px);
     }
 
     .grammar-chip.selected {
-      border-color: var(--accent);
-      background: #ccfbf1;
-      color: #134e4a;
-    }
-
-    .chip-lesson {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 2px;
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(12, 25, 44, 0.16);
     }
 
     .chip-title {
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       font-weight: 700;
-    }
-
-    .chip-count {
-      font-size: 0.75rem;
-      color: var(--primary-light);
-      margin-top: 4px;
+      letter-spacing: -0.01em;
     }
 
     .range-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid #cbd5e1;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .level-banner {
-      background: linear-gradient(135deg, #0f766e, #0d9488);
-      color: #fff;
-      border-radius: 12px;
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .level-banner h3 {
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
-
-    .level-banner p {
-      font-size: 0.88rem;
-      opacity: 0.92;
-      margin-top: 4px;
-    }
-
-    /* Quiz Screen */
     .quiz-meta {
       display: flex;
       justify-content: space-between;
@@ -284,15 +407,19 @@
       margin-bottom: 12px;
       font-weight: 700;
       font-size: 0.95rem;
+      color: var(--navy);
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .timer-badge {
-      background: #fee2e2;
+      background: var(--danger-soft);
       color: var(--danger);
+      border: 1px solid rgba(185, 28, 28, 0.25);
       padding: 6px 14px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.95rem;
       min-width: 82px;
       text-align: center;
     }
@@ -300,39 +427,41 @@
     .progress-bar-bg {
       width: 100%;
       height: 10px;
-      background: #e2e8f0;
+      background: #e5eaf2;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .progress-bar-fill {
       height: 100%;
-      background: var(--primary-light);
+      background: linear-gradient(90deg, var(--navy), var(--gold));
       transition: width 0.25s linear;
     }
 
     .question-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
       border-radius: 12px;
-      padding: 20px;
+      padding: 22px;
       margin-bottom: 18px;
       white-space: pre-line;
-      font-size: 1.05rem;
-      line-height: 1.6;
+      font-size: 1.06rem;
+      line-height: 1.65;
       font-weight: 600;
     }
 
     .question-cat-tag {
       display: inline-block;
-      background: #dbeafe;
-      color: var(--primary-dark);
+      background: var(--navy);
+      color: var(--gold-light);
       font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 10px;
+      font-weight: 700;
+      padding: 4px 11px;
       border-radius: 6px;
       margin-bottom: 10px;
+      letter-spacing: 0.02em;
     }
 
     .options-list {
@@ -344,40 +473,41 @@
     .option-btn {
       text-align: left;
       background: #fff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 14px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      padding: 14px 18px;
       font-size: 0.98rem;
       cursor: pointer;
-      transition: all 0.15s;
-      line-height: 1.45;
+      transition: all 0.15s ease;
+      line-height: 1.48;
+      color: var(--ink);
     }
 
     .option-btn:hover {
-      border-color: var(--primary-light);
-      background: #eff6ff;
+      border-color: var(--navy);
+      background: #f4f7fb;
+      transform: translateX(2px);
     }
 
-    /* Result & Wrong Note Screen */
     .result-summary {
-      background: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 20px;
+      background: linear-gradient(180deg, #faf8f2 0%, #f3f6fa 100%);
+      border: 1.5px solid rgba(198, 161, 91, 0.45);
+      border-radius: 14px;
+      padding: 24px;
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .score-big {
-      font-size: 2.2rem;
+      font-size: 2.35rem;
       font-weight: 900;
-      color: var(--primary-dark);
+      color: var(--navy);
       margin: 6px 0;
     }
 
     .wrong-item {
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
       padding: 18px;
       margin-bottom: 18px;
       background: #fff;
@@ -399,29 +529,29 @@
       font-size: 0.98rem;
       font-weight: 600;
       margin-bottom: 10px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .wrong-opts {
       font-size: 0.9rem;
       color: #334155;
       margin-bottom: 10px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .wrong-ans-box {
-      background: #f8fafc;
-      border-left: 4px solid var(--accent);
-      padding: 10px 12px;
-      font-size: 0.88rem;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--navy);
+      padding: 11px 14px;
+      font-size: 0.89rem;
       margin-bottom: 12px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .note-area-title {
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--primary-dark);
+      color: var(--navy);
       margin-bottom: 6px;
     }
 
@@ -431,12 +561,22 @@
       width: 100%;
     }
 
-    /* Print Styles */
+    footer.site-footer {
+      text-align: center;
+      padding: 16px 20px 28px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .print-header {
+      display: none;
+    }
+
     @media print {
       body {
         background: #fff;
       }
-      header, .no-print {
+      header, .no-print, footer.site-footer {
         display: none !important;
       }
       main {
@@ -449,6 +589,9 @@
         border: none;
         padding: 0;
       }
+      .card::before {
+        display: none;
+      }
       .print-header {
         display: block !important;
         border-bottom: 2px solid #000;
@@ -460,81 +603,93 @@
         margin-bottom: 14px;
         padding: 14px;
       }
-      .note-line {
-        border-bottom: 1px solid #555;
-      }
-    }
-
-    .print-header {
-      display: none;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>영어종결센터 문법 완성 테스트</h1>
-    <p>체계적인 문법 단원별 · 구간별 · Level 테스트 및 자동 오답노트</p>
+    <div class="header-inner">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 10L4 22L32 34L60 22L32 10Z" fill="#E5CB94" stroke="#F6E5BD" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M16 29V41.5C16 46.2 23.2 50 32 50C40.8 50 48 46.2 48 41.5V29L32 36L16 29Z" fill="#C6A15B" fill-opacity="0.88"/>
+          <path d="M55 24.5V38" stroke="#F6E5BD" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="55" cy="40" r="3" fill="#E5CB94"/>
+          <path d="M52.5 42.5L50.5 51.5H59.5L57.5 42.5H52.5Z" fill="#C6A15B"/>
+        </svg>
+      </div>
+      <div class="header-copy">
+        <h1>영어종결센터 문법 완성 테스트 <span class="header-tag">Grammar Mastery</span></h1>
+        <p>단원별 · 구간별 · Level 실전 평가 및 자동 오답노트 시스템</p>
+      </div>
+    </div>
   </header>
 
   <main>
-    <!-- 1. 첫 페이지: 학년 선택 -->
     <section id="view-home" class="card">
-      <h2 style="font-size:1.3rem; font-weight:800; text-align:center;">테스트할 학년을 선택하세요</h2>
-      <p style="text-align:center; color:var(--muted); font-size:0.92rem; margin-top:6px;">
-        현재 <strong>중1 TEST</strong>가 활성화되어 있으며, 중2 · 중3 · 고등 데이터는 추후 추가됩니다.
-      </p>
+      <div class="home-hero">
+        <div class="hero-crest">
+          <svg width="16" height="16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 12L6 23L32 34L58 23L32 12Z" fill="#0C192C"/>
+            <path d="M18 30V41C18 45 24.3 48 32 48C39.7 48 46 45 46 41V30L32 36L18 30Z" fill="#8A6623"/>
+          </svg>
+          <span>ENGLISH TERMINATION CENTER</span>
+        </div>
+        <h2>테스트할 학년을 선택하세요</h2>
+        <p>현재 <strong>중1 TEST</strong>가 운영 중이며, 중2 · 중3 · 고등 과정은 순차적으로 개설됩니다.</p>
+      </div>
 
       <div class="grade-grid">
         <button class="grade-btn active" onclick="openMiddle1()">
+          <div class="grade-badge">OPEN</div>
           <div class="grade-title">중1 TEST</div>
-          <div class="grade-sub">동아(윤정미) Lesson 1~8<br>총 173문항 수록</div>
+          <div class="grade-sub">실전 문법 완성 평가</div>
         </button>
         <button class="grade-btn disabled" disabled>
+          <div class="grade-badge">PREPARING</div>
           <div class="grade-title">중2 TEST</div>
           <div class="grade-sub">추후 업데이트 예정</div>
         </button>
         <button class="grade-btn disabled" disabled>
+          <div class="grade-badge">PREPARING</div>
           <div class="grade-title">중3 TEST</div>
           <div class="grade-sub">추후 업데이트 예정</div>
         </button>
         <button class="grade-btn disabled" disabled>
+          <div class="grade-badge">PREPARING</div>
           <div class="grade-title">고등 TEST</div>
           <div class="grade-sub">추후 업데이트 예정</div>
         </button>
       </div>
     </section>
 
-    <!-- 2. 중1 TEST 메뉴 -->
     <section id="view-m1-menu" class="card hidden">
       <div class="top-bar">
-        <h2 style="font-size:1.25rem; font-weight:800;">중1 문법 테스트 메뉴</h2>
+        <h2 style="font-size:1.28rem; font-weight:800; color:var(--navy);">중1 문법 테스트</h2>
         <button class="btn btn-outline" onclick="showView('view-home')">← 학년 선택으로</button>
       </div>
 
-      <!-- Level 1 전체 테스트 -->
-      <div class="level-banner" style="margin-bottom:20px;">
+      <div class="level-banner" style="margin-bottom:22px;">
         <div>
           <h3>Level 1 TEST (전체 범위)</h3>
-          <p>전체 중1 문법 데이터에서 <strong>랜덤 30문제</strong>가 출제됩니다. (문제당 10초 제한)</p>
+          <p>중1 문법 전 영역에서 <strong>랜덤 30문제</strong>가 출제됩니다. (문제당 10초 제한)</p>
         </div>
-        <button class="btn" style="background:#fff; color:#0f766e;" onclick="startLevel1Test()">Level 1 시작 (30문제)</button>
+        <button class="btn btn-gold" onclick="startLevel1Test()">Level 1 시작 (30문제)</button>
       </div>
 
-      <!-- 1. 각 문법별 테스트 -->
       <div class="section-box">
         <h3>1. 문법별 테스트</h3>
-        <p class="desc">원하는 문법을 하나 클릭하면 해당 문법 문제 중 <strong>랜덤 10문제</strong>가 출제됩니다. (문제당 10초 제한)</p>
+        <p class="desc">영역을 선택하면 해당 문법에서 <strong>랜덤 10문제</strong>가 출제됩니다. (문제당 10초 제한)</p>
         <div id="single-grammar-grid" class="grammar-grid"></div>
       </div>
 
-      <!-- 2. 구간 테스트 -->
       <div class="section-box">
         <h3>2. 문법 구간 테스트 (최대 4가지 선택)</h3>
-        <p class="desc">2가지 선택 시 <strong>10문제</strong>, 3~4가지 선택 시 <strong>20문제</strong>가 랜덤 출제됩니다. (문제당 10초 제한)</p>
+        <p class="desc">2가지 선택 시 <strong>10문제</strong>, 3~4가지 선택 시 <strong>20문제</strong>가 출제됩니다. (문제당 10초 제한)</p>
         <div id="range-grammar-grid" class="grammar-grid"></div>
         <div class="range-footer">
-          <div id="range-status" style="font-weight:700; font-size:0.92rem; color:var(--primary-dark);">
+          <div id="range-status" style="font-weight:700; font-size:0.92rem; color:var(--navy);">
             선택됨: 0 / 4
           </div>
           <div style="display:flex; gap:8px;">
@@ -545,7 +700,6 @@
       </div>
     </section>
 
-    <!-- 3. 퀴즈 진행 화면 -->
     <section id="view-quiz" class="card hidden">
       <div class="quiz-meta">
         <span id="quiz-title-label">테스트 진행 중</span>
@@ -568,7 +722,6 @@
       </div>
     </section>
 
-    <!-- 4. 결과 및 오답정리 프린트 화면 -->
     <section id="view-result" class="card hidden">
       <div class="print-header">
         <h2 style="font-size:1.3rem;">영어종결센터 문법 완성 테스트 - 오답노트</h2>
@@ -579,11 +732,11 @@
       </div>
 
       <div class="result-summary no-print">
-        <div id="result-test-name" style="font-size:0.95rem; font-weight:700; color:var(--primary);">테스트 완료</div>
+        <div id="result-test-name" style="font-size:0.95rem; font-weight:700; color:var(--navy);">테스트 완료</div>
         <div id="result-score" class="score-big">0 / 0</div>
         <div id="result-detail" style="font-size:0.92rem; color:var(--muted);">정답률: 0%</div>
         <div style="margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-accent" onclick="window.print()">오답 페이지 프린트하기</button>
+          <button class="btn btn-gold" onclick="window.print()">오답 페이지 프린트하기</button>
           <button class="btn btn-primary" onclick="showView('view-m1-menu')">중1 메뉴로 돌아가기</button>
           <button class="btn btn-outline" onclick="showView('view-home')">첫 화면으로</button>
         </div>
@@ -593,8 +746,11 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    영어종결센터 · Individualized Grammar Assessment System
+  </footer>
+
   <script>
-    // 이미지 포함 문제를 제외한 중1 전체 문법 데이터
     const QUESTIONS = [
   {
     "category": "be동사",
@@ -3020,7 +3176,7 @@
   }
 ];
 
-    const TIME_LIMIT = 10; // 한 문제당 10초 제한
+    const TIME_LIMIT = 10;
     let selectedRange = [];
     let currentQuiz = [];
     let currentQuizTitle = "";
@@ -3029,12 +3185,11 @@
     let timerInterval = null;
     let timeLeft = TIME_LIMIT;
 
-    // 카테고리 목록 및 순서 유지
     const CATEGORIES = [];
     const CAT_MAP = {};
     QUESTIONS.forEach(q => {
       if (!CAT_MAP[q.category]) {
-        CAT_MAP[q.category] = { lesson: q.lesson, items: [] };
+        CAT_MAP[q.category] = { items: [] };
         CATEGORIES.push(q.category);
       }
       CAT_MAP[q.category].items.push(q);
@@ -3060,29 +3215,17 @@
       rangeGrid.innerHTML = "";
 
       CATEGORIES.forEach(cat => {
-        const info = CAT_MAP[cat];
-
-        // 1. 단일 문법별 테스트 버튼
         const sBtn = document.createElement("button");
         sBtn.className = "grammar-chip";
-        sBtn.innerHTML = `
-          <div class="chip-lesson">${info.lesson}</div>
-          <div class="chip-title">${cat}</div>
-          <div class="chip-count">${info.items.length}문제 보유 (10문제 출제)</div>
-        `;
+        sBtn.innerHTML = `<div class="chip-title">${cat}</div>`;
         sBtn.onclick = () => startSingleTest(cat);
         singleGrid.appendChild(sBtn);
 
-        // 2. 구간 테스트 선택 칩
         const rBtn = document.createElement("button");
         rBtn.className = "grammar-chip";
         rBtn.id = "range-chip-" + cat;
         if (selectedRange.includes(cat)) rBtn.classList.add("selected");
-        rBtn.innerHTML = `
-          <div class="chip-lesson">${info.lesson}</div>
-          <div class="chip-title">${cat}</div>
-          <div class="chip-count">${info.items.length}문제</div>
-        `;
+        rBtn.innerHTML = `<div class="chip-title">${cat}</div>`;
         rBtn.onclick = () => toggleRangeCat(cat, rBtn);
         rangeGrid.appendChild(rBtn);
       });
@@ -3182,7 +3325,7 @@
 
       const q = currentQuiz[currentIndex];
       document.getElementById("quiz-progress-label").textContent = `${currentIndex + 1} / ${currentQuiz.length}`;
-      document.getElementById("quiz-cat-tag").textContent = `${q.lesson} | ${q.category}`;
+      document.getElementById("quiz-cat-tag").textContent = q.category;
       document.getElementById("quiz-question-text").textContent = q.q;
 
       const optContainer = document.getElementById("quiz-options");
@@ -3206,7 +3349,7 @@
         updateTimerUI();
         if (timeLeft <= 0) {
           clearInterval(timerInterval);
-          selectAnswer(-1); // 시간 초과 (오답 처리)
+          selectAnswer(-1);
         }
       }, 1000);
     }
@@ -3258,13 +3401,13 @@
       if (wrongList.length === 0) {
         container.innerHTML = `
           <div style="text-align:center; padding:36px 20px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px;">
-            <div style="font-size:1.4rem; font-weight:800; color:#166534;">🎉 만점입니다! 틀린 문제가 없습니다.</div>
-            <p style="color:#15803d; margin-top:8px;">완벽하게 이해했어요. 다음 단계에도 도전해 보세요!</p>
+            <div style="font-size:1.4rem; font-weight:800; color:#166534;">만점입니다! 틀린 문제가 없습니다.</div>
+            <p style="color:#15803d; margin-top:8px;">완벽하게 이해했습니다. 다음 단계에도 도전해 보세요.</p>
           </div>
         `;
       } else {
         const heading = document.createElement("h3");
-        heading.style.cssText = "font-size:1.15rem; font-weight:800; margin-bottom:14px; color:#dc2626;";
+        heading.style.cssText = "font-size:1.15rem; font-weight:800; margin-bottom:14px; color:#b91c1c;";
         heading.textContent = `오답 정리 (${wrongList.length}문제)`;
         container.appendChild(heading);
 
@@ -3284,7 +3427,7 @@
               <strong>정답:</strong> ${q.options[q.ans]}<br>
               <strong>해설:</strong> ${q.exp}
             </div>
-            <div class="note-area-title">✏️ 오답 정리 (왜 틀렸는지 작성하세요)</div>
+            <div class="note-area-title">오답 정리 (왜 틀렸는지 작성하세요)</div>
             <div class="note-line"></div>
             <div class="note-line"></div>
             <div class="note-line"></div>
