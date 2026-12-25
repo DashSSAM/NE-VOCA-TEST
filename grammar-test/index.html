@@ -194,12 +194,28 @@
       box-shadow: 0 6px 18px rgba(198, 161, 91, 0.14);
     }
 
-    .grade-btn.active:hover {
+    .grade-btn.active:hover,
+    .grade-btn.active.selected,
+    .grade-btn.active:focus-visible {
       transform: translateY(-4px);
       box-shadow: var(--shadow-hover);
       background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%);
       color: #fff;
       border-color: var(--navy);
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .grade-btn.active.selected .grade-badge,
+    .grade-btn.active:focus-visible .grade-badge {
+      background: rgba(229, 203, 148, 0.2);
+      color: var(--gold-light);
+      border-color: rgba(229, 203, 148, 0.45);
+    }
+
+    .grade-btn.active.selected .grade-sub,
+    .grade-btn.active:focus-visible .grade-sub {
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .grade-btn.active:hover .grade-badge {
@@ -913,7 +929,7 @@
       </div>
 
       <div class="grade-grid">
-        <button class="grade-btn active" onclick="openMiddle1()">
+        <button id="btn-m1-test" type="button" class="grade-btn active" aria-pressed="false" onclick="handleMiddle1Button(this)">
           <div class="grade-badge">OPEN</div>
           <div class="grade-title">중1 TEST</div>
           <div class="grade-sub">실전 문법 완성 평가</div>
@@ -4245,10 +4261,28 @@ What's the weather like there?",
       if (viewId !== "view-quiz") {
         setQuizMode(false);
       }
+      if (viewId === "view-home") {
+        const btn = document.getElementById("btn-m1-test");
+        if (btn) {
+          btn.classList.remove("selected");
+          btn.setAttribute("aria-pressed", "false");
+        }
+      }
       ["view-home", "view-m1-menu", "view-quiz", "view-result"].forEach(v => {
         const el = document.getElementById(v);
         if (el) el.classList.toggle("hidden", v !== viewId);
       });
+    }
+
+    function handleMiddle1Button(btnEl) {
+      const btn = btnEl || document.getElementById("btn-m1-test");
+      if (btn) {
+        btn.classList.add("selected");
+        btn.setAttribute("aria-pressed", "true");
+      }
+      setTimeout(() => {
+        openMiddle1();
+      }, 140);
     }
 
     function openMiddle1() {
