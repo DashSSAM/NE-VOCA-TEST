@@ -134,7 +134,7 @@
     }
 
     .hidden {
-      display: none !important;
+      display: none;
     }
 
     .home-hero {
@@ -929,7 +929,7 @@
       </div>
 
       <div class="grade-grid">
-        <button id="btn-m1-test" type="button" class="grade-btn active" aria-pressed="false" onclick="handleMiddle1Button(this)">
+        <button id="btn-m1-test" type="button" class="grade-btn active" aria-pressed="false">
           <div class="grade-badge">OPEN</div>
           <div class="grade-title">중1 TEST</div>
           <div class="grade-sub">실전 문법 완성 평가</div>
@@ -4270,7 +4270,14 @@ What's the weather like there?",
       }
       ["view-home", "view-m1-menu", "view-quiz", "view-result"].forEach(v => {
         const el = document.getElementById(v);
-        if (el) el.classList.toggle("hidden", v !== viewId);
+        if (!el) return;
+        if (v === viewId) {
+          el.classList.remove("hidden");
+          el.style.display = "";
+        } else {
+          el.classList.add("hidden");
+          el.style.display = "none";
+        }
       });
     }
 
@@ -4280,9 +4287,7 @@ What's the weather like there?",
         btn.classList.add("selected");
         btn.setAttribute("aria-pressed", "true");
       }
-      setTimeout(() => {
-        openMiddle1();
-      }, 140);
+      openMiddle1();
     }
 
     function openMiddle1() {
@@ -4360,9 +4365,23 @@ What's the weather like there?",
       startQuiz(pool, `중1 구간 테스트 (${pool.length}문제)`);
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
+    function initApp() {
+      const m1Btn = document.getElementById("btn-m1-test");
+      if (m1Btn && !m1Btn.dataset.bound) {
+        m1Btn.dataset.bound = "1";
+        m1Btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          handleMiddle1Button(m1Btn);
+        });
+      }
       renderMiddle1Menu();
-    });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
 
     // 키보드 1~5 단축키 지원
     document.addEventListener("keydown", (e) => {
