@@ -788,6 +788,11 @@
       align-items: center;
     }
 
+    .option-text {
+      display: block;
+      width: 100%;
+    }
+
     .quiz-bottom-bar {
       flex-shrink: 0;
       margin-top: 12px;
@@ -3878,11 +3883,14 @@
       q.options.forEach((optText, idx) => {
         const btn = document.createElement("button");
         btn.className = "option-btn";
+        const textSpan = document.createElement("span");
+        textSpan.className = "option-text";
         if (Array.isArray(q.optionsHtml) && q.optionsHtml[idx]) {
-          btn.innerHTML = q.optionsHtml[idx];
+          textSpan.innerHTML = q.optionsHtml[idx];
         } else {
-          btn.textContent = optText;
+          textSpan.textContent = optText;
         }
+        btn.appendChild(textSpan);
         btn.onclick = () => selectAnswer(idx);
         if (idx < 3) {
           leftCol.appendChild(btn);
