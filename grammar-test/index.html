@@ -3494,7 +3494,7 @@
 
     function startPrepCountdown(title) {
       setQuizMode(false);
-      if (id !== "view-quiz") { setQuizMode(false); }
+      // removed invalid id check
       ["view-home", "view-m1-menu", "view-quiz", "view-result"].forEach(v => {
         document.getElementById(v).classList.add("hidden");
       });
@@ -3728,6 +3728,24 @@
       stopAllTimers();
       setQuizMode(false);
       showView("view-result");
+    }
+
+    
+    const GRAMMAR_CATEGORIES = [...new Set(QUESTIONS.map(q => q.category))];
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startSingleGrammarTest(category) {
+      const filtered = QUESTIONS.filter(q => q.category === category);
+      const pool = shuffleArray(filtered).slice(0, Math.min(10, filtered.length));
+      startQuiz(pool, `중1 ${category} (10문제)`);
     }
 
     // 키보드 1~5 단축키 지원
