@@ -3748,6 +3748,96 @@
       startQuiz(pool, `중1 ${category} (10문제)`);
     }
 
+
+    function showView(viewId) {
+      if (viewId !== "view-quiz") {
+        setQuizMode(false);
+      }
+      ["view-home", "view-m1-menu", "view-quiz", "view-result"].forEach(v => {
+        const el = document.getElementById(v);
+        if (el) el.classList.toggle("hidden", v !== viewId);
+      });
+    }
+
+    function openMiddle1() {
+      renderMiddle1Menu();
+      showView("view-m1-menu");
+    }
+
+    function renderMiddle1Menu() {
+      const singleGrid = document.getElementById("single-grammar-grid");
+      const rangeGrid = document.getElementById("range-grammar-grid");
+      if (!singleGrid || !rangeGrid) return;
+      singleGrid.innerHTML = "";
+      rangeGrid.innerHTML = "";
+
+      GRAMMAR_CATEGORIES.forEach(cat => {
+        const sBtn = document.createElement("button");
+        sBtn.type = "button";
+        sBtn.className = "grammar-chip";
+        sBtn.innerHTML = `<span class="chip-title">${cat}</span>`;
+        sBtn.onclick = () => startSingleGrammarTest(cat);
+        singleGrid.appendChild(sBtn);
+
+        const rBtn = document.createElement("button");
+        rBtn.type = "button";
+        rBtn.className = "grammar-chip" + (selectedRange.includes(cat) ? " selected" : "");
+        rBtn.innerHTML = `<span class="chip-title">${cat}</span>`;
+        rBtn.onclick = () => toggleRangeCategory(cat);
+        rangeGrid.appendChild(rBtn);
+      });
+
+      updateRangeStatus();
+    }
+
+    function toggleRangeCategory(cat) {
+      const idx = selectedRange.indexOf(cat);
+      if (idx >= 0) {
+        selectedRange.splice(idx, 1);
+      } else {
+        if (selectedRange.length >= 4) {
+          alert("구간 테스트는 최대 4가지 문법까지만 선택할 수 있습니다.");
+          return;
+        }
+        selectedRange.push(cat);
+      }
+      renderMiddle1Menu();
+    }
+
+    function clearRangeSelection() {
+      selectedRange = [];
+      renderMiddle1Menu();
+    }
+
+    function updateRangeStatus() {
+      const statusEl = document.getElementById("range-status");
+      const startBtn = document.getElementById("btn-start-range");
+      const count = selectedRange.length;
+      if (statusEl) {
+        statusEl.textContent = `선택됨: ${count} / 4` + (count >= 2 ? ` (${count === 2 ? 10 : 20}문제)` : "");
+      }
+      if (startBtn) {
+        startBtn.disabled = count < 2;
+      }
+    }
+
+    function startLevel1Test() {
+      const pool = shuffleArray(QUESTIONS).slice(0, Math.min(30, QUESTIONS.length));
+      startQuiz(pool, "중1 Level 1 TEST (30문제)");
+    }
+
+    function startRangeTest() {
+      if (selectedRange.length < 2) return;
+      const count = selectedRange.length === 2 ? 10 : 20;
+      const filtered = QUESTIONS.filter(q => selectedRange.includes(q.category));
+      const pool = shuffleArray(filtered).slice(0, Math.min(count, filtered.length));
+      startQuiz(pool, `중1 구간 테스트 (${pool.length}문제)`);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderMiddle1Menu();
+    });
+
     // 키보드 1~5 단축키 지원
     document.addEventListener("keydown", (e) => {
       const quizView = document.getElementById("view-quiz");
