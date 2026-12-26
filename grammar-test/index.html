@@ -859,6 +859,49 @@
       }
     }
   
+
+    .question-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 26px;
+      padding: 0 8px;
+      margin-right: 8px;
+      border-radius: 7px;
+      background: var(--gold-pale);
+      color: var(--navy);
+      border: 1px solid rgba(198, 161, 91, 0.55);
+      font-size: 0.92rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .q-prompt {
+      font-weight: 700;
+      color: var(--navy);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px dashed #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .q-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .q-line {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border-left: 3px solid rgba(12, 25, 44, 0.16);
+    }
+
     .q-underline {
       text-decoration: underline;
       text-decoration-thickness: 2px;
@@ -918,22 +961,22 @@
       </div>
 
       <div class="grade-grid">
-        <button type="button" class="grade-btn active" onclick="openMiddle1()">
+        <button class="grade-btn active" onclick="openMiddle1()">
           <div class="grade-badge">OPEN</div>
           <div class="grade-title">중1 TEST</div>
           <div class="grade-sub">실전 문법 완성 평가</div>
         </button>
-        <button type="button" class="grade-btn active" onclick="openMiddle2()">
+        <button class="grade-btn active" onclick="openMiddle2()">
           <div class="grade-badge">OPEN</div>
           <div class="grade-title">중2 TEST</div>
           <div class="grade-sub">실전 문법 완성 평가 (26개 단원)</div>
         </button>
-        <button type="button" class="grade-btn disabled" disabled>
+        <button class="grade-btn disabled" disabled>
           <div class="grade-badge">PREPARING</div>
           <div class="grade-title">중3 TEST</div>
           <div class="grade-sub">추후 업데이트 예정</div>
         </button>
-        <button type="button" class="grade-btn disabled" disabled>
+        <button class="grade-btn disabled" disabled>
           <div class="grade-badge">PREPARING</div>
           <div class="grade-title">고등 TEST</div>
           <div class="grade-sub">추후 업데이트 예정</div>
@@ -3755,90 +3798,6 @@
 ];
     const M2_QUESTIONS = [
   {
-    "category": "to부정사 형용사",
-    "lesson": "중2",
-    "q": "다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> We need something to eat.",
-    "options": [
-      "① She went to the station to meet her father.",
-      "② He decided to find a way to help her.",
-      "③ How long do you plan to stay in Hong Kong?",
-      "④ Are there any good movies to see these days?",
-      "⑤ My dream is to become a scientist."
-    ],
-    "ans": 3,
-    "exp": "주어진 문장은 to부정사의 형용사적 용법① to부정사의 부사적 용법② to부정사의 명사적 용법③ to부정사의 명사적 용법⑤ to부정사의 명사적 용법17) ①: 주어진 문장은 to부정사의 형용사적 용법②, ③, ④ to부정사의 명사적 용법⑤ to부정사의 부사적 용법(목적)18) ④: 주어진 문장은 to부정사의 형용사적 용법①, ② to부정사의 명사적 용법③, ⑤ to부정사의 부사적 용법(목적)19) ②: 주어진 문장은 to부정사의 형용사적 용법나머지는 to부정사의 명사적 용법20) ③:주어진 문장은 to부정사의 형용사적 용법나머지는 "
-  },
-  {
-    "category": "to부정사 형용사",
-    "lesson": "중2",
-    "q": "다음 밑줄 친 부분 중 어법상 어색한 것은?",
-    "options": [
-      "① Do you have a book to read?",
-      "② Jenny has no friends to talk.",
-      "③ Give me some water to drink.",
-      "④ I have much work to do today.",
-      "⑤ There are many things to see in the zoo."
-    ],
-    "ans": 1,
-    "exp": "to talk →to talk with50) ①: to listen → to listen to51) ④: wearing → to wear52) ②: to write → to write with53) ⑤: to write on → to write with54) ④: to write → to write on55) ③, ⑤: ③ eating → to eat⑤ to write → to write on something to write (쓸 내용)something to write on (쓸 종이)something to write with ("
-  },
-  {
-    "category": "5형식 기본(make+O+OC)",
-    "lesson": "중2",
-    "q": "다음 주어진 우리말을 영어로 바르게 옮긴 것은?\n맛있는 음식을 먹는 것은 너를 더 뚱뚱하게 만든다.",
-    "options": [
-      "① Eat delicious food make you fat.",
-      "② Delicious food eat makes you fat.",
-      "③ Delicious food makes you fatter.",
-      "④ Eating delicious food makes you fatter.",
-      "⑤ Food eat delicious makes you fatter."
-    ],
-    "ans": 3,
-    "exp": "동명사 주어를 쓰고 ‘make+목적어+형용사’ 구조로 쓴다.19) ⑤: ‘~을 만들다’; 나머지는 keep+목적어+형용사 ‘~을 …한 상태로 유지하다’20) ①: ‘make+간접목적어+직접목적어’의 4형식 문장으로 ‘~에게 ...을 만들어주다’의 의미이다.나머지는 ‘make+목적어+목적보어’의 5형식 문장이다.21) ④22) ③: 보기문(음식 냄새가 나를 배고프게 만들었다.)의 made는 ‘~가 ...하게 하다’라는 뜻의 5형식 동사로 5형식 구문인 ‘S+V+O+O.C’ 구문을 찾는다.① 그녀는 우리 모두에게 커피를 만들어 주었다."
-  },
-  {
-    "category": "가주어It",
-    "lesson": "중2",
-    "q": "다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is impossible to change the decision.",
-    "options": [
-      "① They are glad to make the plan.",
-      "② This is your decision to fix everything.",
-      "③ It is good to have a pen to write with.",
-      "④ It is not easy for me to play the clarinet.",
-      "⑤ It is something to talk about only between you and me."
-    ],
-    "ans": 3,
-    "exp": "to부정사의 명사적 용법(진주어)① to부정사의 부사적 용법(감정의 원인)②, ③, ⑤ to부정사의 형용사적 용법38) ④: to부정사의 명사적용법(주어)① 부사적용법(목적)② 부사적용법(감정의 원인)③ 명사적용법(보어)⑤ 형용사적용법39) ⑤: to부정사의 명사적 용법(진주어)①, ④ to부정사의 형용사적 용법② to부정사의 부사적 용법(목적)③ be going to용법40) ⑤: to부정사의 부사적 용법. 나머지는 명사적 용법41) ④: 비인칭 주어 It, 나머지는 가주어 It42) ②: 대명사 It, 나머지는 가주어 It43)"
-  },
-  {
-    "category": "가주어It",
-    "lesson": "중2",
-    "q": "다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
-    "options": [
-      "① It is important to follow the rules.",
-      "② It is not good to talk back to your parents.",
-      "③ It is difficult to understand other language and culture.",
-      "④ It was I that loved you.",
-      "⑤ It is easy to finish the work in a day."
-    ],
-    "ans": 3,
-    "exp": "It - that 강조, 나머지는 가주어 It53) ③: 비인칭 주어 It, 나머지는 가주어 It54) ③: 비인칭 주어 It, 나머지는 가주어 It55) ⑤: 비인칭 주어 It, 나머지는 가주어 It56) ④: 비인칭 주어 It, 나머지는 가주어 It57) ①, ④ : ② to diligent → to be diligent③ to going → to go⑤ easily → easy58) ②, ⑤ : ② 대명사 it⑤ 비인칭 주어 it나머지는 가주어 It59) ①, ③ : ① 비인칭 ② 대명사 ③ 가주어④ 대명사 ⑤ 대명사60) ④"
-  },
-  {
-    "category": "가주어It",
-    "lesson": "중2",
-    "q": "다음 중 어법상 옳은 문장은?",
-    "options": [
-      "① It is important which drink plenty of water.",
-      "② It is fun to playing soccer with friends.",
-      "③ It is good get up early in the morning.",
-      "④ It isn't easy to get a good grade in math.",
-      "⑤ Is that useful to learn English grammar?"
-    ],
-    "ans": 3,
-    "exp": "① which → to② playing → play③ get up → to get up⑤ Is that → Is it62) ②, ④ : ① for she → for her③ to having → to have⑤ for him → of him (to부정사의 의미상 주어를 나타날 때 사람의 성격을 나타내는 형용사 뒤에서는 ‘of+목적격’으로 쓴다.*rude 무례한63) ①, ⑤ : ① for → to⑤ playing → play64) ①: ⓐ Its →It’sⓑ that → itⓓ by me → for meⓕ that → itⓖ swi"
-  },
-  {
     "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "다음 중 어법상 옳은 문장은?",
@@ -3883,7 +3842,7 @@
   {
     "category": "so+형,부+that",
     "lesson": "중2",
-    "q": "Choose all sentences which are correct when two sentences in the box are combined into one sentence.\n• I was very sick yesterday. • I couldn't go to school.",
+    "q": "Choose all sentences which are correct when two sentences in the box are combined into one sentence.\n\n• I was very sick yesterday. \n• I couldn't go to school.",
     "options": [
       "① Because I was very sick yesterday, I couldn't go to school.",
       "② I was too sick yesterday, but I could go to school.",
@@ -3892,7 +3851,7 @@
       "⑤ I was so sick yesterday that I couldn't go to school yesterday."
     ],
     "ans": 0,
-    "exp": ", ④, ⑤ : • I was very sick yesterday.(원인)• I couldn’t go to school.(결과)① 나는 어제 너무 아팠기 때문에, 학교에 가지 못했다.④ 나는 어제 너무 아팠다. 그래서 학교에 가지 못했다.⑤ 나는 어제 너무 아파서 학교에 가지 못했다.[오답]② 나는 어제 너무 아팠지만 학교에 갈 수 있었다.③ 비록 나는 어제 너무 아팠지만, 학교에 갔다.18) ③: [so+형용사/부사+that+주어+can/could] Lesson"
+    "exp": ", ④, ⑤ : • I was very sick yesterday.(원인)• I couldn’t go to school.(결과)① 나는 어제 너무 아팠기 때문에, 학교에 가지 못했다.④ 나는 어제 너무 아팠다. 그래서 학교에 가지 못했다.⑤ 나는 어제 너무 아파서 학교에 가지 못했다.[오답]② 나는 어제 너무 아팠지만 학교에 갈 수 있었다.③ 비록 나는 어제 너무 아팠지만, 학교에 갔다."
   },
   {
     "category": "so+형,부+that",
@@ -3906,7 +3865,7 @@
       "⑤ Because you are very young, you can't see this movie."
     ],
     "ans": 3,
-    "exp": "‘~해서 ...할 수 있다’나머지는 ~해서 ... 할 수 없다‘71) ④: ④번 문장 중 ‘so that’이하가 나타내는 절의 의미는 ‘목적’을 나타내는 부사절로 다른 문장들과는 의미의 차이가 있다. 나머지는 모두 ‘차가 비싸서 살 수가 없었다.’의 의미이다.72) ③: ‘재킷을 입을 수 없기 때문에 그녀는 매우 뚱뚱하다.‘ 나머지는 ’그녀가 매우 뚱뚱해서 재킷을 입을 수 없다.‘의 의미."
+    "exp": "‘~해서 ...할 수 있다’나머지는 ~해서 ... 할 수 없다‘71) ④: ④번 문장 중 ‘so that’이하가 나타내는 절의 의미는 ‘목적’을 나타내는 부사절로 다른 문장들과는 의미의 차이가 있다. 나머지는 모두 ‘차가 비싸서 살 수가 없었다.’의 의미이다."
   },
   {
     "category": "so+형,부+that",
@@ -3920,7 +3879,7 @@
       "⑤ She was honest so that she couldn't tell a lie."
     ],
     "ans": 4,
-    "exp": "⑤번 보기를 제외하고 모두 ‘그녀가 너무 정직해서 거짓말을 할 수 없었다’라는 뜻의 문장이다.74) ③: ③번 보기를 제외하고 나머지 보기는 모두 ‘나는 아침을 먹기 위해서 일찍 일어났다’의 의미를 나타낸다. ③번 보기는 ‘나는 매우 일찍 일어나서 아침을 먹을 수 있었다’라는 뜻을 나타낸다.75) ⑤: ⑤번 보기는 ‘그가 긴장했을 때, 그는 말하지 않으려고 노력했다’라는 뜻이다. 나머지 보기는 모두 ‘그는 너무 긴장해서 한 마디도 할 수 없었다.’란 뜻이다.76) ③: ‘~보기에 충분한‘이라는 긍정의 의미이고 나머지는 ’~볼 수 없"
+    "exp": "⑤번 보기를 제외하고 모두 ‘그녀가 너무 정직해서 거짓말을 할 수 없었다’라는 뜻의 문장이다."
   },
   {
     "category": "so+형,부+that",
@@ -3934,7 +3893,7 @@
       "⑤ He worked hard so that he might pass the exam.= He worked hard in order that he might not pass the exam."
     ],
     "ans": 4,
-    "exp": "might not pass → might pass86) ④: couldn’t → could87) ②: → She swam every day in order to stay healthy88) ③: could play → could not play89) ⑤: ‘그녀의 노래는 너무 아름다워서 우리는 말하는 것을 멈추었다.’와 ‘그녀의 노래는 너무 아름다워서 우리는 말하는 것을 멈출 수 없었다.’의 상반된 뜻이다.90) ⑤: ① very good → so good② could solve → could not solve③ she answer"
+    "exp": "might not pass → might pass86) ④: couldn’t → could87) ②: → She swam every day in order to stay healthy88) ③: could play → could not play89) ⑤: ‘그녀의 노래는 너무 아름다워서 우리는 말하는 것을 멈추었다.’와 ‘그녀의 노래는 너무 아름다워서 우리는 말하는 것을 멈출 수 없었다.’의 상반된 뜻이다."
   },
   {
     "category": "5형식(want,tell,ask+O+toV)",
@@ -3948,7 +3907,7 @@
       "⑤ We heard laughing somebody loudly."
     ],
     "ans": 2,
-    "exp": "20) ③21) ④: buy → to buywant는 목적격보어로 to부정사를 갖는 동사이므로 buy를 to buy로 고쳐 써야 한다.22) ③: Brown씨는 그들에게 늦지 말라고 말했다.[tell+목적어+목적격보어(to부정사)]~에게 … 하라고 말하다 ※ to부정사 부정은 to부정사 앞에 not을 써서 표현한다. 동사 tell이 「tell+목적어+목적격보어(to부정사)」로 쓰여 ‘~에게 … 하라고 말하다’라는 의미를 갖는다. to부정사를 부정할 때는 to부정사 앞에 not을 쓴다.[제시문] Brown씨는 그들에게 늦지 말라고 말"
+    "exp": "20) ③21) ④: buy → to buywant는 목적격보어로 to부정사를 갖는 동사이므로 buy를 to buy로 고쳐 써야 한다."
   },
   {
     "category": "5형식(want,tell,ask+O+toV)",
@@ -3976,7 +3935,7 @@
       "⑤ She advised her daughter to stop playing computer games."
     ],
     "ans": 1,
-    "exp": "to stop → stop52) ②: ① enable은 to부정사를 목적보어로 취하기 때문에 move는 to move로 고쳐야 한다.③ to 다음에 동사원형이 와야 하므로 to be successful로 고쳐야 한다.④ 목적어는 목적격으로 써야 하므로 our는 us로 고쳐야 한다.⑤ to 다음에는 동사원형이 와야 하므로 명사형 communication은 communicate로 고쳐야 한다.53) ②, ⑤: ① get은 목적격보어로 to부정사나 과거분사를 취하는 동사로 wash는 to wash로 고쳐야 알맞다.③ advise는 to부"
+    "exp": "to stop → stop52) ②: ① enable은 to부정사를 목적보어로 취하기 때문에 move는 to move로 고쳐야 한다.③ to 다음에 동사원형이 와야 하므로 to be successful로 고쳐야 한다.④ 목적어는 목적격으로 써야 하므로 our는 us로 고쳐야 한다.⑤ to 다음에는 동사원형이 와야 하므로 명사형 communication은 communicate로 고쳐야 한다."
   },
   {
     "category": "as~as 원급비교",
@@ -4029,7 +3988,7 @@
       "② An artist painted the picture in 1889. = The picture was painted in 1889.",
       "③ They speak English in Canada. = English is spoken in Canada.",
       "④ Your son broke my kitchen window. = My kitchen window was broken by your son.",
-      "⑤ The fire destroyed my house. = My house was destroyed by the fire. 1"
+      "⑤ The fire destroyed my house. = My house was destroyed by the fire."
     ],
     "ans": 0,
     "exp": "① taken care of me → taken care of by me101) ⑤: founded → foundfound가 동사원형으로 쓰이는 경우는 ‘설립하다’라는 의미를 나타낸다. (found - founded - founded)102) ⑤: forgot → forgotten"
@@ -4046,7 +4005,7 @@
       "⑤ He will bring the book tomorrow. = The book will be brought by him tomorrow."
     ],
     "ans": 3,
-    "exp": "weren't grew → weren't grown104) ⑤: 5형식 문장의 수동태이므로 ‘He was called Jack by us.’로 써야 한다.105) ③: ⓐ → The children are taken care of by her.ⓒ → He was elected our president by us.5형식 문장 수동태는 「목적어+be+과거분사+목적격 보어」로 쓴다.ⓓ → English is taught to us by her. 4형식 문장에서 직접 목적어가 주어로 쓰인 경우이므로 「be+p.p.+전치사(to, for, "
+    "exp": "weren't grew → weren't grown104) ⑤: 5형식 문장의 수동태이므로 ‘He was called Jack by us.’로 써야 한다."
   },
   {
     "category": "as~as 원급비교",
@@ -4074,7 +4033,7 @@
       "⑤ Brad"
     ],
     "ans": 1,
-    "exp": "as+형용사/부사+as는 ‘~만큼 ...한’이라는 뜻으로 형용사, 부사의 원급을 이용하여 동등한 두 대상을 비교하는 동등 비교이다.2) ②: 코끼리만큼 많이 먹는다고 해야 자연스러우므로 much가 들어가야 하며, as ~ as 사이에는 원급을 쓴다.3) ②: as+형용사/부사+as는 ‘~만큼 ...한’이라는 뜻으로 형용사, 부사의 원급을 이용하여 동등한 두 대상을 비교하는 동등 비교이다.4) ②: as와 as사이에는 형용사, 부사의 원급이 온다. ①번의 경우, (B)에 올 말로 big은 run과 의미상 어울리지 않는다.5) ①, ③"
+    "exp": "as+형용사/부사+as는 ‘~만큼 ...한’이라는 뜻으로 형용사, 부사의 원급을 이용하여 동등한 두 대상을 비교하는 동등 비교이다."
   },
   {
     "category": "as~as 원급비교",
@@ -4085,7 +4044,7 @@
       "② Justin is taller than Ted.",
       "③ Junho is as tall as Justin.",
       "④ Junho is taller than Justin.",
-      "⑤ Ted is not as tall as Junho and Justin. 4개정"
+      "⑤ Ted is not as tall as Junho and Justin."
     ],
     "ans": 1,
     "exp": ", ③, ⑤ : [as+형용사/부사의 원급+as] ‘~만큼 ~한/하게’라는 의미로 둘을 비교하여 두 대상의 정도가 같음을 비교한다.[형용사/부사의 비교급+than] ‘~만큼 ~한’[not as+형용사/부사의 원급+as] ’~만큼 ~하지 않은‘"
@@ -4099,10 +4058,10 @@
       "② ⓒ, ⓔ",
       "③ ⓐ, ⓑ, ⓕ",
       "④ ⓑ, ⓓ, ⓔ",
-      "⑤ ⓑ, ⓒ, ⓓ 2"
+      "⑤ ⓑ, ⓒ, ⓓ"
     ],
     "ans": 2,
-    "exp": "→ Because I was so busy, I didn't call you yesterday. or I didn't call you because I was so busy.58) ②: [so+형용사/부사+that+주어+can/could] ‘매우 ~해서 ...하다’는 [enough to+동사원형] 형태로 나타낼 수 있다.59) ①: ② She is too old to carry the bag.= She is so old that she cannot carry the bag.③ They are too short to press the"
+    "exp": "→ Because I was so busy, I didn't call you yesterday. or I didn't call you because I was so busy."
   },
   {
     "category": "too~to(너무 ~해서 할수X)",
@@ -4113,10 +4072,10 @@
       "② Jenny is too young to drive a car.",
       "③ Jenny is very young to drive a car.",
       "④ Jenny is so young that I can't drive a car.",
-      "⑤ Jenny is too young that I can't drive a car. 2"
+      "⑤ Jenny is too young that I can't drive a car."
     ],
     "ans": 3,
-    "exp": "사역동사 make는 목적어와 목적격보어의 관계가 능동일 때 목적격보어로 원형부정사가 쓰이고 나머지는 to부정사가 쓰인다.9) ④: have + 목적어 + 목적격보어(동사원형)나머지는 to부정사를 목적격보어로 하는 동사이다.10) ②: [make+목적어+목적보어]의 5형식 문장에 사용될 때 목적보어로 명사, 형용사, 동사원형이 올 수 있다.11) ③: 동사 want는 목적격 보어자리에 to부정사가 온다. 나머지 동사는 사역동사로 목적격 보어자리에 동사원형이 온다."
+    "exp": "사역동사 make는 목적어와 목적격보어의 관계가 능동일 때 목적격보어로 원형부정사가 쓰이고 나머지는 to부정사가 쓰인다."
   },
   {
     "category": "too~to(너무 ~해서 할수X)",
@@ -4130,7 +4089,7 @@
       "⑤ He is that young so he can't read the newspaper."
     ],
     "ans": 1,
-    "exp": "[so+형용사/부사+that+주어+can’t/couldn't]‘너무 ~해서 ...할 수 없(었)다’12) ③: [so+형용사/부사+that+주어+can’t/couldn't]‘너무 ~해서 ...할 수 없(었)다’13) ⑤: [so+형용사/부사+that+주어+can’t+동사원형] ‘너무 ~해서 ...하지 못하다/할 수 없다’14) ⑤: [so+형용사/부사+that+주어+can’t/couldn't]‘너무 ~해서 ...할 수 없다’= [too+형용사/부사+to+동사원형]15) ②: [too+형용사/부사+to+V] ‘너무 ~해서 ...하지 "
+    "exp": "[so+형용사/부사+that+주어+can’t/couldn't]‘너무 ~해서 ...할 수 없(었)다’12) ③: [so+형용사/부사+that+주어+can’t/couldn't]‘너무 ~해서 ...할 수 없(었)다’13) ⑤: [so+형용사/부사+that+주어+can’t+동사원형] ‘너무 ~해서 ...하지 못하다/할 수 없다’14) ⑤: [so+형용사/부사+that+주어+can’t/couldn't]‘너무 ~해서 ...할 수 없다’= [too+형용사/부사+to+동사원형]15) ②: [too+형용사/부사+to+V] ‘너무 ~해서 ...하지"
   },
   {
     "category": "too~to(너무 ~해서 할수X)",
@@ -4144,7 +4103,7 @@
       "⑤ She is so tired that she can take a shower."
     ],
     "ans": 0,
-    "exp": ", ④: happily → happymake+목적어+목적격보어(형용사) → 5형식make+목적어+목적격보어(동사원형) → 5형식make+간접목적어+직접목적어 → 4형식My mother made me some cookies.(엄마는 나에게 쿠키를 만들어 주셨다.)13) ②: 빈칸에는 목적보어로 동사원형을 쓰는 사역동가 적절하다.14) ⑤: ask+목적어+목적격보어(to+동사원형) …가 ~하게 만들다make(have, let)+목적어+목적격보어(동사원형) …가 ~하게 만들다(시키다)help+목적어+목적격보어(to+동사원형or동사원형)…"
+    "exp": ", ④: happily → happymake+목적어+목적격보어(형용사) → 5형식make+목적어+목적격보어(동사원형) → 5형식make+간접목적어+직접목적어 → 4형식My mother made me some cookies.(엄마는 나에게 쿠키를 만들어 주셨다.)13) ②: 빈칸에는 목적보어로 동사원형을 쓰는 사역동가 적절하다."
   },
   {
     "category": "too~to(너무 ~해서 할수X)",
@@ -4172,7 +4131,7 @@
       "⑤ Badminton is very popular. You often see people playing it in the park.⟶ Badminton is so popular that you often see people playing it in the park."
     ],
     "ans": 2,
-    "exp": "→ Because I was so busy, I didn't call you yesterday. or I didn't call you because I was so busy.58) ②: [so+형용사/부사+that+주어+can/could] ‘매우 ~해서 ...하다’는 [enough to+동사원형] 형태로 나타낼 수 있다.59) ①: ② She is too old to carry the bag.= She is so old that she cannot carry the bag.③ They are too short to press the"
+    "exp": "→ Because I was so busy, I didn't call you yesterday. or I didn't call you because I was so busy."
   },
   {
     "category": "간접의문문",
@@ -4200,7 +4159,7 @@
       "⑤ I want to know where my English teacher lives."
     ],
     "ans": 0,
-    "exp": "know의 목적어 자리에 간접의문문이 위치했으므로 「의문사+주어+동사」 어순이 되어야 한다. what color it is로 고쳐야 한다.68) ③: ① that → if[whether]② hold → be held④ that → if[whether]⑤ should I → I should69) ④: what is the problem → what the problem is70) ④: ① where is Anne → where Anne is ② → When do you think he will come back? (주절의 동사에 th"
+    "exp": "know의 목적어 자리에 간접의문문이 위치했으므로 「의문사+주어+동사」 어순이 되어야 한다. what color it is로 고쳐야 한다."
   },
   {
     "category": "간접의문문",
@@ -4228,7 +4187,7 @@
       "⑤ We shouldn't have made reservations."
     ],
     "ans": 1,
-    "exp": "I wonder how he gets much money from his parents.가 올바른 문장이다.74) ①, ③ : ① does he put → he puts ③ When do you know → Do you know when75) ⑤: ① →What do you think the answer is?② → He has no idea how far it is from here.③ → She asked me if Lynn had a dictionary.④ → Can you tell me how high the prices a"
+    "exp": "I wonder how he gets much money from his parents.가 올바른 문장이다."
   },
   {
     "category": "간접의문문",
@@ -4242,7 +4201,7 @@
       "⑤ Nobody knows when the car accident did happened."
     ],
     "ans": 0,
-    "exp": ", ⑤ : ① where is he → where he is⑤ did happened → happened84) ③, ④ : ① do you know의 목적어 자리에 오는 간접의문문의 형태이므로 Do you know what movie she wants to see?가 맞다.② how는 의문부사로 hard를 수식해야하므로 The students knows how hard it is to be a scientist가 맞다.⑤ 주절이 do you think / believe / guess / suppose / say / imagine일 "
+    "exp": ", ⑤ : ① where is he → where he is⑤ did happened → happened84) ③, ④ : ① do you know의 목적어 자리에 오는 간접의문문의 형태이므로 Do you know what movie she wants to see?가 맞다.② how는 의문부사로 hard를 수식해야하므로 The students knows how hard it is to be a scientist가 맞다.⑤ 주절이 do you think / believe / guess / suppose / say / imagine일"
   },
   {
     "category": "간접의문문",
@@ -4284,7 +4243,7 @@
       "⑤ Can you find tricks that anything your eyes?"
     ],
     "ans": 0,
-    "exp": "선행사 anything다음에 「관계대명사+동사+목적어」의 형태로 영작하는 것이 적절하다.31) ②32) ④: a new camera가 사물이므로 관계대명사가 이끄는 형용사절이 이어질 때 관계대명사는 which 또는 that을 써야 한다. 또한 관계절은 주어나 목적어가 없는 불완전한 절이어야 한다. 주격 관계대명사일 경우, 주어가 없는 불완전한 절이 이어져야 하며, 관계절의 동사는 a new camera가 단수이므로 단수동사로 수일치해야 한다.33) ⑤: 선행사가 사람이므로 who를 쓴다.34) ②: 선행사가 동물이므로 which를 "
+    "exp": "선행사 anything다음에 「관계대명사+동사+목적어」의 형태로 영작하는 것이 적절하다.31) ②32) ④: a new camera가 사물이므로 관계대명사가 이끄는 형용사절이 이어질 때 관계대명사는 which 또는 that을 써야 한다. 또한 관계절은 주어나 목적어가 없는 불완전한 절이어야 한다. 주격 관계대명사일 경우, 주어가 없는 불완전한 절이 이어져야 하며, 관계절의 동사는 a new camera가 단수이므로 단수동사로 수일치해야 한다."
   },
   {
     "category": "주격관계대명사",
@@ -4298,7 +4257,7 @@
       "⑤ Wolfgang Amadeus Mozart is a name that everyone knows."
     ],
     "ans": 2,
-    "exp": "whom → who[that]53) ③: who → which[that]54) ②: are → is선행사는 The man이므로 단수동사 is로 수일치시킨다.55) ③: who → which[that]56) ③: ①, ⑤ which → who[that]②, ④ who → which[that]57) ⑤: who bake → who bakes58) ①: ② who → which[that]③ which → who[that]④ whom → who[that]⑤ who → which[that]59) ⑤: who → which[that]60) ⑤"
+    "exp": "whom → who[that]53) ③: who → which[that]54) ②: are → is선행사는 The man이므로 단수동사 is로 수일치시킨다."
   },
   {
     "category": "접속사 if",
@@ -4312,7 +4271,7 @@
       "⑤ If we walk to school, we'll be very late."
     ],
     "ans": 3,
-    "exp": "→ that (선생님은 Mary에게 그녀가 틀렸다고 말했다.)34) ③: will leave → leave‘만약~한다면’이라는 뜻으로 조건의 부사절을 이끄는 접속사 if는 [if+주어+동사]의 형태로 쓰며 if절에서는 현재 시제가 미래 시제를 대신한다.35) ④: he will arrive → he arrives⑤ 명사절을 이끄는 접속사로 사용되어 ‘그녀가 올지 안 올지’라고 해석한다.36) ②: If it will be → If it is ‘만약~한다면’이라는 뜻으로 조건의 부사절을 이끄는 접속사 if는 [if+주어+동사]의 형태"
+    "exp": "→ that (선생님은 Mary에게 그녀가 틀렸다고 말했다.)34) ③: will leave → leave‘만약~한다면’이라는 뜻으로 조건의 부사절을 이끄는 접속사 if는 [if+주어+동사]의 형태로 쓰며 if절에서는 현재 시제가 미래 시제를 대신한다."
   },
   {
     "category": "목적격관계대명사",
@@ -4326,7 +4285,7 @@
       "⑤ This is the movie _______ I wanted to see yesterday."
     ],
     "ans": 2,
-    "exp": "girl을 수식하는 소유격 관계대명사 whose, 나머지는 주격, 목적격 관계대명사 자리로 that이 온다.41) ⑤: 목적격 관계대명사①, ②, ③, ④ 주격 관계대명사42) ①: 목적격 관계대명사②, ③, ④, ⑤ 주격 관계대명사43) ④: 의문사①, ②, ③, ⑤ 관계대명사44) ②: 목적격 관계대명사①, ③, ④, ⑤ 주격 관계대명사45) ①: 명사절을 이끄는 접속사 that②, ③, ④, ⑤ 관계대명사46) ①: 목적격 관계대명사②, ④, ⑤ 주격 관계대명사③ 의문형용사47) ④: 명사절을 이끄는 접속사 that①, ②, "
+    "exp": "girl을 수식하는 소유격 관계대명사 whose, 나머지는 주격, 목적격 관계대명사 자리로 that이 온다."
   },
   {
     "category": "목적격관계대명사",
@@ -4354,7 +4313,7 @@
       "⑤ There is an old house which nobody lives in."
     ],
     "ans": 1,
-    "exp": "주격 관계대명사는 생략이 불가능하다.62) ②: ②는 주격관계대명사로 생략할 수 없고, 나머지 보기는 모두 목적격 관계대명사로 생략이 가능하다.63) ④: ④번만 주격관계대명사로 생략이 불가능하며, 나머지 보기는 모두 목적격 관계대명사로 생략이 가능하다.64) ④: 주격 관계대명사는 생략할 수 없다. 단, 「주격 관계대명사+be동사+현재분사/과거분사」의 형태인 경우 ‘주격 관계대명사+be동사’는 생략 가능하다. 그러므로 만약 ④의 밑줄이 that was cleaning일 경우, 함께 생략이 가능하다.나머지 보기는 목적격 관계대명사로"
+    "exp": "주격 관계대명사는 생략이 불가능하다."
   },
   {
     "category": "수동태",
@@ -4368,7 +4327,7 @@
       "⑤ The classroom is cleaned every day by student."
     ],
     "ans": 2,
-    "exp": "read의 과거분사형은 read이다.69) ②: ① → Where is coffee produced?③ → This bread was made by my sister.④ → The story is spoken in England.⑤ → Was your book found under the desk?70) ⑤: did not broken → was not broken71) ③: ① was written → was written by② invented → were invented by④ is painted → was painted⑤ d"
+    "exp": "read의 과거분사형은 read이다."
   },
   {
     "category": "수동태",
@@ -4424,7 +4383,7 @@
       "⑤ He will bring the book tomorrow. = The book will be brought by him tomorrow."
     ],
     "ans": 3,
-    "exp": "weren't grew → weren't grown104) ⑤: 5형식 문장의 수동태이므로 ‘He was called Jack by us.’로 써야 한다.105) ③: ⓐ → The children are taken care of by her.ⓒ → He was elected our president by us.5형식 문장 수동태는 「목적어+be+과거분사+목적격 보어」로 쓴다.ⓓ → English is taught to us by her. 4형식 문장에서 직접 목적어가 주어로 쓰인 경우이므로 「be+p.p.+전치사(to, for, "
+    "exp": "weren't grew → weren't grown104) ⑤: 5형식 문장의 수동태이므로 ‘He was called Jack by us.’로 써야 한다."
   },
   {
     "category": "have to",
@@ -4438,12 +4397,12 @@
       "⑤ You don’t have to do it if you don’t want to."
     ],
     "ans": 0,
-    "exp": "have to → don’t have to14) ④: ① have →has ② don‘t →doesn‘t ③ has → have ⑤ have → had15) ① : don't → not16) ①: Kevin이 두통이 있다고 했으므로 이와 어울리는 의미는 ‘나는 좀 쉬어야 해.’이다.17) ③: (A) don’t have to ~할 필요가 없다(B) should not ~해서는 안 된다(C) must ~해야 한다18) ③: ⓐ → don’t have to ⓑ →mustⓓ → had to ⓔ don’t have to19) ①: must"
+    "exp": "have to → don’t have to14) ④: ① have →has ② don‘t →doesn‘t ③ has → have ⑤ have → had15) ① : don't → not16) ①: Kevin이 두통이 있다고 했으므로 이와 어울리는 의미는 ‘나는 좀 쉬어야 해.’이다."
   },
   {
     "category": "수량 형용사",
     "lesson": "중2",
-    "q": "다음 두 문장을 한 문장으로 연결했을 때 자연스럽지 않은 것은?\n• Taiwan is the country.• I'm interested in Taiwan.",
+    "q": "다음 두 문장을 한 문장으로 연결했을 때 자연스럽지 않은 것은?\n\n• Taiwan is the country.\n• I'm interested in Taiwan.",
     "options": [
       "① Taiwan is the country which I'm interested in.",
       "② Taiwan is the country that I'm interested in.",
@@ -4452,12 +4411,12 @@
       "⑤ Taiwan is the country I'm interested in."
     ],
     "ans": 1,
-    "exp": "① → many ③ → many ④ → much ⑤ → much20) ②: few는 셀 수 있는 명사를 수식한다.21) ⑤: ① few → little② little → few③ a little → a few④ few → little22) ④: much → many"
+    "exp": "① → many ③ → many ④ → much ⑤ → much20) ②: few는 셀 수 있는 명사를 수식한다."
   },
   {
     "category": "수량 형용사",
     "lesson": "중2",
-    "q": "다음 두 문장을 한 문장으로 바르게 연결한 것은?\n• I'm sending some photos.• I took some photos during the program.",
+    "q": "다음 두 문장을 한 문장으로 바르게 연결한 것은?\n\n• I'm sending some photos.\n• I took some photos during the program.",
     "options": [
       "① I'm sending some photos I took during the program.",
       "② I'm sending some photos and I took during the program.",
@@ -4466,7 +4425,7 @@
       "⑤ I took the sending some photos during the program."
     ],
     "ans": 0,
-    "exp": "money는 불가산 명사이고, 내용상 돈이 거의 없다는 부정적 의미가 와야 하므로 little이 적절하다.24) ①: much → many25) ⑤: ① little → few② a few → a little③ few → little④ few → a few26) ①: ② few → little③ few → little④ little → few⑤ little → few27) ③, ⑤ : ① many → much② are → is④ thing → things28) ⑤: ① much → many② many homeworks → much "
+    "exp": "money는 불가산 명사이고, 내용상 돈이 거의 없다는 부정적 의미가 와야 하므로 little이 적절하다."
   },
   {
     "category": "수량 형용사",
@@ -4480,7 +4439,7 @@
       "⑤ Mr. Brown is a teacher who everyone likes."
     ],
     "ans": 2,
-    "exp": "ⓐ many → muchⓑ child → childrenⓔ many → much32) ②: ⓒ a little → a fewⓓ little → a little33) ③: → You need a little cream and milk to make a cake.→ I’m thirsty, but there is little juice in this bottle.34) ③: → He has seen Boa once.→ Suji has just finished cleaning the room.→ David has a few books to"
+    "exp": "ⓐ many → muchⓑ child → childrenⓔ many → much32) ②: ⓒ a little → a fewⓓ little → a little33) ③: → You need a little cream and milk to make a cake.→ I’m thirsty, but there is little juice in this bottle."
   },
   {
     "category": "수량 형용사",
@@ -4494,7 +4453,7 @@
       "⑤ This is the movie _______ I wanted to see yesterday."
     ],
     "ans": 2,
-    "exp": "girl을 수식하는 소유격 관계대명사 whose, 나머지는 주격, 목적격 관계대명사 자리로 that이 온다.41) ⑤: 목적격 관계대명사①, ②, ③, ④ 주격 관계대명사42) ①: 목적격 관계대명사②, ③, ④, ⑤ 주격 관계대명사43) ④: 의문사①, ②, ③, ⑤ 관계대명사44) ②: 목적격 관계대명사①, ③, ④, ⑤ 주격 관계대명사45) ①: 명사절을 이끄는 접속사 that②, ③, ④, ⑤ 관계대명사46) ①: 목적격 관계대명사②, ④, ⑤ 주격 관계대명사③ 의문형용사47) ④: 명사절을 이끄는 접속사 that①, ②, "
+    "exp": "girl을 수식하는 소유격 관계대명사 whose, 나머지는 주격, 목적격 관계대명사 자리로 that이 온다."
   },
   {
     "category": "수량 형용사",
@@ -4522,12 +4481,12 @@
       "⑤ There is an old house which nobody lives in."
     ],
     "ans": 1,
-    "exp": "주격 관계대명사는 생략이 불가능하다.62) ②: ②는 주격 관계대명사로 생략할 수 없고, 나머지 보기는 모두 목적격 관계대명사로 생략이 가능하다.63) ④: ④번만 주격 관계대명사로 생략이 불가능하며, 나머지 보기는 모두 목적격 관계대명사로 생략이 가능하다.64) ④: 주격 관계대명사는 생략할 수 없다. 단, 「주격 관계대명사+be동사+현재분사/과거분사」의 형태인 경우 ‘주격 관계대명사+be동사’는 생략 가능하다. 그러므로 만약 ④의 밑줄이 that was cleaning일 경우, 함께 생략이 가능하다.나머지 보기는 목적격 관계대명"
+    "exp": "주격 관계대명사는 생략이 불가능하다."
   },
   {
     "category": "수량 형용사",
     "lesson": "중2",
-    "q": "다음 괄호 (A), (B), (C)에서 어법상 알맞은 말로 바르게 연결된 것은?\n• There is (A)[a few / a little] water in the glass.• She didn't have (B)[much / many] food.• Let's wait (C)[a few / a little] more minutes. (A) (B) (C)",
+    "q": "다음 괄호 (A), (B), (C)에서 어법상 알맞은 말로 바르게 연결된 것은?\n\n• There is (A)[a few / a little] water in the glass.\n• She didn't have (B)[much / many] food.\n• Let's wait (C)[a few / a little] more minutes. (A) (B) (C)",
     "options": [
       "① a little - much - a few",
       "② a few - much - a little",
@@ -4536,7 +4495,7 @@
       "⑤ a little - much - a little"
     ],
     "ans": 0,
-    "exp": "(A) a little은 셀 수 없는 명사를 수식하며 ‘약간, 몇몇’의 뜻을 가진다.(B) much는 셀 수 없는 명사를, many는 셀 수 있는 명사를 수식하며, ‘많은’의 뜻을 가진다.(C) a few는 셀 수 있는 명사를 수식하며, ‘약간, 몇몇’의 뜻을 가지고 있다.12) ②: ⓐ books는 가산 명사이므로 many가 수식한다.ⓑ 뒤에 불가산 명사인 money가 주어로 오고 있으므로 단수동사 is를 쓴다.ⓒ 불가산 명사를 수식하는 것은 much이다.13) ③: ⓐ a few는 셀 수 있는 명사를 수식하며, ‘약간, 몇몇’의"
+    "exp": "(A) a little은 셀 수 없는 명사를 수식하며 ‘약간, 몇몇’의 뜻을 가진다.(B) much는 셀 수 없는 명사를, many는 셀 수 있는 명사를 수식하며, ‘많은’의 뜻을 가진다.(C) a few는 셀 수 있는 명사를 수식하며, ‘약간, 몇몇’의 뜻을 가지고 있다."
   },
   {
     "category": "수량 형용사",
@@ -4550,7 +4509,7 @@
       "⑤ I have many money."
     ],
     "ans": 1,
-    "exp": "① → many ③ → many ④ → much ⑤ → much20) ②: few는 셀 수 있는 명사를 수식한다.21) ⑤: ① few → little② little → few③ a little → a few④ few → little22) ④: much → many"
+    "exp": "① → many ③ → many ④ → much ⑤ → much20) ②: few는 셀 수 있는 명사를 수식한다."
   },
   {
     "category": "수량 형용사",
@@ -4564,7 +4523,7 @@
       "⑤ few"
     ],
     "ans": 0,
-    "exp": "money는 불가산 명사이고, 내용상 돈이 거의 없다는 부정적 의미가 와야 하므로 little이 적절하다.24) ①: much → many25) ⑤: ① little → few② a few → a little③ few → little④ few → a few26) ①: ② few → little③ few → little④ little → few⑤ little → few27) ③, ⑤ : ① many → much② are → is④ thing → things28) ⑤: ① much → many② many homeworks → much "
+    "exp": "money는 불가산 명사이고, 내용상 돈이 거의 없다는 부정적 의미가 와야 하므로 little이 적절하다."
   },
   {
     "category": "의문사+to",
@@ -4578,7 +4537,7 @@
       "⑤ If the weather is good, we can't go on a picnic."
     ],
     "ans": 0,
-    "exp": "which to do뒤에 do의 목적어 it이 있으므로 which를 의문부사 how, when등으로 수정하는 것이 적절하다.21) ④, ⑤ : ① why to go → why I should go의문사 why는 to부정사와 함께 쓰이지 않으므로, [의문사+주어+should+동사원형]으로 쓰는 것이 알맞다.② wears → wear [what to+동사원형]③ how solve the quiz → how to solve the quiz or how she should solve the quiz ‘퀴즈를 어떻게 풀어야 할지’ 이므로 ["
+    "exp": "which to do뒤에 do의 목적어 it이 있으므로 which를 의문부사 how, when등으로 수정하는 것이 적절하다."
   },
   {
     "category": "의문사+to",
@@ -4592,7 +4551,7 @@
       "⑤ Why don't you show her your heart if you love her?"
     ],
     "ans": 3,
-    "exp": "ⓓ는 Yes, but I don't know where to make it.으로 써야 맞다.30) ④: f. [where+to부정사] 형태로 to go가 올바른 표현이다."
+    "exp": "ⓓ는 Yes, but I don't know where to make it.으로 써야 맞다."
   },
   {
     "category": "의문사+to",
@@ -4606,7 +4565,7 @@
       "⑤ If we walk to school, we'll be very late."
     ],
     "ans": 3,
-    "exp": "→ that (선생님은 Mary에게 그녀가 틀렸다고 말했다.)34) ③: will leave → leave‘만약~한다면’이라는 뜻으로 조건의 부사절을 이끄는 접속사 if는 [if+주어+동사]의 형태로 쓰며 if절에서는 현재 시제가 미래 시제를 대신한다.35) ④: he will arrive → he arrives⑤ 명사절을 이끄는 접속사로 사용되어 ‘그녀가 올지 안 올지’라고 해석한다."
+    "exp": "→ that (선생님은 Mary에게 그녀가 틀렸다고 말했다.)34) ③: will leave → leave‘만약~한다면’이라는 뜻으로 조건의 부사절을 이끄는 접속사 if는 [if+주어+동사]의 형태로 쓰며 if절에서는 현재 시제가 미래 시제를 대신한다."
   },
   {
     "category": "의문사+to",
@@ -4620,7 +4579,7 @@
       "⑤ If school finishes early, I usually play basketball with my friends."
     ],
     "ans": 1,
-    "exp": "If it will be → If it is‘만약~한다면’이라는 뜻으로 조건의 부사절을 이끄는 접속사 if는 [if+주어+동사]의 형태로 쓰며 if절에서는 현재 시제가 미래 시제를 대신한다.37) ②: If I will do not let → If I do not let‘만약~한다면’이라는 뜻으로 조건의 부사절을 이끄는 접속사 if는 [if+주어+동사]의 형태로 쓰며 if절에서는 현재 시제가 미래 시제를 대신한다.38) ④: If it will rain → If it rains‘만약~한다면’이라는 뜻으로 조건의 부사절을 이끄는 접속"
+    "exp": "If it will be → If it is‘만약~한다면’이라는 뜻으로 조건의 부사절을 이끄는 접속사 if는 [if+주어+동사]의 형태로 쓰며 if절에서는 현재 시제가 미래 시제를 대신한다."
   },
   {
     "category": "의문사+to",
@@ -4634,7 +4593,7 @@
       "⑤ I don't know what to do for my girlfriend's birthday."
     ],
     "ans": 0,
-    "exp": "which to do뒤에 do의 목적어 it이 있으므로 which를 의문부사 how, when등으로 수정하는 것이 적절하다.21) ④, ⑤ : ① why to go → why I should go의문사 why는 to부정사와 함께 쓰이지 않으므로, [의문사+주어+should+동사원형]으로 쓰는 것이 알맞다.② wears → wear [what to+동사원형]③ how solve the quiz → how to solve the quiz or how she should solve the quiz ‘퀴즈를 어떻게 풀어야 할지’ 이므로 ["
+    "exp": "which to do뒤에 do의 목적어 it이 있으므로 which를 의문부사 how, when등으로 수정하는 것이 적절하다."
   },
   {
     "category": "접속사 although",
@@ -4648,7 +4607,7 @@
       "⑤ Scientists are discovering new animals and plants. → New animals and plants are being discovering by scientist."
     ],
     "ans": 0,
-    "exp": ", ⑤ : ① laughed at the bad boy → laughed at by the bad boy⑤ are being discovering → are being discovered진행형 수동태는 「be+being+p.p.」로 쓴다.※ 4형식 수동태1. 간접 목적어(사람)가 주어로 올 때, 「be+p.p.+직접 목적어+by+행위자」 2. 직접 목적어(사물)가 주어로 올 때, 「be+p.p.+전치사(to, for, of)+간접목적어+by+행위자」e.g. Sally gave me a cute doll.→ I was given a "
+    "exp": ", ⑤ : ① laughed at the bad boy → laughed at by the bad boy⑤ are being discovering → are being discovered진행형 수동태는 「be+being+p.p.」로 쓴다.※ 4형식 수동태1. 간접 목적어(사람)가 주어로 올 때, 「be+p.p.+직접 목적어+by+행위자」 2. 직접 목적어(사물)가 주어로 올 때, 「be+p.p.+전치사(to, for, of)+간접목적어+by+행위자」e.g. Sally gave me a cute doll.→ I was given a"
   },
   {
     "category": "접속사 although",
@@ -4662,7 +4621,7 @@
       "⑤ Where did he buy the hat? → Where was the hat bought by him?"
     ],
     "ans": 0,
-    "exp": ", ③ : ① was taken care of her → was taken care of by her동사구는 하나의 단어로 취급하여 수동태로 만들고 행위자는 ‘by+목적격’으로 쓴다.③ will be build → will be built조동사가 있는 문장의 수동태는 「조동사+be+과거분사」로 쓴다.92) ③: ① → A house will be built by my dad.② → The cup was broken by him.④ → Dinner is cooked by my mom.⑤ → I and the Village was pa"
+    "exp": ", ③ : ① was taken care of her → was taken care of by her동사구는 하나의 단어로 취급하여 수동태로 만들고 행위자는 ‘by+목적격’으로 쓴다.③ will be build → will be built조동사가 있는 문장의 수동태는 「조동사+be+과거분사」로 쓴다."
   },
   {
     "category": "접속사 although",
@@ -4690,7 +4649,7 @@
       "⑤ He will bring the book tomorrow. = The book will be brought by him tomorrow."
     ],
     "ans": 3,
-    "exp": "weren't grew → weren't grown104) ⑤: 5형식 문장의 수동태이므로 ‘He was called Jack by us.’로 써야 한다.105) ③: ⓐ → The children are taken care of by her.ⓒ → He was elected our president by us.5형식 문장 수동태는 「목적어+be+과거분사+ 목적격 보어」로 쓴다.ⓓ → English is taught to us by her. 4형식 문장에서 직접 목적어가 주어로 쓰인 경우이므로 「be+p.p.+전치사(to, for,"
+    "exp": "weren't grew → weren't grown104) ⑤: 5형식 문장의 수동태이므로 ‘He was called Jack by us.’로 써야 한다."
   },
   {
     "category": "접속사 although",
@@ -4704,12 +4663,12 @@
       "⑤ We went on a picnic _______ it rained."
     ],
     "ans": 3,
-    "exp": "「be+p.p.」의 수동태 문장으로 ⓐ, ⓑ는 be동사가 빈칸 앞에 제시되어 있으므로 적절한 형태의 과거분사를 고른다. speak는 spoken, build은 built로 쓴다. ⓒ는 주어가 복수이며 be동사가 없으므로 were kept가 적절하다.39) ⑤: (A)는 조동사 can't 뒤이므로 동사원형이 적절하다. (B)는 be동사와 by가 있는 것을 보아 수동태이므로 과거분사가 적절하다.40) ②41) ①42) ④43) ①: (A) 에펠탑이 지어진 것이므로 수동태 was built가 적절하다.(B) 주어가 복수 형태이므로 be동"
+    "exp": "「be+p.p.」의 수동태 문장으로 ⓐ, ⓑ는 be동사가 빈칸 앞에 제시되어 있으므로 적절한 형태의 과거분사를 고른다. speak는 spoken, build은 built로 쓴다. ⓒ는 주어가 복수이며 be동사가 없으므로 were kept가 적절하다."
   },
   {
     "category": "접속사 because",
     "lesson": "중2",
-    "q": "다음 빈칸 (A), (B), (C)에 들어갈 말로 가장 적절한 것은?\n• I couldn't go out (A)______ a bad cold.• Hanjun needed to stay up all night (B)_____ lots of homework.• The car accident happened (C)_______ the road was slippery. (A) (B) (C)",
+    "q": "다음 빈칸 (A), (B), (C)에 들어갈 말로 가장 적절한 것은?\n\n• I couldn't go out (A)______ a bad cold.\n• Hanjun needed to stay up all night (B)_____ lots of homework.\n• The car accident happened (C)_______ the road was slippery. (A) (B) (C)",
     "options": [
       "① because because because",
       "② because because because of",
@@ -4718,7 +4677,7 @@
       "⑤ because of because of because"
     ],
     "ans": 3,
-    "exp": "① when to wear → what to wear② how to leave → when to leave③ who to meet → where to meet⑤ where to eat → how to eat14) ②: [what+to부정사] ‘무엇을 ~할지’15) ④: [의문사+to부정사]는 [의문사+주어+should+동사원형]으로 바꿔 쓸 수 있다.16) ①: [의문사+to부정사]는 [의문사+주어+should+동사원형]으로 바꿔 쓸 수 있다.17) ⑤: [의문사+to부정사]는 [의문사+주어+should+동사원형]으로 바꿔 쓸 수 "
+    "exp": "① when to wear → what to wear② how to leave → when to leave③ who to meet → where to meet⑤ where to eat → how to eat14) ②: [what+to부정사] ‘무엇을 ~할지’15) ④: [의문사+to부정사]는 [의문사+주어+should+동사원형]으로 바꿔 쓸 수 있다."
   },
   {
     "category": "접속사 because",
@@ -4732,7 +4691,7 @@
       "⑤ I was late for school because I missed the bus."
     ],
     "ans": 2,
-    "exp": "→ because because는 접속사이므로 뒤에 주어+동사가 오고 because of는 전치사구이므로 뒤에 명사(구)가 온다.24) ①, ⑤ : 빈칸 뒤의 문장 요소가 ‘주어+동사’로 이루어진 절의 형태이므로 ①, ⑤번이 접속사 because가 들어가기에 알맞다. ②, ③, ④번은 because of가 들어가야 한다.25) ①: hungry → hunger전치사 다음에는 명사가 와야 한다.26) ③: ①, ② because of → because④, ⑤ because → because of27) ②: ①, ⑤ because → "
+    "exp": "→ because because는 접속사이므로 뒤에 주어+동사가 오고 because of는 전치사구이므로 뒤에 명사(구)가 온다."
   },
   {
     "category": "접속사 because",
@@ -4746,7 +4705,7 @@
       "⑤ He drove slowly yesterday because the slippery road."
     ],
     "ans": 2,
-    "exp": "why는 [why+to부정사] 형태로 쓰지 않는다.28) ④: ⓐ → what I should say to you or what to say to you [의문사+to부정사]는 [의문사+주어+should+동사원형] 으로 바꿀 수 있다.ⓑ → why to 부정사는 사용하지 않는다."
+    "exp": "why는 [why+to부정사] 형태로 쓰지 않는다."
   },
   {
     "category": "접속사 because",
@@ -4760,7 +4719,7 @@
       "⑤ Because of we can learn more about Korean history, I choose Gyeongju."
     ],
     "ans": 1,
-    "exp": ", ⑤: ② because → because of⑤ Because of → Because⦁because+주어+동사⦁because of+명사(구)29) ②: → because because는 접속사이므로 뒤에 주어+동사가 오고 because of는 전치사구이므로 뒤에 명사(구)가 온다.30) ④: 순서대로 she got a good score on the test / the movie is so sad / he broke his leg / she saw a bear31) ②: 첫 번째와 마지막 문장이 자연스럽다.두 번째 → doesn"
+    "exp": ", ⑤: ② because → because of⑤ Because of → Because⦁because+주어+동사⦁because of+명사(구)29) ②: → because because는 접속사이므로 뒤에 주어+동사가 오고 because of는 전치사구이므로 뒤에 명사(구)가 온다."
   },
   {
     "category": "접속사 because",
@@ -4774,7 +4733,7 @@
       "⑤ Because you didn't help me, I failed my English test."
     ],
     "ans": 3,
-    "exp": "ⓓ는 Yes, but I don't know where to make it.으로 써야 맞다.30) ④: f. [where+to부정사] 형태로 to go가 올바른 표현이다."
+    "exp": "ⓓ는 Yes, but I don't know where to make it.으로 써야 맞다."
   },
   {
     "category": "접속사 because",
@@ -4788,7 +4747,7 @@
       "⑤ Can you tell me where I should to put this coat?"
     ],
     "ans": 2,
-    "exp": "→ because because는 접속사이므로 뒤에 주어+동사가 오고 because of는 전치사구이므로 뒤에 명사(구)가 온다.24) ①, ⑤ : 빈칸 뒤의 문장 요소가 ‘주어+동사’로 이루어진 절의 형태이므로 ①, ⑤번이 접속사 because가 들어가기에 알맞다. ②, ③, ④번은 because of가 들어가야 한다.25) ①: hungry → hunger전치사 다음에는 명사가 와야 한다.26) ③: ①, ② because of → because④, ⑤ because → because of27) ②: ①, ⑤ because → "
+    "exp": "→ because because는 접속사이므로 뒤에 주어+동사가 오고 because of는 전치사구이므로 뒤에 명사(구)가 온다."
   },
   {
     "category": "접속사 because",
@@ -4802,7 +4761,7 @@
       "⑤ They told the girl how to fix the computer."
     ],
     "ans": 2,
-    "exp": "why는 [why+to부정사] 형태로 쓰지 않는다.28) ④: ⓐ → what I should say to you or what to say to you [의문사+to부정사]는 [의문사+주어+should+동사원형] 으로 바꿀 수 있다.ⓑ → why to 부정사는 사용하지 않는다."
+    "exp": "why는 [why+to부정사] 형태로 쓰지 않는다."
   },
   {
     "category": "접속사 Before,after",
@@ -4816,7 +4775,7 @@
       "⑤ He was also very proud of himself."
     ],
     "ans": 3,
-    "exp": "want me going → want me to go45) ①: go → to go46) ⑤: force는 to부정사를 목적격보어로 취하므로 be는 to be로 고쳐야 한다.47) ⑤: advise는 to부정사를 목적격보어로 가지며 to부정사의 부정은 to부정사 앞에 not을 써야 하므로 not to tell이 올바른 표현이다.48) ⑤: ① allow는 목적보어로 to부정사를 취하기 때문에 Are we allowed to stay here?가 올바르다.② expect는 목적보어로 to부정사를 취하므로 go는 to go가 되어야 한"
+    "exp": "want me going → want me to go45) ①: go → to go46) ⑤: force는 to부정사를 목적격보어로 취하므로 be는 to be로 고쳐야 한다."
   },
   {
     "category": "접속사 Before,after",
@@ -4844,7 +4803,7 @@
       "⑤After I will play soccer with my friends, I will finish my homework."
     ],
     "ans": 2,
-    "exp": "목적격보어로 동사원형을 취하지 못하는 동사는 ordered밖에 없다. order는 to부정사를 목적격보어로 취한다.14) ④: 목적격보어 자리에 to부정사가 올 수 없는 동사를 골라야 한다. watch는 지각동사로 목적격보어로 동사원형이나 현재분사를 갖는다.15) ④: 「ask+명사+to부정사」not은 to부정사 앞에 붙인다.16) ②: 「want+목적어+목적격보어(to부정사)」‘~가 …하길 원하다’17) ③: to부정사 목적격보어(to handle)를 갖지 못하는 동사는 have이다. have는 동사원형을 목적격보어로 취한다.18"
+    "exp": "목적격보어로 동사원형을 취하지 못하는 동사는 ordered밖에 없다. order는 to부정사를 목적격보어로 취한다."
   },
   {
     "category": "접속사 Before,after",
@@ -4858,7 +4817,7 @@
       "⑤ Check your homework before you go home."
     ],
     "ans": 3,
-    "exp": "수영장(pool)에 들어가기 전에 준비운동을 한다는 내용이 되는 접속사를 찾는다.2) ②: 잠들기 전 알람을 맞춰 놓는다는 내용이 되는 접속사를 찾는다."
+    "exp": "수영장(pool)에 들어가기 전에 준비운동을 한다는 내용이 되는 접속사를 찾는다."
   },
   {
     "category": "접속사 Before,after",
@@ -4872,7 +4831,7 @@
       "⑤ Sam bought a pair of jeans after we bought a jacket. ⟶ We bought a jacket before Sam bought a pair of jeans."
     ],
     "ans": 2,
-    "exp": "before we took → after we took26) ④: 저녁을 먹은 후에 숙제를 한다.27) ①: after → before28) ②: ① Before → After③ After → Before④ Before → After⑤ Before → After29) ③: Before, 나머지는 A(a)fter"
+    "exp": "before we took → after we took26) ④: 저녁을 먹은 후에 숙제를 한다."
   },
   {
     "category": "최상급",
@@ -4900,7 +4859,7 @@
       "⑤ Pizza is the most delicious food in this restaurant."
     ],
     "ans": 2,
-    "exp": "make는 사역동사로 목적격보어로 동사원형이 오며 나머지는 목적보어로 to부정사가 온다.7) ⑤: make는 목적격보어로 동사원형이 오고, 나머지 동사들은 to부정사가 온다.8) ④: make가 ‘~가 …하게 하다(만들다)’라는 뜻의 5형식 동사로 쓰여 ‘make+목적어+동사원형’의 형태를 취한다.order 명령하다9) ②: want는 목적격보어로 to부정사를 사용한다.10) ③: 지각동사 watch는 목적격보어로 동사원형 또는 현재분사가 온다.11) ①, ⑤: 「주어+동사+목적어+목적격보어」의 5형식 문장으로 목적격보어 자리에 t"
+    "exp": "make는 사역동사로 목적격보어로 동사원형이 오며 나머지는 목적보어로 to부정사가 온다."
   },
   {
     "category": "최상급",
@@ -4928,7 +4887,7 @@
       "⑤ 5개"
     ],
     "ans": 2,
-    "exp": "목적격보어로 동사원형을 취하지 못하는 동사는 ordered밖에 없다. order는 to부정사를 목적격보어로 취한다.14) ④: 목적격보어 자리에 to부정사가 올 수 없는 동사를 골라야 한다. watch는 지각동사로 목적격보어로 동사원형이나 현재분사를 갖는다.15) ④: 「ask+명사+to부정사」not은 to부정사 앞에 붙인다.16) ②: 「want+목적어+목적격보어(to부정사)」‘~가 …하길 원하다’17) ③: to부정사 목적격보어(to handle)를 갖지 못하는 동사는 have이다. have는 동사원형을 목적격보어로 취한다.18"
+    "exp": "목적격보어로 동사원형을 취하지 못하는 동사는 ordered밖에 없다. order는 to부정사를 목적격보어로 취한다."
   },
   {
     "category": "최상급",
@@ -4942,7 +4901,7 @@
       "⑤ My bag is more expensive than my sister's."
     ],
     "ans": 4,
-    "exp": "finish → to finish38) ①: ② made him sadly → made him sad③ expected him buy → expected him to buy④ wants me read → wants me to read⑤ told me cleaning → told me to clean39) ①: ② playing → to play③ study → to study④ wants that I go → wants me to go⑤ entered → to enter40) ③: bring → to bring41) ②, ⑤: ② "
+    "exp": "finish → to finish38) ①: ② made him sadly → made him sad③ expected him buy → expected him to buy④ wants me read → wants me to read⑤ told me cleaning → told me to clean39) ①: ② playing → to play③ study → to study④ wants that I go → wants me to go⑤ entered → to enter40) ③: bring → to bring41) ②, ⑤: ②"
   },
   {
     "category": "최상급",
@@ -4961,7 +4920,7 @@
   {
     "category": "최상급",
     "lesson": "중2",
-    "q": "다음 중 빈칸 ⓐ∼ⓔ에 들어갈 말로 바르게 연결된 것은?\n• Can a man run ⓐ________ as a horse?• It was ⓑ________ worse than I thought.• He is ⓒ________ of all his family members.• A wooden chair is less ⓓ________ than a sofa.• Jina is one of the smartest ⓔ________ in our class.",
+    "q": "다음 중 빈칸 ⓐ∼ⓔ에 들어갈 말로 바르게 연결된 것은?\n\n• Can a man run ⓐ________ as a horse?\n• It was ⓑ________ worse than I thought.\n• He is ⓒ________ of all his family members.\n• A wooden chair is less ⓓ________ than a sofa.\n• Jina is one of the smartest ⓔ________ in our class.",
     "options": [
       "① ⓐ - as faster",
       "② ⓑ - very",
@@ -4970,7 +4929,7 @@
       "⑤ ⓔ - person"
     ],
     "ans": 1,
-    "exp": ", ⑤: ① get은 목적격보어로 to부정사나 과거분사를 취하는 동사로 wash는 to wash로 고쳐야 알맞다.③ advise는 to부정사를 목적격보어로 취하기 때문에 make는 to make로 고쳐야 한다.④ watch는 동사원형이나 현재분사를 목적격보어로 취하기 때문에 to play는 play 또는 playing으로 고쳐야 한다.54) ⑤: What would you like him to do first when he comes back home?로 고쳐야 한다.55) ③: ⓐ to not leave → not to leave"
+    "exp": ", ⑤: ① get은 목적격보어로 to부정사나 과거분사를 취하는 동사로 wash는 to wash로 고쳐야 알맞다.③ advise는 to부정사를 목적격보어로 취하기 때문에 make는 to make로 고쳐야 한다.④ watch는 동사원형이나 현재분사를 목적격보어로 취하기 때문에 to play는 play 또는 playing으로 고쳐야 한다."
   },
   {
     "category": "최상급",
@@ -4984,7 +4943,7 @@
       "⑤ She told me finish the report today."
     ],
     "ans": 4,
-    "exp": "finish → to finish38) ①: ② made him sadly → made him sad③ expected him buy → expected him to buy④ wants me read → wants me to read⑤ told me cleaning → told me to clean39) ①: ② playing → to play③ study → to study④ wants that I go → wants me to go⑤ entered → to enter40) ③: bring → to bring41) ②, ⑤: ② "
+    "exp": "finish → to finish38) ①: ② made him sadly → made him sad③ expected him buy → expected him to buy④ wants me read → wants me to read⑤ told me cleaning → told me to clean39) ①: ② playing → to play③ study → to study④ wants that I go → wants me to go⑤ entered → to enter40) ③: bring → to bring41) ②, ⑤: ②"
   },
   {
     "category": "최상급",
@@ -5012,7 +4971,7 @@
       "⑤ My aunt wants me to visit the museum in Paris."
     ],
     "ans": 1,
-    "exp": ", ⑤: ① get은 목적격보어로 to부정사나 과거분사를 취하는 동사로 wash는 to wash로 고쳐야 알맞다.③ advise는 to부정사를 목적격보어로 취하기 때문에 make는 to make로 고쳐야 한다.④ watch는 동사원형이나 현재분사를 목적격보어로 취하기 때문에 to play는 play 또는 playing으로 고쳐야 한다.54) ⑤: What would you like him to do first when he comes back home?로 고쳐야 한다.55) ③: ⓐ to not leave → not to leave"
+    "exp": ", ⑤: ① get은 목적격보어로 to부정사나 과거분사를 취하는 동사로 wash는 to wash로 고쳐야 알맞다.③ advise는 to부정사를 목적격보어로 취하기 때문에 make는 to make로 고쳐야 한다.④ watch는 동사원형이나 현재분사를 목적격보어로 취하기 때문에 to play는 play 또는 playing으로 고쳐야 한다."
   },
   {
     "category": "현재,과거 분사",
@@ -5026,7 +4985,7 @@
       "⑤ She has learned the music four years ago."
     ],
     "ans": 4,
-    "exp": "(A) the pictures는 나에 의해서 찍히는 수동의 대상이므로 과거분사 taken이 알맞다.(B) the kids는 벤치에 앉아 있는 능동의 상황이므로 sitting이 알맞다.17) ①: 현재분사나 과거분사는 명사를 수식하는 형용사 형태로 쓸 수 있다. 단독으로 명사를 수식할 때는 명사 앞에 오고, 목적어, 보어, 부사(구) 다른 어구와 함께 명사를 수식하는 경우에는 명사 뒤에 온다.현재분사는 '능동'의 성격이, 과거분사는 '수동'의 성격을 가지고 있다.(A) 깨진 안경(B) 노란색으로 그려진 그림(C) 충격적인 소식18) "
+    "exp": "(A) the pictures는 나에 의해서 찍히는 수동의 대상이므로 과거분사 taken이 알맞다.(B) the kids는 벤치에 앉아 있는 능동의 상황이므로 sitting이 알맞다."
   },
   {
     "category": "현재,과거 분사",
@@ -5040,7 +4999,7 @@
       "⑤ Have you ever talked to any movie stars?"
     ],
     "ans": 2,
-    "exp": "the girl이 버스를 기다리고 있는 능동적인 상황이므로 현재분사 waiting이 알맞다.2) ②: the boy를 수식할 수 있는 현재분사가 들어가야 한다.3) ④: 분사가 명사를 수식하는 경우, 명사와 능동/진행 관계일 때는 현재분사(동사원형+ing)를 씀. 일반적으로 명사 앞에서 수식하지만 목적어, 보어, 부사(구) 등 다른 어구와 함께 수식할 때는 명사 뒤에서 수식한다.4) ③: 명사 the book을 꾸며주는 분사가 들어갈 자리로, 명사와의 관계가 수동이므로 written이 적절하다.5) ②, ⑤ : the people을"
+    "exp": "the girl이 버스를 기다리고 있는 능동적인 상황이므로 현재분사 waiting이 알맞다."
   },
   {
     "category": "현재,과거 분사",
@@ -5054,7 +5013,7 @@
       "⑤ I have studied English for five years."
     ],
     "ans": 3,
-    "exp": "현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기문은 ‘경험’을 나타낸다.① 결과 ②, ③ 완료 ⑤ 계속53) ②: 현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기문은 ‘결과’를 나타낸다.①, ④ 경험 ③ 완료 ⑤ 계속54) ②: 현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기 문은 ‘경험’을 나타낸다.①, ③ "
+    "exp": "현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기문은 ‘경험’을 나타낸다.① 결과 ②, ③ 완료 ⑤ 계속53) ②: 현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기문은 ‘결과’를 나타낸다.①, ④ 경험 ③ 완료 ⑤ 계속54) ②: 현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기 문은 ‘경험’을 나타낸다.①, ③"
   },
   {
     "category": "현재,과거 분사",
@@ -5068,7 +5027,7 @@
       "⑤ I have never had Japanese food."
     ],
     "ans": 2,
-    "exp": "① He is the man talking with Tom.② I got a letter written in English.④ These are pictures painted by Picasso.⑤ There are two people waiting for the train.64) ①: 'Jack이라고 불리는 누군가'의 뜻이므로 calling은 과거분사 called로 고쳐야 한다.65) ②: ① I had my brother fix my bike.③ I saw a beautiful house covered with snow.④ Lo"
+    "exp": "① He is the man talking with Tom.② I got a letter written in English.④ These are pictures painted by Picasso.⑤ There are two people waiting for the train."
   },
   {
     "category": "현재,과거 분사",
@@ -5082,7 +5041,7 @@
       "⑤ I heard my name calling far behind the building."
     ],
     "ans": 3,
-    "exp": "현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기문은 ‘경험’을 나타낸다.① 결과 ②, ③ 완료 ⑤ 계속53) ②: 현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기문은 ‘결과’를 나타낸다.①, ④ 경험 ③ 완료 ⑤ 계속54) ②: 현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기 문은 ‘경험’을 나타낸다.①, ③ "
+    "exp": "현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기문은 ‘경험’을 나타낸다.① 결과 ②, ③ 완료 ⑤ 계속53) ②: 현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기문은 ‘결과’를 나타낸다.①, ④ 경험 ③ 완료 ⑤ 계속54) ②: 현재완료(have p.p.) 시제는 과거부터 현재에 이르는 시간 동안의 경험, 계속, 완료, 결과의 의미를 나타낸다. 보기 문은 ‘경험’을 나타낸다.①, ③"
   },
   {
     "category": "현재,과거 분사",
@@ -5096,7 +5055,7 @@
       "⑤ There are two people waited for the train."
     ],
     "ans": 2,
-    "exp": "① He is the man talking with Tom.② I got a letter written in English.④ These are pictures painted by Picasso.⑤ There are two people waiting for the train.64) ①: 'Jack이라고 불리는 누군가'의 뜻이므로 calling은 과거분사 called로 고쳐야 한다.65) ②: ① I had my brother fix my bike.③ I saw a beautiful house covered with snow.④ Lo"
+    "exp": "① He is the man talking with Tom.② I got a letter written in English.④ These are pictures painted by Picasso.⑤ There are two people waiting for the train."
   },
   {
     "category": "5형식(call+O+OC)",
@@ -5209,6 +5168,3044 @@
     ],
     "ans": 4,
     "exp": "형용사는 something 뒤에 위치해야 하므로 something delicious로 써야 합니다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "1. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\nI need some books ______ on the plane.",
+    "options": [
+      "① read",
+      "② to read",
+      "③ reading",
+      "④ for read",
+      "⑤ reads"
+    ],
+    "ans": 1,
+    "exp": "books를 수식하는 to부정사의 형용사적 용법(to read)이 알맞다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "2. 다음 밑줄 친 단어의 알맞은 형태는?\nShe doesn't have time ______ cook this evening.",
+    "options": [
+      "① cook",
+      "② cooks",
+      "③ cooking",
+      "④ cooked",
+      "⑤ to cook"
+    ],
+    "ans": 4,
+    "exp": "time을 수식하는 to부정사의 형용사적 용법(to cook)이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "3. 다음 빈칸에 들어갈 말로 알맞은 것은?\nI have no friend ______ me.",
+    "options": [
+      "① advise",
+      "② advises",
+      "③ advising",
+      "④ to advise",
+      "⑤ to be advised"
+    ],
+    "ans": 3,
+    "exp": "friend를 수식하는 to부정사(to advise) 자리다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "4. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\nI have something ______ you.",
+    "options": [
+      "① show",
+      "② showed",
+      "③ to show",
+      "④ showing",
+      "⑤ was showing"
+    ],
+    "ans": 2,
+    "exp": "something을 수식하는 to부정사(to show)가 알맞다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "5. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\nSuji went to bed early ______ for the meeting next morning.",
+    "options": [
+      "① not late",
+      "② not be late",
+      "③ not to late",
+      "④ not to be late",
+      "⑤ to be late not"
+    ],
+    "ans": 3,
+    "exp": "to부정사의 부정은 to 앞에 not을 붙인다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "6. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\nI need some money ______.",
+    "options": [
+      "① to buy a book with",
+      "② to play with",
+      "③ to write with",
+      "④ to drink",
+      "⑤ to help me"
+    ],
+    "ans": 0,
+    "exp": "책과 함께 살 돈이 필요하다는 의미로 to buy a book with가 적절하다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "7. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\nKevin has a lot of friends ______.",
+    "options": [
+      "① to play with",
+      "② to with play",
+      "③ with play to",
+      "④ with to play",
+      "⑤ paly to with"
+    ],
+    "ans": 0,
+    "exp": "friends를 수식하는 to부정사 뒤에 전치사 with를 쓴다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "8. 다음 빈칸에 공통으로 들어갈 알맞은 것은?\n• Sally is going to Russia ______ ballet.\n• This is the best way ______ English.",
+    "options": [
+      "① learn",
+      "② learns",
+      "③ to learn",
+      "④ learning",
+      "⑤ learned"
+    ],
+    "ans": 2,
+    "exp": "부사적 용법(목적)과 형용사적 용법(way를 수식) 모두 to learn이 알맞다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "9. 다음 우리말과 일치하도록 괄호 안에 주어진 단어들을 배열할 때 다섯 번째로 올 단어는?\n그녀는 쓸 연필이 없다. (to, no, with, write, has, pencil, she)",
+    "options": [
+      "① write",
+      "② no",
+      "③ pencil",
+      "④ to",
+      "⑤ with"
+    ],
+    "ans": 3,
+    "exp": "She has no pencil to write with.에서 다섯 번째 단어는 to다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "10. 다음 빈칸 (a), (b)에 들어갈 말이 차례대로 짝지어진 것은?\n• She has some letters (a)______.\n• This is a good place (b)______ the sunset.",
+    "options": [
+      "① write - watching",
+      "② writes - to watch",
+      "③ writes - watching",
+      "④ to write - to watch",
+      "⑤ to write on - to watch"
+    ],
+    "ans": 3,
+    "exp": "명사 뒤에서 수식하는 to부정사(to write, to watch)가 알맞다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "11. Which of the following best fits in the blanks?\n• I want something (a)_______. Any pen or pencil will be OK.\n• I need a bed (b)_______.",
+    "options": [
+      "① to write - to lie",
+      "② to write on - to lie with",
+      "③ to write with - to lie on",
+      "④ for writing - to lie about",
+      "⑤ for writing with - to lying"
+    ],
+    "ans": 2,
+    "exp": "펜/연필로 쓰는 것은 to write with, 침대 위에 눕는 것은 to lie on이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "12. 다음 우리말을 바르게 영작한 것은?\n나는 시원한 것을 마시고 싶다.",
+    "options": [
+      "① I want something cold drink.",
+      "② I want to drink cold something.",
+      "③ I want cold something to drink.",
+      "④ I want something cold to drink.",
+      "⑤ I want cold to drink something."
+    ],
+    "ans": 3,
+    "exp": "-thing 대명사는 형용사가 뒤에서 수식하고 to부정사가 이어진다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "13. 다음 우리말을 바르게 영작한 것은?\n우리는 마실 것이 필요하다.",
+    "options": [
+      "① We need to something drink.",
+      "② We need drink something.",
+      "③ We need something drink to.",
+      "④ We need to something to drink.",
+      "⑤ We need something to drink."
+    ],
+    "ans": 4,
+    "exp": "something to drink 어순이 올바르다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "14. 다음 중 우리말을 바르게 영작한 것은?",
+    "options": [
+      "① 나는 할게 아무 것도 없다. → I have to do nothing.",
+      "② 나는 쓸 연필이 필요하다 → I need a pencil to write on.",
+      "③ 재미있는 읽을거리가 필요해 → I need something fun to read.",
+      "④ 그는 같이 놀 친구가 없다 → He doesn't have a friend to play.",
+      "⑤ 먹을 것 좀 있니? → Do you eat something to have?"
+    ],
+    "ans": 2,
+    "exp": "③ I need something fun to read.가 올바르다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "15. 다음 두 문장을 한 문장으로 연결한 것이 올바른 것은?\nI have no house. + I live in it.",
+    "options": [
+      "① I have no house to live.",
+      "② I don't have house to live",
+      "③ I don't have house living in.",
+      "④ I have no house to living in.",
+      "⑤ I have no house to live in."
+    ],
+    "ans": 4,
+    "exp": "전치사 in이 남는 「명사+to+동사원형+전치사」 어순이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "16. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> We need something to eat.",
+    "options": [
+      "① She went to the station to meet her father.",
+      "② He decided to find a way to help her.",
+      "③ How long do you plan to stay in Hong Kong?",
+      "④ Are there any good movies to see these days?",
+      "⑤ My dream is to become a scientist."
+    ],
+    "ans": 3,
+    "exp": "④는 movies를 수식하는 to부정사의 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "17. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> I have a lot of work to do today.",
+    "options": [
+      "① Jina has no chair to sit on.",
+      "② To swim is good for health.",
+      "③ My hobby is to listen to music.",
+      "④ He wants to play baseball after school.",
+      "⑤ She went to America to study about fashion more."
+    ],
+    "ans": 0,
+    "exp": "①은 chair를 수식하는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "18. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> Give me some water to drink.",
+    "options": [
+      "① Olaf started to sing.",
+      "② Hans wants to become a king.",
+      "③ Anna went far away to find her sister.",
+      "④ Elsa needed something to hide her hands.",
+      "⑤ People were dancing to celebrate the special day."
+    ],
+    "ans": 3,
+    "exp": "④는 something을 수식하는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "19. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> There is no water to drink in this room.",
+    "options": [
+      "① I decided to participate in the game.",
+      "② He has no house to live in.",
+      "③ Her dream is to go to the moon.",
+      "④ To learn a foreign language is hard.",
+      "⑤ He promised to watch a baseball game with me."
+    ],
+    "ans": 1,
+    "exp": "②는 house를 수식하는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "20. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> He looked for a pen to write with.",
+    "options": [
+      "① We decided to go fishing.",
+      "② My hobby is to play the piano.",
+      "③ She bought a house to live in.",
+      "④ Bill planned to visit a toy museum.",
+      "⑤ My dream is to become a teacher."
+    ],
+    "ans": 2,
+    "exp": "③은 house를 수식하는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "21. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It gave me a chance to get to know you better.",
+    "options": [
+      "① I'm sorry to hear the news.",
+      "② He wants to know the answer.",
+      "③ He stopped to say something to me.",
+      "④ I like to watch movies in my free time.",
+      "⑤ I have a lot of homework to finish right now."
+    ],
+    "ans": 4,
+    "exp": "⑤는 homework를 수식하는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "22. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> I have many books to read.",
+    "options": [
+      "① It's time to start.",
+      "② I'm glad to meet you.",
+      "③ Don't forget to turn the light off.",
+      "④ He awoke to find himself famous.",
+      "⑤ My dream is to be an English teacher."
+    ],
+    "ans": 0,
+    "exp": "①은 time을 수식하는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "23. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> He needs a magazine to read on the subway.",
+    "options": [
+      "① They decided to help poor people.",
+      "② He liked to play computer games.",
+      "③ My hobby is to cook with my friends.",
+      "④ She goes to the library to borrow books.",
+      "⑤ I am looking for a toy to give her sister."
+    ],
+    "ans": 4,
+    "exp": "⑤는 toy를 수식하는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "24. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It's my turn to push and Bob's turn to sit.",
+    "options": [
+      "① Nick wanted to change the channel.",
+      "② I must be a lucky person to meet him.",
+      "③ I went to the library to check out a book.",
+      "④ Her wish is to travel all around the world.",
+      "⑤ There is nothing interesting to watch on TV."
+    ],
+    "ans": 4,
+    "exp": "⑤는 nothing interesting을 수식하는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "25. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> We have no time to waste.",
+    "options": [
+      "① I am glad to meet you.",
+      "② He grew up to be a doctor.",
+      "③ My hobby is to collect stamps.",
+      "④ He has many friends to play with.",
+      "⑤ I wake up early to catch the first train."
+    ],
+    "ans": 3,
+    "exp": "④는 friends를 수식하는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "26. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은? (정답 2개 중 대표 정답)\n<보기> I want a nice jacket to wear.",
+    "options": [
+      "① Nelly wants to be a dentist.",
+      "② They need enough water to drink.",
+      "③ She exercises hard to wear the dress.",
+      "④ We have some snacks to eat.",
+      "⑤ I have to do my homework."
+    ],
+    "ans": 1,
+    "exp": "②와 ④가 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "27. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> The amount of time to stir the milk depends on the amount of milk.",
+    "options": [
+      "① To camp alone in the woods is dangerous.",
+      "② Do you want to play computer games?",
+      "③ My dream is to speak five languages.",
+      "④ It is my hobby to collect coins.",
+      "⑤ I have a lot of books to read."
+    ],
+    "ans": 4,
+    "exp": "⑤는 books를 수식하는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "28. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것끼리 짝지어진 것은?\n<보기> There are many museums to visit in London.",
+    "options": [
+      "① a, b",
+      "② a, d",
+      "③ b, d, e",
+      "④ c, e",
+      "⑤ a, c, e"
+    ],
+    "ans": 3,
+    "exp": "b, d, e가 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "29. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것끼리 짝지어진 것은?\n<보기> You have no more chance to choose.",
+    "options": [
+      "① a, b",
+      "② a, c, d",
+      "③ b, c, d",
+      "④ b, d, e",
+      "⑤ c, d, e"
+    ],
+    "ans": 1,
+    "exp": "a, c, d가 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "30. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것끼리 짝지어진 것은?\n<보기> I need a dress to wear to the party.",
+    "options": [
+      "① a, b",
+      "② a, c, e",
+      "③ b, c, d",
+      "④ b, d, e",
+      "⑤ c, d, e"
+    ],
+    "ans": 1,
+    "exp": "a, c, e가 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "31. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
+    "options": [
+      "① I have a plan to go abroad.",
+      "② Does he know the way to solve the problem?",
+      "③ He needs a counselor to talk with.",
+      "④ He bought some magazines to read.",
+      "⑤ She went to the post office to send it."
+    ],
+    "ans": 4,
+    "exp": "⑤는 부사적 용법(목적), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "32. 다음 중 밑줄 친 (a)~(e) 중 쓰임이 같은 것끼리 짝지어진 것은?",
+    "options": [
+      "① a, b",
+      "② b, c",
+      "③ b, d",
+      "④ c, d",
+      "⑤ d, e"
+    ],
+    "ans": 2,
+    "exp": "b, d가 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "33. 다음 중 밑줄 친 to부정사의 용법이 나머지와 다른 것은?",
+    "options": [
+      "① Minho has lots of things to do tonight.",
+      "② There are many places to visit in Korea.",
+      "③ She learns English to make foreign friends.",
+      "④ I made a plan to go shopping with her.",
+      "⑤ Jessica wanted to buy a couch to sit on."
+    ],
+    "ans": 2,
+    "exp": "③은 부사적 용법(목적), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "34. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
+    "options": [
+      "① He has come to see you.",
+      "② She was the first to come.",
+      "③ Is there anybody to answer the question?",
+      "④ There is no chance to get tickets for this concert.",
+      "⑤ The road to connect these two towns is being built."
+    ],
+    "ans": 0,
+    "exp": "①은 부사적 용법(목적), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "35. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
+    "options": [
+      "① I'm really happy to hear the news.",
+      "② Do you have anything to drink?",
+      "③ It gave me a chance to talk to him.",
+      "④ I have an important project to finish today.",
+      "⑤ Would you introduce a museum to visit in this city?"
+    ],
+    "ans": 0,
+    "exp": "①은 부사적 용법(감정의 원인), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "36. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
+    "options": [
+      "① I was glad to hear the news.",
+      "② My son needs a friend to play with.",
+      "③ Do you have something to write with?",
+      "④ We have a lot of trash to throw away tomorrow.",
+      "⑤ My teacher gave us a long list of books to read this year."
+    ],
+    "ans": 0,
+    "exp": "①은 부사적 용법(감정의 원인), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "37. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
+    "options": [
+      "① I want a newspaper to read on the bus.",
+      "② She has nothing to eat now.",
+      "③ They have a lot of work to do today.",
+      "④ I have many questions to ask.",
+      "⑤ I went to the orphanage to do volunteer work."
+    ],
+    "ans": 4,
+    "exp": "⑤는 부사적 용법(목적), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "38. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
+    "options": [
+      "① I have a book to read.",
+      "② They need some food to eat.",
+      "③ He wants something to drink.",
+      "④ I am going to the park to play basketball.",
+      "⑤ Tom has a lot of homework to do tonight."
+    ],
+    "ans": 3,
+    "exp": "④는 부사적 용법(목적), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "39. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
+    "options": [
+      "① Would you like something to drink?",
+      "② My mom has many clothes to wear.",
+      "③ She is looking for a house to live in.",
+      "④ I left for Busan to meet my old friend.",
+      "⑤ Let's think of the best way to control your money."
+    ],
+    "ans": 3,
+    "exp": "④는 부사적 용법(목적), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "40. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
+    "options": [
+      "① I need a chair to sit on.",
+      "② I need some water to drink.",
+      "③ Can I have something to eat?",
+      "④ We need someone to help us.",
+      "⑤ I am going out to play soccer."
+    ],
+    "ans": 4,
+    "exp": "⑤는 부사적 용법(목적), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "41. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
+    "options": [
+      "① I need something to drink.",
+      "② She has two books to read.",
+      "③ Can I have something to eat?",
+      "④ I went to the bookstore to buy some books.",
+      "⑤ There are a lot of beautiful places to visit."
+    ],
+    "ans": 3,
+    "exp": "④는 부사적 용법(목적), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "42. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
+    "options": [
+      "① I have so many friends to help me.",
+      "② Do you have something interesting to read?",
+      "③ Please come in and have something to eat.",
+      "④ She doesn't have enough time to think.",
+      "⑤ I went to the station to pick up my sister."
+    ],
+    "ans": 4,
+    "exp": "⑤는 부사적 용법(목적), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "43. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?",
+    "options": [
+      "① Sally is going to Italy to visit Vatican.",
+      "② There are lots of things to see in this museum.",
+      "③ Sue wants comfortable shoes to wear during the tour.",
+      "④ Jack is a new student. He has no friends to play with.",
+      "⑤ Vicky needs interesting book to read this weekend."
+    ],
+    "ans": 0,
+    "exp": "①은 부사적 용법(목적), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "44. Which has a different usage from the others?",
+    "options": [
+      "① She has a good room to study in.",
+      "② This is the best way to get there.",
+      "③ The only way to have a friend is to be one.",
+      "④ She turned on the computer to check her email.",
+      "⑤ Do you have something interesting to read?"
+    ],
+    "ans": 3,
+    "exp": "④는 부사적 용법(목적), 나머지는 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "45. 다음 밑줄 친 부분 중 어법상 옳은 것은?",
+    "options": [
+      "① I want a book to read for bedtime.",
+      "② I have no friends to play.",
+      "③ I don't see anything to be curiously.",
+      "④ We need a bag to put these things.",
+      "⑤ She has a tennis class to go on Tuesday."
+    ],
+    "ans": 0,
+    "exp": "①이 어법상 옳다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "46. 다음 중 밑줄 친 부분의 쓰임이 서로 다른 것끼리 짝지어진 것은?",
+    "options": [
+      "① There is no chair to sit on. / She always has a lot of homework to do.",
+      "② To use the dictionary is necessary. / He decided to buy new shoes.",
+      "③ He went there to find his sister. / I went to the station to meet my friend.",
+      "④ He awoke to find himself famous. / He lived to be eighty years old.",
+      "⑤ I prepared something cold to drink. / He is old enough to go to school."
+    ],
+    "ans": 4,
+    "exp": "⑤는 형용사적 용법과 부사적 용법으로 쓰임이 다르다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "47. 다음 <보기>의 문장 중에서 밑줄 친 부분의 쓰임이 같은 것끼리 기호를 쓰시오. (b, d)",
+    "options": [
+      "① a, c",
+      "② b, d",
+      "③ c, e",
+      "④ d, f",
+      "⑤ a, f"
+    ],
+    "ans": 1,
+    "exp": "b, d가 형용사적 용법이다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "48. 다음 밑줄 친 부분 중 어법상 어색한 것은?",
+    "options": [
+      "① Listen, I have some stories to tell you.",
+      "② I'm so sad. I have no friend to help me.",
+      "③ I'm hungry. I want something to eat good.",
+      "④ I have lots of homework to do. I have no time to play now.",
+      "⑤ I need to go shopping. I want a nice jacket to wear at the camp."
+    ],
+    "ans": 2,
+    "exp": "something good to eat으로 써야 한다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "49. 다음 밑줄 친 부분 중 어법상 어색한 것은?",
+    "options": [
+      "① Do you have a book to read?",
+      "② Jenny has no friends to talk.",
+      "③ Give me some water to drink.",
+      "④ I have much work to do today.",
+      "⑤ There are many things to see in the zoo."
+    ],
+    "ans": 1,
+    "exp": "to talk with로 써야 한다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "50. 다음 밑줄 친 부분 중 어법상 어색한 것은?",
+    "options": [
+      "① I want some music to listen.",
+      "② There are many books to read.",
+      "③ I have a house to live in.",
+      "④ I need a friend to talk to.",
+      "⑤ I need a pen to write with."
+    ],
+    "ans": 0,
+    "exp": "to listen to로 써야 한다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "51. 다음 밑줄 친 부분 중 어법상 어색한 것은?",
+    "options": [
+      "① Sue likes to read books.",
+      "② Can I have something to eat?",
+      "③ Watching action movies is exciting.",
+      "④ I need a warm jacket wearing at night.",
+      "⑤ Mike is not good at playing the guitar."
+    ],
+    "ans": 3,
+    "exp": "to wear로 써야 한다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "52. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① I want a small studio to live in by myself.",
+      "② I have no pen to write.",
+      "③ I went to the station to see Jason off.",
+      "④ I have a lot of friends to help me.",
+      "⑤ Are there many famous places to visit in LA?"
+    ],
+    "ans": 1,
+    "exp": "to write with로 써야 한다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "53. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① She needs a bigger house to live in.",
+      "② Are there enough chairs to sit on?",
+      "③ Do you have any friends to play with?",
+      "④ Please give me one more spoon to eat with.",
+      "⑤ I have a pencil to write on."
+    ],
+    "ans": 4,
+    "exp": "to write with로 써야 한다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "54. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① I need pants to put on.",
+      "② I have a nice house to live in.",
+      "③ I bought a computer to work with.",
+      "④ Give me a piece of paper to write.",
+      "⑤ I have many friends to help me."
+    ],
+    "ans": 3,
+    "exp": "to write on으로 써야 한다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "55. 다음 중 어법상 어색한 것을 모두 고르면? (대표 정답)",
+    "options": [
+      "① We have a lot of homework to do.",
+      "② He bought a magazine to read.",
+      "③ Do you want to something eating?",
+      "④ It's time to say good night to your friend.",
+      "⑤ She needs a piece of paper to write."
+    ],
+    "ans": 2,
+    "exp": "③ eating → to eat, ⑤ to write → to write on."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "56. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① I have a pencil to write with.",
+      "② You will need a house to live in.",
+      "③ They want something to cold drink.",
+      "④ The couple sat on the sofa to take a rest.",
+      "⑤ We went to the restaurant to have dinner."
+    ],
+    "ans": 2,
+    "exp": "something cold to drink로 써야 한다."
+  },
+  {
+    "category": "to부정사 형용사",
+    "lesson": "중2",
+    "q": "57. 다음 중 어법상 어색한 것을 모두 고르면? (대표 정답)",
+    "options": [
+      "① I don't have time to cook this evening.",
+      "② I have some pictures to show you.",
+      "③ He had the kindness to help me.",
+      "④ He has a lot of things to doing.",
+      "⑤ She has no friend to talk."
+    ],
+    "ans": 3,
+    "exp": "④ doing → do, ⑤ talk → talk with."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "1. 다음 빈칸에 어법상 들어갈 수 없는 것은?\nThe story made me ______.",
+    "options": [
+      "① happy",
+      "② calm",
+      "③ angry",
+      "④ sad",
+      "⑤ exciting"
+    ],
+    "ans": 4,
+    "exp": "감정을 유발하는 exciting 대신 감정을 느끼는 excited가 알맞다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "2. 다음 문장의 빈칸에 들어갈 어법상 알맞은 말은?\nSad movies always make me ______.",
+    "options": [
+      "① cry",
+      "② to cry",
+      "③ cried",
+      "④ crying",
+      "⑤ to crying"
+    ],
+    "ans": 0,
+    "exp": "사역동사 make의 목적격보어로 동사원형 cry가 온다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "3. 다음 빈칸에 들어갈 말로 알맞지 않은 것은?\nMy homework made me ______.",
+    "options": [
+      "① stressed",
+      "② bored",
+      "③ nervous",
+      "④ tired",
+      "⑤ to reading"
+    ],
+    "ans": 4,
+    "exp": "make+목적어+형용사/동사원형 구조이므로 to reading은 어색하다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "4. 다음 빈칸에 들어갈 알맞은 말을 모두 고르면? (대표 정답)\nGood meals will ______ you healthy.",
+    "options": [
+      "① help",
+      "② ask",
+      "③ have",
+      "④ make",
+      "⑤ keep"
+    ],
+    "ans": 3,
+    "exp": "make와 keep이 목적격보어로 형용사를 취한다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "5. 다음 빈칸에 들어갈 수 없는 것은?\nHis mother made him ______.",
+    "options": [
+      "① angry",
+      "② happily",
+      "③ a nice shirt",
+      "④ a soccer player",
+      "⑤ do the dishes"
+    ],
+    "ans": 1,
+    "exp": "목적격보어 자리에는 부사 happily가 올 수 없다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "6. 다음 빈칸에 들어갈 말이 순서대로 바르게 짝지어진 것은?\n• Snow makes me ______.\n• The book made Mr. Smith ______.",
+    "options": [
+      "① happy - famous",
+      "② happily - famous",
+      "③ happy - fame",
+      "④ exciting - sad",
+      "⑤ happily - sad"
+    ],
+    "ans": 0,
+    "exp": "make+목적어+형용사 구조다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "7. 다음 빈칸에 공통으로 들어갈 말로 알맞은 것은?\n• She ______ her daughter delicious cake.\n• The baseball game ______ the crowd excited.",
+    "options": [
+      "① kept",
+      "② made",
+      "③ wanted",
+      "④ helped",
+      "⑤ gave"
+    ],
+    "ans": 1,
+    "exp": "4형식과 5형식 모두에 쓰일 수 있는 동사는 make다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "8. 다음 문장의 빈칸에 들어갈 수 없는 말은?\nHis mother made him ______.",
+    "options": [
+      "① angry",
+      "② happily",
+      "③ a nice shirt",
+      "④ a soccer player",
+      "⑤ do the dishes"
+    ],
+    "ans": 1,
+    "exp": "목적격보어 자리에 부사 happily는 불가하다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "9. 다음 빈칸에 들어갈 말로 알맞은 것은?\nThe blue dress made Judy ______.",
+    "options": [
+      "① prettier",
+      "② greatly",
+      "③ specially",
+      "④ beautifully",
+      "⑤ wonderfully"
+    ],
+    "ans": 0,
+    "exp": "형용사 비교급 prettier가 목적격보어로 알맞다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "10. 다음 빈칸에 들어갈 말로 알맞은 것은?\nPlease keep me ______ on your progress.",
+    "options": [
+      "① update",
+      "② updated",
+      "③ updating",
+      "④ to update",
+      "⑤ to be updated"
+    ],
+    "ans": 1,
+    "exp": "keep+목적어+과거분사(updated) 구조다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "11. 다음 빈칸에 들어갈 말로 알맞은 것은?\nJogging every morning makes me ______.",
+    "options": [
+      "① shape",
+      "② happiness",
+      "③ warmly",
+      "④ healthy",
+      "⑤ softly"
+    ],
+    "ans": 3,
+    "exp": "형용사 healthy가 알맞다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "12. 다음 문장의 의미로 가장 알맞은 것은?\nYou make me happy.",
+    "options": [
+      "① I want to be happy with you.",
+      "② I feel happy because of you.",
+      "③ I can feel happy without you.",
+      "④ Both you and I are happy.",
+      "⑤ You want me to be happy."
+    ],
+    "ans": 1,
+    "exp": "너 때문에 내가 행복하다는 의미다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "13. 다음 대화의 밑줄 친 부분 대신 바꿔 쓸 수 없는 것은?\nA: How do you feel when you look at my painting?\nB: When I see this painting, I feel blue.",
+    "options": [
+      "① sad",
+      "② depressed",
+      "③ gloomy",
+      "④ low",
+      "⑤ happy"
+    ],
+    "ans": 4,
+    "exp": "feel blue는 우울한 뜻이므로 happy와 바꿀 수 없다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "14. 다음 대화의 빈칸 (a), (b)에 공통으로 들어갈 말로 어색한 것은?\nG: I'm not good at talking in front of other people. I feel (a)______.\nB: I know. It makes me (b)______ too.",
+    "options": [
+      "① nervous",
+      "② confident",
+      "③ worried",
+      "④ anxious",
+      "⑤ uneasy"
+    ],
+    "ans": 1,
+    "exp": "자신감 있는(confident)은 문맥상 어색하다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "15. 다음 대화의 빈칸에 들어갈 말로 알맞은 것은?\nA: Why do you want to be a super star?\nB: I want to make myself ______ to people.",
+    "options": [
+      "① know",
+      "② knew",
+      "③ known",
+      "④ knowing",
+      "⑤ to know"
+    ],
+    "ans": 2,
+    "exp": "자기 자신이 알려지게 만드는 것이므로 과거분사 known이 알맞다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "16. 다음 우리말을 알맞게 영작한 것은?\n음악은 우리를 행복하게 만든다.",
+    "options": [
+      "① Music make us happy.",
+      "② Music make us happily.",
+      "③ Music makes us happy.",
+      "④ Music makes us happily.",
+      "⑤ Music makes us happiness."
+    ],
+    "ans": 2,
+    "exp": "3인칭 단수 주어 Music + makes + 목적어 + 형용사 happy."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "17. 다음 우리말을 바르게 영작한 것은?\n그의 강의는 나를 따분하게 만들었다.",
+    "options": [
+      "① His lecture make bored.",
+      "② He made boring lecture me.",
+      "③ He made me lecture boring.",
+      "④ His lecture made me bored.",
+      "⑤ His lecture make me boring."
+    ],
+    "ans": 3,
+    "exp": "His lecture made me bored.가 올바르다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "18. 다음 주어진 우리말을 영어로 바르게 옮긴 것은?\n맛있는 음식을 먹는 것은 너를 더 뚱뚱하게 만든다.",
+    "options": [
+      "① Eat delicious food make you fat.",
+      "② Delicious food eat makes you fat.",
+      "③ Delicious food makes you fatter.",
+      "④ Eating delicious food makes you fatter.",
+      "⑤ Food eat delicious makes you fatter."
+    ],
+    "ans": 3,
+    "exp": "동명사 주어 Eating delicious food + makes + you + fatter."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "19. 다음 중 밑줄 친 부분의 쓰임이 나머지와 다른 하나는?\n① The news made her smile.\n② I made him change his mind.\n③ She made him clean the room.\n④ He made me keep the secret.\n⑤ My father made a model car for me.",
+    "options": [
+      "① The news made her smile.",
+      "② I made him change his mind.",
+      "③ She made him clean the room.",
+      "④ He made me keep the secret.",
+      "⑤ My father made a model car for me."
+    ],
+    "ans": 4,
+    "exp": "⑤는 3형식(~을 만들다), 나머지는 5형식 사역동사다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "20. 다음 중 밑줄 친 부분의 쓰임이 나머지와 다른 하나는?\n① My mom made me cookies.\n② She always makes me happy.\n③ Sad movies always make me cry.\n④ His new clothes make him look better.\n⑤ Eating too much food can make you sick.",
+    "options": [
+      "① My mom made me cookies.",
+      "② She always makes me happy.",
+      "③ Sad movies always make me cry.",
+      "④ His new clothes make him look better.",
+      "⑤ Eating too much food can make you sick."
+    ],
+    "ans": 0,
+    "exp": "①은 4형식 수여동사, 나머지는 5형식이다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "21. 다음 중 밑줄 친 부분의 쓰임이 나머지와 다른 하나는?\n① My uncle made me do volunteer work.\n② The TV series made her a big star.\n③ I'm sorry to make you embarrassed.\n④ Charlie made me a lot of paper flowers.\n⑤ These clothes make you look younger.",
+    "options": [
+      "① My uncle made me do volunteer work.",
+      "② The TV series made her a big star.",
+      "③ I'm sorry to make you embarrassed.",
+      "④ Charlie made me a lot of paper flowers.",
+      "⑤ These clothes make you look younger."
+    ],
+    "ans": 3,
+    "exp": "④는 4형식 수여동사, 나머지는 5형식이다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "22. 다음 <보기>의 밑줄 친 부분과 의미가 같은 것은?\n<보기> The smell of food made me hungry.",
+    "options": [
+      "① She made us all coffee.",
+      "② I make my own clothes.",
+      "③ Math tests made me worried.",
+      "④ I'll make you some sandwiches.",
+      "⑤ He kept making the same mistake."
+    ],
+    "ans": 2,
+    "exp": "③은 5형식(목적격보어 형용사)으로 의미가 같다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "23. 다음 <보기>의 밑줄 친 부분과 의미가 같은 것은?\n<보기> Volunteering will make you happy!",
+    "options": [
+      "① She will make delicious cookies.",
+      "② The teacher made my essay better.",
+      "③ He made a model plane for his son.",
+      "④ I'll make you a beautiful necklace.",
+      "⑤ Can you make me some brownies?"
+    ],
+    "ans": 1,
+    "exp": "②는 make+목적어+형용사 구조로 같다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "24. 다음 <보기>의 밑줄 친 부분과 쓰임이 같은 것은?\n<보기> Eating too much food can make you sick.",
+    "options": [
+      "① That's what I made.",
+      "② You make me happy.",
+      "③ I think you can make it.",
+      "④ Why did you make the cake?",
+      "⑤ Mom is making a dessert in the kitchen."
+    ],
+    "ans": 1,
+    "exp": "②는 make+목적어+형용사 구조다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "25. 다음 중 문장구조가 나머지와 다른 것은?\n① This movie makes me sad.\n② She made her son a doctor.\n③ My mom made me the teddy bear.\n④ He makes me deal with the matter.\n⑤ Soccer games make people excited.",
+    "options": [
+      "① This movie makes me sad.",
+      "② She made her son a doctor.",
+      "③ My mom made me the teddy bear.",
+      "④ He makes me deal with the matter.",
+      "⑤ Soccer games make people excited."
+    ],
+    "ans": 2,
+    "exp": "③은 4형식 수여동사, 나머지는 5형식이다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "26. 다음 대화의 밑줄 친 make의 쓰임이 나머지와 다른 것은?\n① The test makes me a little nervous.\n② You always make me worried.\n③ It makes me sad, too.\n④ That makes me tired.\n⑤ I'll make her a cake.",
+    "options": [
+      "① The test makes me a little nervous.",
+      "② You always make me worried.",
+      "③ It makes me sad, too.",
+      "④ That makes me tired.",
+      "⑤ I'll make her a cake."
+    ],
+    "ans": 4,
+    "exp": "⑤는 4형식 수여동사, 나머지는 5형식이다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "27. 다음 중 밑줄 친 부분의 쓰임이 올바른 것은?",
+    "options": [
+      "① He makes me happily.",
+      "② The show made us excited.",
+      "③ This movie made me sadly.",
+      "④ The dog always makes my baby crying.",
+      "⑤ The book makes us interesting."
+    ],
+    "ans": 1,
+    "exp": "②가 올바르다. (happily→happy, sadly→sad, crying→cry, interesting→interested)"
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "28. 다음 밑줄 친 부분이 어법상 올바른 문장은?",
+    "options": [
+      "① She always makes me happily.",
+      "② The dress made she lovely.",
+      "③ The book made her boring.",
+      "④ She made they happy.",
+      "⑤ Children always make their mother busy."
+    ],
+    "ans": 4,
+    "exp": "⑤가 올바르다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "29. 다음 중 밑줄 친 부분이 올바른 것은?",
+    "options": [
+      "① Please keep clean the classroom.",
+      "② Reading books make he sleepy.",
+      "③ The chicken is keeping the eggs warm.",
+      "④ My brother made angry my mother.",
+      "⑤ My dog always makes me happily."
+    ],
+    "ans": 2,
+    "exp": "③이 올바르다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "30. 다음 중 밑줄 친 부분이 어색한 것은?",
+    "options": [
+      "① She kept you safely from him.",
+      "② I always keep my room clean.",
+      "③ This coat will keep her warm.",
+      "④ Your smile makes me happy.",
+      "⑤ The movie made people sleepy."
+    ],
+    "ans": 0,
+    "exp": "safely → safe로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "31. 다음 중 어법상 옳은 것은?",
+    "options": [
+      "① This skirt makes her looks fat.",
+      "② Sam made me a happy woman.",
+      "③ This music made me very sadly.",
+      "④ My mom made me did the dishes.",
+      "⑤ Eating too much food can make you are sick."
+    ],
+    "ans": 1,
+    "exp": "②가 올바르다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "32. 다음 중 어법상 어색한 것은?",
+    "options": [
+      "① They keep our town safe.",
+      "② Studying English makes me sleepy.",
+      "③ We found the game exciting.",
+      "④ The students made their teacher upset.",
+      "⑤ The ice box keeps the fruit freshly."
+    ],
+    "ans": 4,
+    "exp": "freshly → fresh로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "33. 다음 중 어법상 어색한 문장을 모두 고르면? (대표 정답)",
+    "options": [
+      "① It makes you healthier.",
+      "② The movie makes them sadly.",
+      "③ Good friends make people happy.",
+      "④ Do you really want to make she angry?",
+      "⑤ You always make him lonely."
+    ],
+    "ans": 1,
+    "exp": "② sadly → sad, ④ she → her."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "34. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① My dog makes me happily.",
+      "② It will make you sleepy.",
+      "③ The ice box can keep the fruit cold.",
+      "④ The chicken is keeping the eggs warm.",
+      "⑤ The pictures in this book make the story interesting."
+    ],
+    "ans": 0,
+    "exp": "happily → happy로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "35. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① They made us handmade soaps.",
+      "② I found the movie interesting.",
+      "③ The teacher found her nervous.",
+      "④ Studying English makes me sleepy.",
+      "⑤ A refrigerator keeps food freshly."
+    ],
+    "ans": 4,
+    "exp": "freshly → fresh로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "36. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① Everything he did made her angry.",
+      "② The cook kept the food coldly.",
+      "③ The puzzle made Anne confused.",
+      "④ The taxi driver kept the engine running.",
+      "⑤ This sauce makes the food sweet and hot."
+    ],
+    "ans": 1,
+    "exp": "coldly → cold로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "37. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① I will keep my bathroom clean.",
+      "② Minsu kept the box safely.",
+      "③ The movie made people sleepy.",
+      "④ The game made everyone excited.",
+      "⑤ Something boring made us tired."
+    ],
+    "ans": 1,
+    "exp": "safely → safe로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 기본(make+O+OC)",
+    "lesson": "중2",
+    "q": "38. 다음 <보기>의 문장 중 어법상 옳은 것을 모두 고른 것은?\n(A) I helped mom wash the dishes. (B) The movie made me interesting. (C) My mother won't let me go out tonight. (D) Our manager made us working overnight. (E) The mixed evidence made us confusing.",
+    "options": [
+      "① (A), (B)",
+      "② (A), (C)",
+      "③ (B), (C)",
+      "④ (A), (E), (D)",
+      "⑤ (B), (C), (E)"
+    ],
+    "ans": 1,
+    "exp": "(A), (C)가 어법상 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "1. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\nMy mother doesn't let me ______ camping.",
+    "options": [
+      "① to go",
+      "② going",
+      "③ goes",
+      "④ go",
+      "⑤ being gone"
+    ],
+    "ans": 3,
+    "exp": "사역동사 let은 목적격보어로 동사원형 go를 취한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "2. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\nHe made his son ______ home early.",
+    "options": [
+      "① go",
+      "② to go",
+      "③ going",
+      "④ goes",
+      "⑤ went"
+    ],
+    "ans": 0,
+    "exp": "사역동사 make의 목적격보어로 동사원형 go를 취한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "3. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\nSad movies always make me ______.",
+    "options": [
+      "① cry",
+      "② to cry",
+      "③ cried",
+      "④ crying",
+      "⑤ to crying"
+    ],
+    "ans": 0,
+    "exp": "make+목적어+동사원형 구조다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "4. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?\n______ the boy open the door.",
+    "options": [
+      "① Let",
+      "② Had",
+      "③ Made",
+      "④ Helped",
+      "⑤ Told"
+    ],
+    "ans": 4,
+    "exp": "tell은 목적격보어로 to부정사를 취한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "5. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?\n______ me to go there immediately.",
+    "options": [
+      "① Asked",
+      "② Allowed",
+      "③ Let",
+      "④ Helped",
+      "⑤ Told"
+    ],
+    "ans": 2,
+    "exp": "let은 목적격보어로 동사원형을 취한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "6. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\nMom had me ______ out the garbage while cleaning the house.",
+    "options": [
+      "① take",
+      "② turn",
+      "③ make",
+      "④ to make",
+      "⑤ to take"
+    ],
+    "ans": 0,
+    "exp": "사역동사 have+목적어+동사원형(take out)."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "7. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?\nMike's mom ______ him do his project.",
+    "options": [
+      "① helped",
+      "② let",
+      "③ wanted",
+      "④ had",
+      "⑤ made"
+    ],
+    "ans": 2,
+    "exp": "want는 목적격보어로 to부정사를 취한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "8. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?\nMom ______ me to help her with cooking.",
+    "options": [
+      "① asked",
+      "② wants",
+      "③ told",
+      "④ made",
+      "⑤ allowed"
+    ],
+    "ans": 3,
+    "exp": "make는 동사원형을 취한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "9. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?\nHe ______ me to help his homework.",
+    "options": [
+      "① ordered",
+      "② asked",
+      "③ wanted",
+      "④ had",
+      "⑤ told"
+    ],
+    "ans": 3,
+    "exp": "have는 사역동사로 동사원형을 취한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "10. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?\nHis mother made him ______.",
+    "options": [
+      "① angry",
+      "② happily",
+      "③ a nice shirt",
+      "④ a soccer player",
+      "⑤ do the dishes"
+    ],
+    "ans": 1,
+    "exp": "목적격보어 자리에 부사 happily는 불가하다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "11. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?\nMrs. Baker ______ her husband do the dishes.",
+    "options": [
+      "① let",
+      "② had",
+      "③ wanted",
+      "④ made",
+      "⑤ helped"
+    ],
+    "ans": 2,
+    "exp": "want는 to부정사를 취한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "12. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것을 모두 고르면? (대표 정답)\nMy mother made me ______.",
+    "options": [
+      "① happily",
+      "② an artist",
+      "③ clean my room",
+      "④ to do homework",
+      "⑤ some cookies"
+    ],
+    "ans": 0,
+    "exp": "happily와 to do homework가 적절하지 않다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "13. 다음 문장의 빈칸에 공통으로 들어갈 말로 가장 적절한 것은?\n• Jina ______ her brother use her computer.\n• The teacher ______ his students leave early.",
+    "options": [
+      "① wanted",
+      "② let",
+      "③ asked",
+      "④ advised",
+      "⑤ told"
+    ],
+    "ans": 1,
+    "exp": "let이 공통으로 알맞다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "14. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?\nShe ______ her brother cook food.",
+    "options": [
+      "① made",
+      "② let",
+      "③ helped",
+      "④ had",
+      "⑤ asked"
+    ],
+    "ans": 4,
+    "exp": "ask는 목적격보어로 to부정사를 취한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "15. Which is appropriate for the blank?\nHe ______ me take his advice.",
+    "options": [
+      "① wanted",
+      "② ordered",
+      "③ told",
+      "④ made",
+      "⑤ advised"
+    ],
+    "ans": 3,
+    "exp": "make+목적어+동사원형 구조다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "16. 다음 빈칸에 공통으로 들어갈 알맞은 말은?\n• She ______ me a new dress.\n• This game ______ me feel excited.",
+    "options": [
+      "① bought",
+      "② gave",
+      "③ made",
+      "④ wanted",
+      "⑤ sent"
+    ],
+    "ans": 2,
+    "exp": "make가 공통으로 알맞다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "17. 다음 빈칸에 어법상 들어갈 수 없는 것은?\n______ my brother clean my room.",
+    "options": [
+      "① Made",
+      "② Had",
+      "③ Asked",
+      "④ Helped",
+      "⑤ Saw"
+    ],
+    "ans": 2,
+    "exp": "ask는 to부정사를 취한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "18. 다음 문장의 빈칸에 공통으로 들어갈 말로 가장 적절한 것은?\n• ______ been to Europe three times.\n• I will ______ my brother fix my computer.\n• If you ______ time, help me with my homework.",
+    "options": [
+      "① let",
+      "② ask",
+      "③ have",
+      "④ make",
+      "⑤ allow"
+    ],
+    "ans": 2,
+    "exp": "have가 공통으로 알맞다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "19. 다음 문장의 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?\nMy mother makes me (A)______ my room and (B)______ the plants.",
+    "options": [
+      "① clean - water",
+      "② cleans - waters",
+      "③ cleaning - watering",
+      "④ cleaned - watered",
+      "⑤ to clean - to water"
+    ],
+    "ans": 0,
+    "exp": "make+목적어+동사원형 병렬 구조다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "20. 다음 문장의 빈칸 (A), (B), (C)에 들어갈 말로 가장 적절한 것은?\nShe let him (A)______ into a room. The cartoon makes me (B)______. I expected him (C)______ the driving test on his first try.",
+    "options": [
+      "① go - laugh - pass",
+      "② go - laugh - to pass",
+      "③ go - to laugh - pass",
+      "④ going - to laugh - to pass",
+      "⑤ going - laughing - pass"
+    ],
+    "ans": 1,
+    "exp": "expect는 to부정사를 목적격보어로 취한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "21. 다음 문장의 빈칸 (A)~(D)에 들어갈 말로 가장 적절한 것은?\nMary observed a strange man (A)______ into the house. I made my students (B)______ my idea. I had my order (C)______ to the office. She helped me (D)______ the dishes.",
+    "options": [
+      "① break - believed - delivered - do",
+      "② break - believe - deliver - do",
+      "③ breaking - believe - delivered - do",
+      "④ breaking - believed - deliver - do",
+      "⑤ breaking - to believe - deliver - to do"
+    ],
+    "ans": 2,
+    "exp": "delivered(수동), do/to do 구조가 알맞다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "22. 다음 문장의 빈칸 (A)~(E)에 들어갈 말로 가장 적절한 것은?\nHave him (A)______ early. I saw her (B)______ out of the house. He heard someone (C)______ his name. My parents let me (D)______ to the movies. This black dress will make you (E)______ thin.",
+    "options": [
+      "① come - carry - calling - go - look",
+      "② to come - carry - call - go - to look",
+      "③ to come - carried - call - go - look",
+      "④ come - carried - calling - go - look",
+      "⑤ come - carrying - calling - go - look"
+    ],
+    "ans": 4,
+    "exp": "사역/지각동사 목적격보어 구조가 알맞다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "23. 다음의 우리말에 맞도록 알맞게 영작한 것은?\n엄마는 나에게 방청소를 시키셨다.",
+    "options": [
+      "① My mom made me clean my room.",
+      "② My mom made me to clean my room.",
+      "③ My mom made me cleans my room.",
+      "④ My mom made me cleaning my room.",
+      "⑤ My mom made me cleaned my room."
+    ],
+    "ans": 0,
+    "exp": "make+목적어+동사원형 구조다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "24. 다음 우리말에 맞도록 알맞게 영작한 것은?\n나의 일정을 알려줄게.",
+    "options": [
+      "① I'll let you know my schedule.",
+      "② I'll let you to know my schedule.",
+      "③ I'll let you knowing my schedule.",
+      "④ I'll let you knew my schedule.",
+      "⑤ I'll let you known my schedule."
+    ],
+    "ans": 0,
+    "exp": "let+목적어+동사원형 구조다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "25. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> Eating too much food can make you sick.",
+    "options": [
+      "① That's what I made.",
+      "② You make me happy.",
+      "③ I think you can make it.",
+      "④ Why did you make the cake?",
+      "⑤ Mom is making a dessert in the kitchen."
+    ],
+    "ans": 1,
+    "exp": "②는 make+목적어+형용사(5형식)다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "26. 다음 밑줄 친 부분과 쓰임이 같은 것은?\n<보기> The girl made him clean the room.",
+    "options": [
+      "① She makes her own clothes.",
+      "② Wine is made from grapes.",
+      "③ My mother made me cookies.",
+      "④ Please make a copy of this letter.",
+      "⑤ They made me repeat the whole story."
+    ],
+    "ans": 4,
+    "exp": "⑤는 사역동사 make+목적어+동사원형이다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "27. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> Nothing will make me change my mind.",
+    "options": [
+      "① What makes you say that?",
+      "② She made coffee for me.",
+      "③ He made a lot of movies.",
+      "④ I made up my mind.",
+      "⑤ What time do you make it?"
+    ],
+    "ans": 0,
+    "exp": "①은 사역동사 make+목적어+동사원형이다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "28. 다음 중 밑줄 친 부분의 쓰임이 다른 하나는?",
+    "options": [
+      "① I made them clean the restroom.",
+      "② She will make me do the dishes again.",
+      "③ The movie made everyone cry until the end.",
+      "④ My father made me a new desk as a gift.",
+      "⑤ Mr. Park always makes people laugh out loud."
+    ],
+    "ans": 3,
+    "exp": "④는 4형식 수여동사, 나머지는 5형식 사역동사다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "29. 다음 중 밑줄 친 부분의 쓰임이 다른 하나는?",
+    "options": [
+      "① He made me wash the dishes.",
+      "② The black suit made Kate look thin.",
+      "③ My mom made spaghetti this evening.",
+      "④ The wind made the picture fall on the floor.",
+      "⑤ He made them create a new invention every month."
+    ],
+    "ans": 2,
+    "exp": "③은 3형식(~을 만들다), 나머지는 5형식 사역동사다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "30. 다음 중 밑줄 친 부분의 쓰임이 다른 하나는?",
+    "options": [
+      "① My mom made me cookies.",
+      "② She always makes me happy.",
+      "③ Sad movies always make me cry.",
+      "④ His new clothes make him look better.",
+      "⑤ Eating too much food can make you sick."
+    ],
+    "ans": 0,
+    "exp": "①은 4형식 수여동사, 나머지는 5형식이다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "31. Which one has a different usage from others?",
+    "options": [
+      "① The smell of fish makes me feel ill.",
+      "② The club makes you help save the Earth.",
+      "③ The teacher made us do a lot of homework.",
+      "④ He yelled at her and made her cry.",
+      "⑤ My mother made me a sandwich."
+    ],
+    "ans": 4,
+    "exp": "⑤는 4형식 수여동사, 나머지는 5형식 사역동사다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "32. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것끼리 짝지어진 것은?\n<보기> My teacher makes us keep the rules in school.",
+    "options": [
+      "① a, b",
+      "② a, c",
+      "③ b, d",
+      "④ a, b, c",
+      "⑤ c, d, e"
+    ],
+    "ans": 1,
+    "exp": "a, c가 5형식 사역동사다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "33. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① I couldn't make him ate out.",
+      "② Tom always makes her laughs.",
+      "③ Mom made me taking out the garbage.",
+      "④ She made me wake up early in the morning.",
+      "⑤ Your advice made me to decide to study harder."
+    ],
+    "ans": 3,
+    "exp": "④가 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "34. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① David always makes us laugh.",
+      "② Dad made me watered the flowers.",
+      "③ Tim's dad made him cleaned the floor.",
+      "④ Mom made me taken out the garbage.",
+      "⑤ Dad made me helping an old lady on the street."
+    ],
+    "ans": 0,
+    "exp": "①이 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "35. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① My teacher made me to tell the truth.",
+      "② The boring movie made me to feel sleepy.",
+      "③ She had her sister buy some snack.",
+      "④ I want you listen carefully in an English class.",
+      "⑤ My mom got me take the violin lesson every Saturday."
+    ],
+    "ans": 2,
+    "exp": "③이 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "36. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① She let him go into a room.",
+      "② The woman had the children play outside.",
+      "③ The falling snow made me feeling happy.",
+      "④ Mr. Brown made the bear stand on the ball.",
+      "⑤ I had my brother fix my digital camera."
+    ],
+    "ans": 2,
+    "exp": "feeling → feel로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "37. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① The cartoon makes me laughing.",
+      "② The teacher lets his students leave early.",
+      "③ Mr. Brown made the bear to stand on the ball.",
+      "④ The police officer let the children to cross the road.",
+      "⑤ Jina let her brother used her computer."
+    ],
+    "ans": 1,
+    "exp": "②가 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "38. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① The falling snow made me feel happy.",
+      "② He made the monkey stand on the bicycle.",
+      "③ The teacher let his students leave early.",
+      "④ She let Somin solve some puzzles in the book.",
+      "⑤ They made the man to lock all the doors in the building."
+    ],
+    "ans": 4,
+    "exp": "to lock → lock으로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "39. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① The teacher let us to go out to play.",
+      "② David felt the waves to touch his feet.",
+      "③ They helped us to solve the difficult problem.",
+      "④ You have to make her to come out of her room first.",
+      "⑤ She didn't let her daughter to wear makeup."
+    ],
+    "ans": 2,
+    "exp": "③이 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "40. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① This book made her happy.",
+      "② Mom had me study English.",
+      "③ Tom let his friend to use his new pen.",
+      "④ They made Cinderella clean the house.",
+      "⑤ She helped her son to open the window."
+    ],
+    "ans": 2,
+    "exp": "to use → use로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "41. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① His sad story made me cry.",
+      "② He asked me to help his work.",
+      "③ The falling snow made me feel happy.",
+      "④ I had my brother to fix my digital camera.",
+      "⑤ Mom will let me go to the movies this weekend."
+    ],
+    "ans": 3,
+    "exp": "to fix → fix로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "42. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① Please let me going home now.",
+      "② I had my brother mails the letter.",
+      "③ Sad stories always make me cried.",
+      "④ My mom had us to wash the dishes.",
+      "⑤ The teacher made the students line up."
+    ],
+    "ans": 4,
+    "exp": "⑤가 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "43. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① I had my car repair.",
+      "② Let me know your address.",
+      "③ My mom had me wash his car.",
+      "④ He made me wait for two hours.",
+      "⑤ Mary helped me to solve the problem."
+    ],
+    "ans": 0,
+    "exp": "repair → repaired로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "44. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① My father let me to use his car.",
+      "② She helped him to choose some new clothes.",
+      "③ Have him to come early.",
+      "④ Jake made his brother to wash the dishes.",
+      "⑤ Jane can make any broken machine working again."
+    ],
+    "ans": 1,
+    "exp": "②가 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "45. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① Can you help me doing with my homework?",
+      "② He made us to clean the playground.",
+      "③ My mom has me take care of my dog by myself.",
+      "④ They let him to leave the country.",
+      "⑤ My mom has me cutting my hair."
+    ],
+    "ans": 2,
+    "exp": "③이 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "46. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① This skirt makes her looks fat.",
+      "② Sam made me a happy woman.",
+      "③ This music made me very sadly.",
+      "④ My mom made me did the dishes.",
+      "⑤ Eating too much food can make you are sick."
+    ],
+    "ans": 1,
+    "exp": "②가 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "47. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① I will have her to call you.",
+      "② They had me repeats the story.",
+      "③ Skipping breakfast made me feel hungry.",
+      "④ At last, my mom had my sister cleaning her room.",
+      "⑤ Dad will let me to go to the movies this weekend."
+    ],
+    "ans": 2,
+    "exp": "③이 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "48. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① I want to make my dog to carry my bag.",
+      "② I want my dog to carry my bag.",
+      "③ My mother doesn't let me read comic books.",
+      "④ The man had me take his picture.",
+      "⑤ The woman wants to let the child eat candy."
+    ],
+    "ans": 0,
+    "exp": "to carry → carry로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "49. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① The boy made the girl falls down.",
+      "② The woman let the child eat candy.",
+      "③ I want to make my dog carries my bag.",
+      "④ My mother let me to read comic books.",
+      "⑤ My teacher has I do my homework every day."
+    ],
+    "ans": 1,
+    "exp": "②가 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "50. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① I can't make her stop crying.",
+      "② I helped her to do the dishes.",
+      "③ They asked her to come back to work.",
+      "④ Did you see the baby to smile at me?",
+      "⑤ We had the man take a picture of us."
+    ],
+    "ans": 3,
+    "exp": "to smile → smile/smiling으로 고쳐야 한다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "51. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① My friends got me to tell the truth.",
+      "② I had my brother to clean the room.",
+      "③ She helped me wearing my new dress.",
+      "④ He can't make my sister stops crying.",
+      "⑤ Dad got me clean the living room."
+    ],
+    "ans": 0,
+    "exp": "①이 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "52. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① The teacher made the boy reads the book.",
+      "② I want to make my dog to carry my bag.",
+      "③ My teacher doesn't let me late for school.",
+      "④ The woman makes the girl pick up the trash.",
+      "⑤ My mother has me doing my homework every day."
+    ],
+    "ans": 3,
+    "exp": "④가 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "53. 다음 중 어법상 옳은 문장은?",
+    "options": [
+      "① Mom always makes me to eat vegetables.",
+      "② The teacher had me to clean the messy floor.",
+      "③ I asked my partner help me with the math problem.",
+      "④ Mom always lets me to play outside when I finish my homework.",
+      "⑤ My homeroom teacher allowed me to use the computer in my class."
+    ],
+    "ans": 4,
+    "exp": "⑤가 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "54. 다음 중 어법상 어색한 문장은?",
+    "options": [
+      "① The club members have the strongest passion.",
+      "② This club makes students practice their English.",
+      "③ The wind made the picture fall on the floor.",
+      "④ There was a big accident, so the police let made everyone leave.",
+      "⑤ Nothing will make him change his mind."
+    ],
+    "ans": 3,
+    "exp": "let과 made를 함께 쓸 수 없다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "55. 다음 중 어법상 어색한 문장은? (대표 정답)",
+    "options": [
+      "① I had my catalog to change from black and white to color.",
+      "② They made me drink a glass of whisky against my will.",
+      "③ I watched a man on the Metro tried to get off the train and fail.",
+      "④ No one has to let errors of the past destroy his present or his future.",
+      "⑤ Reading stories and poetry can help us to understand and improve our own situations."
+    ],
+    "ans": 0,
+    "exp": "① to change → changed, ③ tried → try."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "56. 다음 <보기>의 문장 중 어법상 옳은 것끼리 모두 묶인 것은?",
+    "options": [
+      "① a, c",
+      "② b, d",
+      "③ c, e",
+      "④ a, d",
+      "⑤ b, e"
+    ],
+    "ans": 0,
+    "exp": "a, c가 어법상 옳다."
+  },
+  {
+    "category": "5형식 사역동사(make,have,let)",
+    "lesson": "중2",
+    "q": "57. 다음 <보기>의 문장 중 어법상 옳은 것끼리 모두 묶인 것은?",
+    "options": [
+      "① a, f",
+      "② c, e",
+      "③ b, d",
+      "④ a, b, f",
+      "⑤ c, d, e"
+    ],
+    "ans": 1,
+    "exp": "c, e가 어법상 옳다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "1. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\n______ is important to tell the truth.",
+    "options": [
+      "① Which",
+      "② That",
+      "③ It",
+      "④ What",
+      "⑤ This"
+    ],
+    "ans": 2,
+    "exp": "가주어 It 자리다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "2. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\nIs it difficult ______ French?",
+    "options": [
+      "① learn",
+      "② learns",
+      "③ to learn",
+      "④ to learning",
+      "⑤ learned"
+    ],
+    "ans": 2,
+    "exp": "진주어 to부정사(to learn)가 알맞다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "3. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?\nIt is foolish ______ you to say so.",
+    "options": [
+      "① for",
+      "② by",
+      "③ of",
+      "④ at",
+      "⑤ to"
+    ],
+    "ans": 2,
+    "exp": "사람의 성격을 나타내는 형용사 뒤에는 of+목적격을 쓴다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "4. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?\nIt is ______ to plan for the future.",
+    "options": [
+      "① important",
+      "② necessary",
+      "③ a good idea",
+      "④ hard",
+      "⑤ easily"
+    ],
+    "ans": 4,
+    "exp": "be동사 뒤 보어 자리이므로 부사 easily는 불가하다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "5. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?\nIt was ______ of you to climb the mountain.",
+    "options": [
+      "① confusing",
+      "② wise",
+      "③ foolish",
+      "④ generous",
+      "⑤ silly"
+    ],
+    "ans": 0,
+    "exp": "of+목적격 앞에는 사람의 성격을 나타내는 형용사가 온다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "6. Choose the one same word for the blanks.\n• ______ is difficult to lose weight quickly.\n• Is it necessary ______ a ticket now?",
+    "options": [
+      "① It - to buy",
+      "② Which - buys",
+      "③ This - buy",
+      "④ What - bought",
+      "⑤ That - to buying"
+    ],
+    "ans": 0,
+    "exp": "가주어 It과 진주어 to buy가 알맞다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "7. 다음 문장의 빈칸에 공통으로 들어갈 말로 가장 적절한 것은?\n• ______ is wonderful to see the Leaning Tower of Pisa.\n• You'd better take an umbrella. ______ raining outside.",
+    "options": [
+      "① That",
+      "② What",
+      "③ This",
+      "④ It",
+      "⑤ He"
+    ],
+    "ans": 3,
+    "exp": "첫 번째는 가주어 It, 두 번째는 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "8. 다음 문장의 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?\n(A)______ is very important (B)______ your best.",
+    "options": [
+      "① It - do",
+      "② It - did",
+      "③ It - to do",
+      "④ That - do",
+      "⑤ That - to do"
+    ],
+    "ans": 2,
+    "exp": "가주어 It ~ 진주어 to do."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "9. 다음 문장의 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?\n• It's hard (A)______ her to help old people.\n• It's very nice (B)______ him to say so.",
+    "options": [
+      "① to - for",
+      "② for - of",
+      "③ of - to",
+      "④ of - for",
+      "⑤ for - to"
+    ],
+    "ans": 1,
+    "exp": "일반적인 경우는 for, 사람의 성격은 of를 쓴다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "10. 다음 문장의 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?\n• It is good (A)______ to keep your word.\n• It is important (B)______ a guide dog.",
+    "options": [
+      "① honest - not to bother",
+      "② to honest - to not bother",
+      "③ to honest - not to bother",
+      "④ to be honest - to not bother",
+      "⑤ to be honest - not to bother"
+    ],
+    "ans": 4,
+    "exp": "to be honest와 to부정사의 부정 not to bother."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "11. 다음 문장의 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?\n• (A)______ is easy (B)______ learn how to dance.\n• (A)______ is difficult (B)______ swim in the river.",
+    "options": [
+      "① That - that",
+      "② It - so",
+      "③ That - so",
+      "④ It - to",
+      "⑤ It - that"
+    ],
+    "ans": 3,
+    "exp": "가주어 It ~ 진주어 to."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "12. 다음 중 빈칸에 들어갈 말이 나머지 넷과 다른 것은?\n① It was careless ______ me to tell you my secret.\n② It is important ______ us to exercise regularly.\n③ It was easy ______ them to carry the box.\n④ It is difficult ______ me to read the book.\n⑤ It is not good ______ you to take too much salt.",
+    "options": [
+      "① It was careless ______ me to tell you my secret.",
+      "② It is important ______ us to exercise regularly.",
+      "③ It was easy ______ them to carry the box.",
+      "④ It is difficult ______ me to read the book.",
+      "⑤ It is not good ______ you to take too much salt."
+    ],
+    "ans": 0,
+    "exp": "①은 of, 나머지는 for가 들어간다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "13. 다음 중 빈칸에 들어갈 말이 나머지 넷과 다른 것은?\n① It is important ______ you to study hard.\n② It's dangerous ______ children to go there.\n③ It is easy ______ Koreans to use chopsticks.\n④ It was impossible ______ you to drive in such heavy rain.\n⑤ It was careless ______ me to pass the exam.",
+    "options": [
+      "① It is important ______ you to study hard.",
+      "② It's dangerous ______ children to go there.",
+      "③ It is easy ______ Koreans to use chopsticks.",
+      "④ It was impossible ______ you to drive in such heavy rain.",
+      "⑤ It was careless ______ me to pass the exam."
+    ],
+    "ans": 4,
+    "exp": "⑤는 of, 나머지는 for가 들어간다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "14. 다음 중 각각의 빈칸에 들어갈 말로 적절하지 않은 것은?\n• It's ______ to play computer games.\n• It's ______ to win the game.\n• It's ______ to ride a mountain bike.",
+    "options": [
+      "① easy",
+      "② interesting",
+      "③ important",
+      "④ hate",
+      "⑤ great"
+    ],
+    "ans": 3,
+    "exp": "hate는 동사/명사이므로 형용사 자리로 적절하지 않다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "15. 다음 중 빈칸 (a)~(e)에 같은 단어가 들어가는 것끼리 바르게 짝지어진 것은?",
+    "options": [
+      "① a, c",
+      "② b, d",
+      "③ c, e",
+      "④ a, b, e",
+      "⑤ b, c, d"
+    ],
+    "ans": 4,
+    "exp": "b, c, d가 같은 단어(for)다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "16. 다음 두 문장의 의미가 같도록 할 때, 빈칸에 들어갈 말로 가장 적절한 것은?\nTo get up early is not easy. = ______ is not easy to get up early.",
+    "options": [
+      "① It",
+      "② That",
+      "③ To",
+      "④ What",
+      "⑤ For"
+    ],
+    "ans": 0,
+    "exp": "가주어 It이 알맞다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "17. When you combine the two sentences into one, choose the correct words to fill in the blanks.\nShe was clever. + She guessed the answer.",
+    "options": [
+      "① That - of - guess",
+      "② It - for - guess",
+      "③ That - for - to guess",
+      "④ It - of - guess",
+      "⑤ It - of - to guess"
+    ],
+    "ans": 4,
+    "exp": "It - of - to guess가 알맞다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "18. 다음 우리말과 일치하도록 괄호 안에 주어진 단어들을 바르게 배열한 것은?\n일찍 일어나는 것은 어렵다.",
+    "options": [
+      "① It is early to get up difficult.",
+      "② It is get up to difficult early.",
+      "③ It is difficult to get up early.",
+      "④ To get up is difficult it early.",
+      "⑤ To get it up is difficult early."
+    ],
+    "ans": 2,
+    "exp": "It is difficult to get up early."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "19. 다음 우리말과 일치하도록 괄호 안에 주어진 단어들을 바르게 배열한 것은?\n강아지와 노는 것은 재미있다.",
+    "options": [
+      "① Is it fun to play with my dog?",
+      "② It is fun to play with my dog.",
+      "③ It is fun to play my dog with.",
+      "④ To play my dog with is it fun.",
+      "⑤ To play with my dog it is fun."
+    ],
+    "ans": 1,
+    "exp": "It is fun to play with my dog."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "20. 다음 우리말을 바르게 영작한 것은?\n우리가 다른 문화를 이해하는 것은 중요하다.",
+    "options": [
+      "① It is important for us understand other cultures.",
+      "② It is important we to understand other cultures.",
+      "③ It is important for us to understand other cultures.",
+      "④ It is important to understand other cultures for us.",
+      "⑤ It is important of us to understand other cultures."
+    ],
+    "ans": 2,
+    "exp": "It is important for us to understand other cultures."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "21. 다음 우리말을 바르게 영작한 것은? (대표 정답)",
+    "options": [
+      "① Getting up it is hard early in the morning.",
+      "② To get up early in the morning is hard.",
+      "③ To get up early in the morning it is hard.",
+      "④ It is getting up early in the morning hard.",
+      "⑤ It is hard to get up early in the morning."
+    ],
+    "ans": 4,
+    "exp": "②와 ⑤가 올바르다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "22. 다음 우리말을 바르게 영작하지 못한 것은? (대표 정답)",
+    "options": [
+      "① Wearing safety gear is necessary.",
+      "② To wear safety gear is necessary.",
+      "③ That is necessary to wear safety gear.",
+      "④ It is necessary for wearing safety gear.",
+      "⑤ It is necessary to wear safety gear."
+    ],
+    "ans": 2,
+    "exp": "③과 ④가 바르지 못하다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "23. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is not easy to go shopping at a traditional market.",
+    "options": [
+      "① It is getting dark.",
+      "② It is too big to her.",
+      "③ It is so hot in summer.",
+      "④ It is time to eat breakfast.",
+      "⑤ It is difficult to find my glasses."
+    ],
+    "ans": 4,
+    "exp": "⑤는 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "24. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is not easy to learn Chinese.",
+    "options": [
+      "① It is my seat.",
+      "② It tastes very sweet.",
+      "③ It was not so hot yesterday.",
+      "④ It was in 2000 that I was born.",
+      "⑤ It is wonderful to win a soccer game."
+    ],
+    "ans": 4,
+    "exp": "⑤는 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "25. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is not easy to exercise every day.",
+    "options": [
+      "① It is my uncle's.",
+      "② It is too far from here.",
+      "③ It is too hot these days.",
+      "④ It is important to keep promises.",
+      "⑤ It was yesterday that I saw her at the park."
+    ],
+    "ans": 3,
+    "exp": "④는 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "26. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is good to take a walk with my dog.",
+    "options": [
+      "① What time is it now?",
+      "② Is it your favorite book?",
+      "③ How long does it take?",
+      "④ It is glad to hear the news.",
+      "⑤ It is windy to swim in the river."
+    ],
+    "ans": 3,
+    "exp": "④는 가주어/진주어 구문이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "27. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It was difficult to find an answer.",
+    "options": [
+      "① It was well cooked.",
+      "② How much does it cost?",
+      "③ It was Tom that I met yesterday.",
+      "④ Is it urgent to choose a topic?",
+      "⑤ It was too dark in here, wasn't it?"
+    ],
+    "ans": 3,
+    "exp": "④는 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "28. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is good to eat a lot of vegetables.",
+    "options": [
+      "① It is too cold for spring.",
+      "② It is 100 meters to the bank.",
+      "③ It is the largest city in Colombia.",
+      "④ It is dangerous to drive so fast.",
+      "⑤ It is English that Chloe teaches us."
+    ],
+    "ans": 3,
+    "exp": "④는 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "29. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is easy to draw like Warhol.",
+    "options": [
+      "① It is dark here.",
+      "② It takes 5 minutes by bike.",
+      "③ It is impossible to change the decision.",
+      "④ It is one of the most interesting books.",
+      "⑤ It is the restaurant that I really like to visit."
+    ],
+    "ans": 2,
+    "exp": "③은 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "30. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is difficult to know the life spans of animals.",
+    "options": [
+      "① It is under the table in your room.",
+      "② It is two miles to the station.",
+      "③ It is getting hot these days.",
+      "④ It is easy to speak English.",
+      "⑤ She doesn't like it."
+    ],
+    "ans": 3,
+    "exp": "④는 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "31. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is easy for me to solve this problem.",
+    "options": [
+      "① It is dangerous to cross the street.",
+      "② It is Yumi's favorite doll.",
+      "③ It is sunny and windy today.",
+      "④ It is far from here to Busan.",
+      "⑤ It was a difficult question, so I couldn't answer it."
+    ],
+    "ans": 0,
+    "exp": "①은 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "32. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is very dangerous to ride a bike without a helmet.",
+    "options": [
+      "① It will be getting darker and darker.",
+      "② Don't forget to bring it tonight.",
+      "③ It was not his fault.",
+      "④ It was careless of you to lose your umbrella.",
+      "⑤ It has been a busy week for her."
+    ],
+    "ans": 3,
+    "exp": "④는 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "33. Which one has the same usage with the following It?\n<보기> It is fun to travel as a student ambassador.",
+    "options": [
+      "① It helps your body and mind develop.",
+      "② It's fresh and delicious!",
+      "③ It isn't easy to get a good grade in math.",
+      "④ It is more interesting than that.",
+      "⑤ I can't stand it anymore."
+    ],
+    "ans": 2,
+    "exp": "③은 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "34. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is not so difficult to do it.",
+    "options": [
+      "① It will be sunny tomorrow.",
+      "② Is it your dog running there?",
+      "③ How far is it to the nearest restaurant?",
+      "④ It is my garden which is filled with roses.",
+      "⑤ It is hard to express our feelings in English."
+    ],
+    "ans": 4,
+    "exp": "⑤는 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "35. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은? (대표 정답)\n<보기> It is easy to swim.",
+    "options": [
+      "① It is Monday.",
+      "② It is hot this summer.",
+      "③ It is very cold outside today.",
+      "④ It is hard to exercise every morning.",
+      "⑤ It is difficult to solve the math problem."
+    ],
+    "ans": 3,
+    "exp": "④, ⑤가 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "36. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은? (대표 정답)\n<보기> It is helpful to your life to meet good friends.",
+    "options": [
+      "① It is impossible to swim across this river.",
+      "② How far is it from here?",
+      "③ It is my plan to stay here for a week.",
+      "④ My dad gave me a doll. I like it very much.",
+      "⑤ It is a windy and cold day."
+    ],
+    "ans": 0,
+    "exp": "①, ③이 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "37. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is impossible to change the decision.",
+    "options": [
+      "① They are glad to make the plan.",
+      "② This is your decision to fix everything.",
+      "③ It is good to have a pen to write with.",
+      "④ It is not easy for me to play the clarinet.",
+      "⑤ It is something to talk about only between you and me."
+    ],
+    "ans": 3,
+    "exp": "④는 진주어/가주어 구문이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "38. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It is easier to put them into the refrigerator.",
+    "options": [
+      "① We must hurry to catch the last train.",
+      "② I feel so happy to go on a picnic with my family.",
+      "③ A doctor's job is to take care of patients in the hospital.",
+      "④ It is important to do your best in everything.",
+      "⑤ It is my homework to finish by this Friday."
+    ],
+    "ans": 3,
+    "exp": "④는 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "39. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?\n<보기> It's difficult to solve a math question.",
+    "options": [
+      "① I have something to drink.",
+      "② She studied hard to pass the exam.",
+      "③ Look at the clouds. It's going to rain.",
+      "④ Here are some books to read.",
+      "⑤ It is good for your health to jog everyday."
+    ],
+    "ans": 4,
+    "exp": "⑤는 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "40. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 다른 것은?\n<보기> It is difficult to take care of two children.",
+    "options": [
+      "① My wish was to become a sailor.",
+      "② It's easy for me to speak English.",
+      "③ To get up early is good for health.",
+      "④ He promised me to come home early.",
+      "⑤ Some fish use their teeth to make noises."
+    ],
+    "ans": 4,
+    "exp": "⑤는 부사적 용법(목적)이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "41. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It was impossible to answer the question.\n② It is urgent to take him to the hospital.\n③ Is it fun to play soccer with your friends?\n④ It takes 3 hours to finish my homework.\n⑤ Is it easy to get up early everyday?",
+    "options": [
+      "① It was impossible to answer the question.",
+      "② It is urgent to take him to the hospital.",
+      "③ Is it fun to play soccer with your friends?",
+      "④ It takes 3 hours to finish my homework.",
+      "⑤ Is it easy to get up early everyday?"
+    ],
+    "ans": 3,
+    "exp": "④는 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "42. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① Isn't it easy to play the game?\n② It's the best book I have read.\n③ It will be fun to learn to play tennis.\n④ It's good to walk for an hour every day.\n⑤ I think that it is important to do homework.",
+    "options": [
+      "① Isn't it easy to play the game?",
+      "② It's the best book I have read.",
+      "③ It will be fun to learn to play tennis.",
+      "④ It's good to walk for an hour every day.",
+      "⑤ I think that it is important to do homework."
+    ],
+    "ans": 1,
+    "exp": "②는 대명사 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "43. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It is always sad to say goodbye.\n② It is getting too hot to play outside.\n③ It's fun to watch soccer games with friends.\n④ It was easy to solve these math problems.\n⑤ It's not nice to make fun of your classmates.",
+    "options": [
+      "① It is always sad to say goodbye.",
+      "② It is getting too hot to play outside.",
+      "③ It's fun to watch soccer games with friends.",
+      "④ It was easy to solve these math problems.",
+      "⑤ It's not nice to make fun of your classmates."
+    ],
+    "ans": 1,
+    "exp": "②는 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "44. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It is certain that she will succeed.\n② It is great to use clean bathrooms.\n③ It rains heavily during monsoon season.\n④ It is important to keep the school rules.\n⑤ It was so horrible to hear the sad news about Titanic.",
+    "options": [
+      "① It is certain that she will succeed.",
+      "② It is great to use clean bathrooms.",
+      "③ It rains heavily during monsoon season.",
+      "④ It is important to keep the school rules.",
+      "⑤ It was so horrible to hear the sad news about Titanic."
+    ],
+    "ans": 2,
+    "exp": "③은 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "45. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It is pleasant to visit you.\n② It is warm at the moment.\n③ It is important to pay attention during class.\n④ It is hard to make good friends.\n⑤ It is easy to cook hamburgers.",
+    "options": [
+      "① It is pleasant to visit you.",
+      "② It is warm at the moment.",
+      "③ It is important to pay attention during class.",
+      "④ It is hard to make good friends.",
+      "⑤ It is easy to cook hamburgers."
+    ],
+    "ans": 1,
+    "exp": "②는 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "46. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It was very difficult to stand.\n② It is about thirty meters from here.\n③ It is getting hotter and hotter in summer.\n④ It was Jenny's birthday, but she was not happy.\n⑤ It is two kilometers to Sangbong Middle School.",
+    "options": [
+      "① It was very difficult to stand.",
+      "② It is about thirty meters from here.",
+      "③ It is getting hotter and hotter in summer.",
+      "④ It was Jenny's birthday, but she was not happy.",
+      "⑤ It is two kilometers to Sangbong Middle School."
+    ],
+    "ans": 0,
+    "exp": "①은 가주어 It, 나머지는 비인칭 주어다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "47. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It is always crowded.\n② I think it is delicious.\n③ Isn't it too expensive?\n④ It is the thing I want to buy.\n⑤ It isn't easy to exercise every day.",
+    "options": [
+      "① It is always crowded.",
+      "② I think it is delicious.",
+      "③ Isn't it too expensive?",
+      "④ It is the thing I want to buy.",
+      "⑤ It isn't easy to exercise every day."
+    ],
+    "ans": 4,
+    "exp": "⑤는 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "48. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It's important to study hard.\n② It's 3 kilometers to my house.\n③ It's necessary to help your mom.\n④ It's good to listen to your parents.\n⑤ It's wrong to fight with your brother.",
+    "options": [
+      "① It's important to study hard.",
+      "② It's 3 kilometers to my house.",
+      "③ It's necessary to help your mom.",
+      "④ It's good to listen to your parents.",
+      "⑤ It's wrong to fight with your brother."
+    ],
+    "ans": 1,
+    "exp": "②는 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "49. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It is easy for me to solve this problem.\n② It isn't easy to get a good grade in math.\n③ It is difficult to understand other languages and cultures.\n④ It's fresh and delicious!\n⑤ It was possible to get there on time.",
+    "options": [
+      "① It is easy for me to solve this problem.",
+      "② It isn't easy to get a good grade in math.",
+      "③ It is difficult to understand other languages and cultures.",
+      "④ It's fresh and delicious!",
+      "⑤ It was possible to get there on time."
+    ],
+    "ans": 3,
+    "exp": "④는 대명사 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "50. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It's not easy for me to get up early.\n② It is a beautiful day.\n③ It is difficult to find distance with one eye.\n④ It's kind of you to say so.\n⑤ It's not easy to break a bad habit.",
+    "options": [
+      "① It's not easy for me to get up early.",
+      "② It is a beautiful day.",
+      "③ It is difficult to find distance with one eye.",
+      "④ It's kind of you to say so.",
+      "⑤ It's not easy to break a bad habit."
+    ],
+    "ans": 1,
+    "exp": "②는 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "51. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It is great to spend time with my parents.\n② It is so hard to get up early in the morning.\n③ It could be better to read more English books.\n④ It is dangerous to cross the river.\n⑤ It was too cold outside so we didn't go out.",
+    "options": [
+      "① It is great to spend time with my parents.",
+      "② It is so hard to get up early in the morning.",
+      "③ It could be better to read more English books.",
+      "④ It is dangerous to cross the river.",
+      "⑤ It was too cold outside so we didn't go out."
+    ],
+    "ans": 4,
+    "exp": "⑤는 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "52. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It is important to follow the rules.\n② It is not good to talk back to your parents.\n③ It is difficult to understand other languages and cultures.\n④ It was I that loved you.\n⑤ It is easy to finish the work in a day.",
+    "options": [
+      "① It is important to follow the rules.",
+      "② It is not good to talk back to your parents.",
+      "③ It is difficult to understand other languages and cultures.",
+      "④ It was I that loved you.",
+      "⑤ It is easy to finish the work in a day."
+    ],
+    "ans": 3,
+    "exp": "④는 It-that 강조구문이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "53. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It is easy for me to solve this problem.\n② It is good to take a walk every day.\n③ It was very dark and quiet in the evening.\n④ Is it important to learn English grammar?\n⑤ It is difficult for him to answer the questions.",
+    "options": [
+      "① It is easy for me to solve this problem.",
+      "② It is good to take a walk every day.",
+      "③ It was very dark and quiet in the evening.",
+      "④ Is it important to learn English grammar?",
+      "⑤ It is difficult for him to answer the questions."
+    ],
+    "ans": 2,
+    "exp": "③은 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "54. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It is fun to learn a new language.\n② It is important to sleep regularly.\n③ It will soon be getting darker.\n④ It is exciting to make good friends.\n⑤ It is easy to speak English.",
+    "options": [
+      "① It is fun to learn a new language.",
+      "② It is important to sleep regularly.",
+      "③ It will soon be getting darker.",
+      "④ It is exciting to make good friends.",
+      "⑤ It is easy to speak English."
+    ],
+    "ans": 2,
+    "exp": "③은 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "55. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It was helpful to bring the book.\n② It is fun to speak in English.\n③ It was easy to throw the ball.\n④ It is easy to find all kinds of information on the Internet.\n⑤ It is getting dark and cold.",
+    "options": [
+      "① It was helpful to bring the book.",
+      "② It is fun to speak in English.",
+      "③ It was easy to throw the ball.",
+      "④ It is easy to find all kinds of information on the Internet.",
+      "⑤ It is getting dark and cold."
+    ],
+    "ans": 4,
+    "exp": "⑤는 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "56. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은?\n① It is pleasant to collect stamps.\n② It is important to eat regularly.\n③ It is hard to make good friends.\n④ It will soon be dinner time.\n⑤ It is my pleasure to meet you.",
+    "options": [
+      "① It is pleasant to collect stamps.",
+      "② It is important to eat regularly.",
+      "③ It is hard to make good friends.",
+      "④ It will soon be dinner time.",
+      "⑤ It is my pleasure to meet you."
+    ],
+    "ans": 3,
+    "exp": "④는 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "57. 다음 중 어법상 옳은 문장은? (대표 정답)\n① It's important not to be late at school.\n② It is hard to diligent all the time.\n③ It was exciting to going abroad.\n④ Is it interesting to watch the baseball games?\n⑤ It is easily for her to open the window.",
+    "options": [
+      "① It's important not to be late at school.",
+      "② It is hard to diligent all the time.",
+      "③ It was exciting to going abroad.",
+      "④ Is it interesting to watch the baseball games?",
+      "⑤ It is easily for her to open the window."
+    ],
+    "ans": 0,
+    "exp": "①과 ④가 옳다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "58. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은? (대표 정답)\n① It was easy to answer the questions.\n② It is difficult to know if she did it or not.\n③ It is hard to find the things I want to buy.\n④ I don't think it's good to eat fast food a lot.\n⑤ They're not happy because it is raining now.",
+    "options": [
+      "① It was easy to answer the questions.",
+      "② It is difficult to know if she did it or not.",
+      "③ It is hard to find the things I want to buy.",
+      "④ I don't think it's good to eat fast food a lot.",
+      "⑤ They're not happy because it is raining now."
+    ],
+    "ans": 4,
+    "exp": "⑤는 비인칭 주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "59. 다음 중 밑줄 친 부분의 쓰임이 나머지 넷과 다른 것은? (대표 정답)\n① It's cold today.\n② Let's talk about it again tonight.\n③ It was good to see you.\n④ It's my favorite TV program.\n⑤ It's the gift I got for my birthday.",
+    "options": [
+      "① It's cold today.",
+      "② Let's talk about it again tonight.",
+      "③ It was good to see you.",
+      "④ It's my favorite TV program.",
+      "⑤ It's the gift I got for my birthday."
+    ],
+    "ans": 2,
+    "exp": "③은 가주어 It이다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "60. 다음 중 어법상 옳은 문장은?\n① It is kind for you to say so.\n② It is difficult for her to skating on the ice.\n③ It is impossible for we to flying in the sky.\n④ It is dangerous for you to swim in this lake.\n⑤ It is necessary for his to get some fresh air.",
+    "options": [
+      "① It is kind for you to say so.",
+      "② It is difficult for her to skating on the ice.",
+      "③ It is impossible for we to flying in the sky.",
+      "④ It is dangerous for you to swim in this lake.",
+      "⑤ It is necessary for his to get some fresh air."
+    ],
+    "ans": 3,
+    "exp": "④가 옳다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "61. 다음 중 어법상 옳은 문장은?\n① It is important which drink plenty of water.\n② It is fun to playing soccer with friends.\n③ It is good get up early in the morning.\n④ It isn't easy to get a good grade in math.\n⑤ Is that useful to learn English grammar?",
+    "options": [
+      "① It is important which drink plenty of water.",
+      "② It is fun to playing soccer with friends.",
+      "③ It is good get up early in the morning.",
+      "④ It isn't easy to get a good grade in math.",
+      "⑤ Is that useful to learn English grammar?"
+    ],
+    "ans": 3,
+    "exp": "④가 옳다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "62. Choose all sentences which are grammatically correct. (대표 정답)\n① It was hard for she to find the building.\n② It is exciting to travel around the world.\n③ It's good to having friends to help you.\n④ It is difficult for me to express my ideas clearly.\n⑤ It was rude for him to make a noise in the library.",
+    "options": [
+      "① It was hard for she to find the building.",
+      "② It is exciting to travel around the world.",
+      "③ It's good to having friends to help you.",
+      "④ It is difficult for me to express my ideas clearly.",
+      "⑤ It was rude for him to make a noise in the library."
+    ],
+    "ans": 1,
+    "exp": "②와 ④가 옳다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "63. 다음 중 어법상 어색한 문장은? (대표 정답)\n① It is interesting for play with her.\n② It is dangerous to play with a knife.\n③ It is hard for foreigners to learn Korean.\n④ Is it possible to finish the work today?\n⑤ Is it not good to playing computer games too much?",
+    "options": [
+      "① It is interesting for play with her.",
+      "② It is dangerous to play with a knife.",
+      "③ It is hard for foreigners to learn Korean.",
+      "④ Is it possible to finish the work today?",
+      "⑤ Is it not good to playing computer games too much?"
+    ],
+    "ans": 0,
+    "exp": "①과 ⑤가 어색하다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "64. 다음 중 어법상 옳은 것끼리 짝지어진 것은?\n(a) It's very important to follow the rules. (b) Isn't that difficult to learn to fly an airplane? (c) It is kind of you to help the disabled. (d) It is difficult by me to decide how to fix. (e) It is important to protect the environment.",
+    "options": [
+      "① a, c, e",
+      "② b, c, d",
+      "③ a, d, e",
+      "④ c, d, e",
+      "⑤ a, b, e"
+    ],
+    "ans": 0,
+    "exp": "a, c, e가 옳다."
+  },
+  {
+    "category": "가주어It",
+    "lesson": "중2",
+    "q": "65. 다음 중 어법상 옳은 문장의 총 개수는?\n(a) It was careless of her to break the dishes. (b) It is very cruel for him to do such a thing. (c) It was wise of you not to spend much money on that. (d) It was impossible to arrive on time.",
+    "options": [
+      "① 1개",
+      "② 2개",
+      "③ 3개",
+      "④ 4개",
+      "⑤ 5개"
+    ],
+    "ans": 2,
+    "exp": "3개가 옳다."
   }
 ];
     let activeGrade = "m1";
@@ -5344,6 +8341,15 @@
       showView("view-m1-menu");
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function renderQuestion() {
       if (timerRafId !== null) {
         cancelAnimationFrame(timerRafId);
@@ -5356,7 +8362,7 @@
 
       isAnswering = false;
       const q = currentQuiz[currentIndex];
-      const isLevel1Test = currentQuizTitle.includes("Level 1");
+      const isLevel1Test = currentQuizTitle.includes("Level 1") || currentQuizTitle.includes("Level TEST");
       document.getElementById("quiz-progress-label").textContent = `${currentIndex + 1} / ${currentQuiz.length}`;
       const catTagEl = document.getElementById("quiz-cat-tag");
       if (isLevel1Test) {
@@ -5365,7 +8371,21 @@
         catTagEl.classList.remove("hidden");
         catTagEl.textContent = q.category;
       }
-      document.getElementById("quiz-question-text").textContent = q.q;
+      const qTextEl = document.getElementById("quiz-question-text");
+      const rawQ = String(q.q || "");
+      const lines = rawQ.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+      const qNumHtml = `<span class="question-num">Q${currentIndex + 1}.</span>`;
+
+      if (lines.length <= 1) {
+        qTextEl.innerHTML = `${qNumHtml}<span class="q-body"><span class="q-line">${escapeHtml(rawQ)}</span></span>`;
+      } else {
+        const promptLine = lines[0];
+        const bodyLines = lines.slice(1);
+        const bodyHtml = bodyLines
+          .map(line => `<div class="q-line">${escapeHtml(line)}</div>`)
+          .join("");
+        qTextEl.innerHTML = `<div class="q-prompt">${qNumHtml}${escapeHtml(promptLine)}</div><div class="q-body">${bodyHtml}</div>`;
+      }
 
       const optContainer = document.getElementById("quiz-options");
       optContainer.innerHTML = "";
