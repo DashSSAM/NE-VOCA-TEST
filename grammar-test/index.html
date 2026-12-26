@@ -859,6 +859,49 @@
       }
     }
   
+
+    .question-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 26px;
+      padding: 0 8px;
+      margin-right: 8px;
+      border-radius: 7px;
+      background: var(--gold-pale);
+      color: var(--navy);
+      border: 1px solid rgba(198, 161, 91, 0.55);
+      font-size: 0.92rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .q-prompt {
+      font-weight: 700;
+      color: var(--navy);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px dashed #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .q-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .q-line {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border-left: 3px solid rgba(12, 25, 44, 0.16);
+    }
+
     .q-underline {
       text-decoration: underline;
       text-decoration-thickness: 2px;
@@ -5344,6 +5387,15 @@
       showView("view-m1-menu");
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function renderQuestion() {
       if (timerRafId !== null) {
         cancelAnimationFrame(timerRafId);
@@ -5365,7 +5417,21 @@
         catTagEl.classList.remove("hidden");
         catTagEl.textContent = q.category;
       }
-      document.getElementById("quiz-question-text").textContent = q.q;
+      const qTextEl = document.getElementById("quiz-question-text");
+      const rawQ = String(q.q || "");
+      const lines = rawQ.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+      const qNumHtml = `<span class="question-num">Q${currentIndex + 1}.</span>`;
+
+      if (lines.length <= 1) {
+        qTextEl.innerHTML = `${qNumHtml}<span class="q-body"><span class="q-line">${escapeHtml(rawQ)}</span></span>`;
+      } else {
+        const promptLine = lines[0];
+        const bodyLines = lines.slice(1);
+        const bodyHtml = bodyLines
+          .map(line => `<div class="q-line">${escapeHtml(line)}</div>`)
+          .join("");
+        qTextEl.innerHTML = `<div class="q-prompt">${qNumHtml}${escapeHtml(promptLine)}</div><div class="q-body">${bodyHtml}</div>`;
+      }
 
       const optContainer = document.getElementById("quiz-options");
       optContainer.innerHTML = "";
