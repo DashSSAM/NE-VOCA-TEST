@@ -1074,7 +1074,7 @@
         <div id="result-detail" style="font-size:0.92rem; color:var(--muted);">정답률: 0%</div>
         <div style="margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-gold" onclick="window.print()">오답 페이지 프린트하기</button>
-          <button class="btn btn-primary" onclick="showView('view-m1-menu')">중1 메뉴로 돌아가기</button>
+          <button id="btn-back-grade-menu" class="btn btn-primary" onclick="openCurrentGradeMenu()">메뉴로 돌아가기</button>
           <button class="btn btn-outline" onclick="showView('view-home')">첫 화면으로</button>
         </div>
       </div>
@@ -6646,7 +6646,7 @@ B: I want to make myself ______ to people.",
     "exp": "(A), (C)가 어법상 옳다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "1. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?
 My mother doesn't let me ______ camping.",
@@ -6661,7 +6661,7 @@ My mother doesn't let me ______ camping.",
     "exp": "사역동사 let은 목적격보어로 동사원형 go를 취한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "2. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?
 He made his son ______ home early.",
@@ -6676,7 +6676,7 @@ He made his son ______ home early.",
     "exp": "사역동사 make의 목적격보어로 동사원형 go를 취한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "3. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?
 Sad movies always make me ______.",
@@ -6691,7 +6691,7 @@ Sad movies always make me ______.",
     "exp": "make+목적어+동사원형 구조다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "4. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?
 ______ the boy open the door.",
@@ -6706,7 +6706,7 @@ ______ the boy open the door.",
     "exp": "tell은 목적격보어로 to부정사를 취한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "5. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?
 ______ me to go there immediately.",
@@ -6721,7 +6721,7 @@ ______ me to go there immediately.",
     "exp": "let은 목적격보어로 동사원형을 취한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "6. 다음 문장의 빈칸에 들어갈 말로 가장 적절한 것은?
 Mom had me ______ out the garbage while cleaning the house.",
@@ -6736,7 +6736,7 @@ Mom had me ______ out the garbage while cleaning the house.",
     "exp": "사역동사 have+목적어+동사원형(take out)."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "7. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?
 Mike's mom ______ him do his project.",
@@ -6751,7 +6751,7 @@ Mike's mom ______ him do his project.",
     "exp": "want는 목적격보어로 to부정사를 취한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "8. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?
 Mom ______ me to help her with cooking.",
@@ -6766,7 +6766,7 @@ Mom ______ me to help her with cooking.",
     "exp": "make는 동사원형을 취한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "9. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?
 He ______ me to help his homework.",
@@ -6781,7 +6781,7 @@ He ______ me to help his homework.",
     "exp": "have는 사역동사로 동사원형을 취한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "10. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?
 His mother made him ______.",
@@ -6796,7 +6796,7 @@ His mother made him ______.",
     "exp": "목적격보어 자리에 부사 happily는 불가하다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "11. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?
 Mrs. Baker ______ her husband do the dishes.",
@@ -6811,7 +6811,7 @@ Mrs. Baker ______ her husband do the dishes.",
     "exp": "want는 to부정사를 취한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "12. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것을 모두 고르면? (대표 정답)
 My mother made me ______.",
@@ -6826,7 +6826,7 @@ My mother made me ______.",
     "exp": "happily와 to do homework가 적절하지 않다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "13. 다음 문장의 빈칸에 공통으로 들어갈 말로 가장 적절한 것은?
 • Jina ______ her brother use her computer.
@@ -6842,7 +6842,7 @@ My mother made me ______.",
     "exp": "let이 공통으로 알맞다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "14. 다음 문장의 빈칸에 들어갈 말로 적절하지 않은 것은?
 She ______ her brother cook food.",
@@ -6857,7 +6857,7 @@ She ______ her brother cook food.",
     "exp": "ask는 목적격보어로 to부정사를 취한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "15. Which is appropriate for the blank?
 He ______ me take his advice.",
@@ -6872,7 +6872,7 @@ He ______ me take his advice.",
     "exp": "make+목적어+동사원형 구조다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "16. 다음 빈칸에 공통으로 들어갈 알맞은 말은?
 • She ______ me a new dress.
@@ -6888,7 +6888,7 @@ He ______ me take his advice.",
     "exp": "make가 공통으로 알맞다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "17. 다음 빈칸에 어법상 들어갈 수 없는 것은?
 ______ my brother clean my room.",
@@ -6903,7 +6903,7 @@ ______ my brother clean my room.",
     "exp": "ask는 to부정사를 취한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "18. 다음 문장의 빈칸에 공통으로 들어갈 말로 가장 적절한 것은?
 • ______ been to Europe three times.
@@ -6920,7 +6920,7 @@ ______ my brother clean my room.",
     "exp": "have가 공통으로 알맞다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "19. 다음 문장의 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?
 My mother makes me (A)______ my room and (B)______ the plants.",
@@ -6935,7 +6935,7 @@ My mother makes me (A)______ my room and (B)______ the plants.",
     "exp": "make+목적어+동사원형 병렬 구조다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "20. 다음 문장의 빈칸 (A), (B), (C)에 들어갈 말로 가장 적절한 것은?
 She let him (A)______ into a room. The cartoon makes me (B)______. I expected him (C)______ the driving test on his first try.",
@@ -6950,7 +6950,7 @@ She let him (A)______ into a room. The cartoon makes me (B)______. I expected hi
     "exp": "expect는 to부정사를 목적격보어로 취한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "21. 다음 문장의 빈칸 (A)~(D)에 들어갈 말로 가장 적절한 것은?
 Mary observed a strange man (A)______ into the house. I made my students (B)______ my idea. I had my order (C)______ to the office. She helped me (D)______ the dishes.",
@@ -6965,7 +6965,7 @@ Mary observed a strange man (A)______ into the house. I made my students (B)____
     "exp": "delivered(수동), do/to do 구조가 알맞다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "22. 다음 문장의 빈칸 (A)~(E)에 들어갈 말로 가장 적절한 것은?
 Have him (A)______ early. I saw her (B)______ out of the house. He heard someone (C)______ his name. My parents let me (D)______ to the movies. This black dress will make you (E)______ thin.",
@@ -6980,7 +6980,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "사역/지각동사 목적격보어 구조가 알맞다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "23. 다음의 우리말에 맞도록 알맞게 영작한 것은?
 엄마는 나에게 방청소를 시키셨다.",
@@ -6995,7 +6995,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "make+목적어+동사원형 구조다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "24. 다음 우리말에 맞도록 알맞게 영작한 것은?
 나의 일정을 알려줄게.",
@@ -7010,7 +7010,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "let+목적어+동사원형 구조다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "25. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?
 <보기> Eating too much food can make you sick.",
@@ -7025,7 +7025,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "②는 make+목적어+형용사(5형식)다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "26. 다음 밑줄 친 부분과 쓰임이 같은 것은?
 <보기> The girl made him clean the room.",
@@ -7040,7 +7040,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "⑤는 사역동사 make+목적어+동사원형이다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "27. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것은?
 <보기> Nothing will make me change my mind.",
@@ -7055,7 +7055,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "①은 사역동사 make+목적어+동사원형이다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "28. 다음 중 밑줄 친 부분의 쓰임이 다른 하나는?",
     "options": [
@@ -7069,7 +7069,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "④는 4형식 수여동사, 나머지는 5형식 사역동사다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "31. Which one has a different usage from others?",
     "options": [
@@ -7083,7 +7083,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "⑤는 4형식 수여동사, 나머지는 5형식 사역동사다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "32. 다음 중 밑줄 친 부분의 쓰임이 <보기>와 같은 것끼리 짝지어진 것은?
 <보기> My teacher makes us keep the rules in school.",
@@ -7098,7 +7098,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "a, c가 5형식 사역동사다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "33. 다음 중 어법상 옳은 문장은?",
     "options": [
@@ -7112,7 +7112,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "④가 옳다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "36. 다음 중 어법상 어색한 문장은?",
     "options": [
@@ -7126,7 +7126,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "feeling → feel로 고쳐야 한다."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "55. 다음 중 어법상 어색한 문장은? (대표 정답)",
     "options": [
@@ -7140,7 +7140,7 @@ Have him (A)______ early. I saw her (B)______ out of the house. He heard someone
     "exp": "① to change → changed, ③ tried → try."
   },
   {
-    "category": "5형식 사역동사(make,have,let)",
+    "category": "5형식 사역동사(make, have,let)",
     "lesson": "중2",
     "q": "56. 다음 <보기>의 문장 중 어법상 옳은 것끼리 모두 묶인 것은?",
     "options": [
@@ -8363,7 +8363,7 @@ She was clever. + She guessed the answer.",
       stopAllTimers();
       document.getElementById("prep-overlay").classList.add("hidden");
       setQuizMode(false);
-      showView("view-m1-menu");
+      openCurrentGradeMenu();
     }
 
     function escapeHtml(str) {
@@ -8515,7 +8515,7 @@ She was clever. + She guessed the answer.",
       if (confirm("진행 중인 테스트를 중단하고 메뉴로 돌아가시겠습니까?")) {
         stopAllTimers();
         setQuizMode(false);
-        showView("view-m1-menu");
+        openCurrentGradeMenu();
       }
     }
 
@@ -8581,6 +8581,11 @@ She was clever. + She guessed the answer.",
         });
       }
 
+      const backBtn = document.getElementById("btn-back-grade-menu");
+      if (backBtn) {
+        const { label } = getActiveData();
+        backBtn.textContent = `${label} 메뉴로 돌아가기`;
+      }
       stopAllTimers();
       setQuizMode(false);
       showView("view-result");
@@ -8616,6 +8621,14 @@ She was clever. + She guessed the answer.",
       });
     }
 
+    function openCurrentGradeMenu() {
+      if (activeGrade === "m2") {
+        openMiddle2();
+      } else {
+        openMiddle1();
+      }
+    }
+
     function openMiddle1() {
       activeGrade = "m1";
       selectedRange = [];
@@ -8624,7 +8637,7 @@ She was clever. + She guessed the answer.",
       const lb = document.querySelector("#view-m1-menu .level-banner p");
       if (lb) lb.innerHTML = "중1 문법 전 영역에서 <strong>랜덤 30문제</strong>가 출제됩니다. (단답·구문 30초 / 문장 고르기 40초)";
       renderMiddle1Menu();
-      showView("view-m1-menu");
+      openCurrentGradeMenu();
     }
 
     function openMiddle2() {
@@ -8635,7 +8648,7 @@ She was clever. + She guessed the answer.",
       const lb = document.querySelector("#view-m1-menu .level-banner p");
       if (lb) lb.innerHTML = "중2 문법 전 영역(26개 단원)에서 <strong>랜덤 30문제</strong>가 출제됩니다. (단답·구문 30초 / 문장 고르기 40초)";
       renderMiddle1Menu();
-      showView("view-m1-menu");
+      openCurrentGradeMenu();
     }
 
     function renderMiddle1Menu() {
