@@ -910,6 +910,18 @@
       font-weight: 700;
     }
 
+
+    .chip-count {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 5px;
+      vertical-align: baseline;
+    }
+    .grammar-chip.selected .chip-count {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
   </style>
 </head>
 <body>
@@ -8619,20 +8631,25 @@
       if (!singleGrid || !rangeGrid) return;
       singleGrid.innerHTML = "";
       rangeGrid.innerHTML = "";
-      const { cats } = getActiveData();
+      const { cats, qs } = getActiveData();
+      const catCounts = {};
+      qs.forEach(item => {
+        catCounts[item.category] = (catCounts[item.category] || 0) + 1;
+      });
 
       cats.forEach(cat => {
+        const cnt = catCounts[cat] || 0;
         const sBtn = document.createElement("button");
         sBtn.type = "button";
         sBtn.className = "grammar-chip";
-        sBtn.innerHTML = `<span class="chip-title">${cat}</span>`;
+        sBtn.innerHTML = `<span class="chip-title">${cat}<span class="chip-count">(${cnt})</span></span>`;
         sBtn.onclick = () => startSingleGrammarTest(cat);
         singleGrid.appendChild(sBtn);
 
         const rBtn = document.createElement("button");
         rBtn.type = "button";
         rBtn.className = "grammar-chip" + (selectedRange.includes(cat) ? " selected" : "");
-        rBtn.innerHTML = `<span class="chip-title">${cat}</span>`;
+        rBtn.innerHTML = `<span class="chip-title">${cat}<span class="chip-count">(${cnt})</span></span>`;
         rBtn.onclick = () => toggleRangeCategory(cat);
         rangeGrid.appendChild(rBtn);
       });
