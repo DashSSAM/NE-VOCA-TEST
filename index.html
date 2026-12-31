@@ -188,6 +188,14 @@
     .tier-card.cleared {
       border-color: var(--green);
     }
+    .tier-card.clickable {
+      cursor: pointer;
+    }
+    .tier-card.clickable:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      filter: brightness(1.08);
+    }
     .tier-card svg {
       width: 58px;
       height: 58px;
@@ -867,6 +875,7 @@
     let allRecords = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     let currentStudent = "";
     let currentTierId = 0;
+    let examTierId = 0;
 
     // 오디오(발음) 설정 관리
     const AUDIO_PREF_KEY = "ne_voca_audio_pref_v1";
@@ -992,17 +1001,23 @@
       grid.innerHTML = TIERS.map(t => {
         let cls = "tier-card";
         let badge = "잠금";
+        let onclickAttr = "";
+        let titleAttr = "";
         if (currentStudent) {
           if (t.id < currentTierId) {
-            cls += " cleared";
-            badge = "통과 완료";
+            cls += " cleared clickable";
+            badge = "통과 완료 · 재응시";
+            onclickAttr = `onclick="startTierExam(${t.id})"`;
+            titleAttr = `title="${t.name} 단계 시험 다시 보기 (현재 등급 변동 없음)"`;
           } else if (t.id === currentTierId) {
-            cls += " active";
+            cls += " active clickable";
             badge = t.id === 5 ? "최종 등급" : "도전 단계";
+            onclickAttr = `onclick="startExam()"`;
+            titleAttr = `title="${t.name} 단계 승급 시험 시작"`;
           }
         }
         return `
-          <div class="${cls}">
+          <div class="${cls}" ${onclickAttr} ${titleAttr}>
             ${t.svg}
             <div class="tier-name" style="color:${t.color};">${t.name}</div>
             <div class="tier-range">${t.range}</div>
@@ -1102,14 +1117,23 @@
     }
 
     function startExam() {
+      startTierExam(currentTierId);
+    }
+
+    function startTierExam(targetTierId) {
       if (!currentStudent) return;
+      examTierId = targetTierId;
       quizMode = "tier";
-      quizQuestions = buildTierQuestions(currentTierId, 100);
+      quizQuestions = buildTierQuestions(examTierId, 100);
       if (quizQuestions.length === 0) {
         alert("출제할 단어가 없습니다.");
         return;
       }
-      beginQuiz(`단계: ${TIERS[currentTierId].name} 승급전`);
+      const isRetake = examTierId < currentTierId;
+      const label = isRetake
+        ? `단계: ${TIERS[examTierId].name} 복습 재응시`
+        : `단계: ${TIERS[examTierId].name} 승급전`;
+      beginQuiz(label);
     }
 
     function startDayTest() {
@@ -1302,19 +1326,31 @@
       const sub = document.getElementById("resultSub");
 
       if (quizMode === "tier") {
+        const isRetake = examTierId < currentTierId;
         const passed = !lastEliminated && wrongCount < MAX_WRONG_TIER;
         lastPass = passed;
         const rec = getStudentRec(currentStudent);
         rec.history.push({
           date: new Date().toLocaleDateString("ko-KR"),
-          mode: "승급전",
-          tier: TIERS[currentTierId].name,
+          mode: isRetake ? "복습 재응시" : "승급전",
+          tier: TIERS[examTierId].name,
           score: `${correctCount}/${total}`,
           wrong: wrongCount,
           pass: passed
         });
 
-        if (passed) {
+        if (isRetake) {
+          banner.className = passed ? "result-banner pass" : "result-banner fail";
+          badgeSvg.innerHTML = TIERS[examTierId].svg;
+          if (passed) {
+            title.textContent = `[${TIERS[examTierId].name}] 단계 복습 재응시 통과!`;
+            scoreText.textContent = `${correctCount} / ${total} (오답 ${wrongCount}개)`;
+          } else {
+            title.textContent = `아쉽지만 탈락! (${TIERS[examTierId].name} 복습 재응시 · ${MAX_WRONG_TIER}오답 도달)`;
+            scoreText.textContent = `${correctCount} / ${qIndex + 1} 진행 (오답 ${wrongCount}개)`;
+          }
+          sub.textContent = "하위 단계 재응시(복습)는 현재 등급 변동 없이 오답 복습과 기록 저장만 진행됩니다.";
+        } else if (passed) {
           let promotedText = "";
           if (currentTierId < 5) {
             currentTierId++;
@@ -1403,7 +1439,7 @@
 
     function copyReport() {
       const today = new Date().toLocaleDateString("ko-KR");
-      const modeText = quizMode === "tier" ? `${TIERS[currentTierId].name} 단계 승급전` : (quizMode === "extra" ? "Extra Day TEST" : `Day TEST (${quizDayLabel})`);
+      const modeText = quizMode === "tier" ? `${TIERS[examTierId].name} 단계 ${examTierId < currentTierId ? "복습 재응시" : "승급전"}` : (quizMode === "extra" ? "Extra Day TEST" : `Day TEST (${quizDayLabel})`);
       const wrongSummary = wrongList.map(x => `${x.w}(${x.m})`).join(", ") || "없음";
       const text = `[영어종결센터 능률VOCA 어원편 결과]
 날짜: ${today}
@@ -1446,6 +1482,12 @@
     function adminSetTier() {
       if (!currentStudent) {
         alert("먼저 학생 이름을 불러와 주세요.");
+        return;
+      }
+      const pw = prompt("원장님 비밀번호를 입력하세요:");
+      if (pw === null) return;
+      if (pw.trim() !== "5019") {
+        alert("비밀번호가 올바르지 않습니다.");
         return;
       }
       const list = TIERS.map(t => `${t.id}: ${t.name} (${t.range})`).join("\n");
@@ -1540,7 +1582,7 @@
       const now = new Date();
       const dateStr = now.toLocaleDateString("ko-KR");
       const modeText = quizMode === "tier"
-        ? `${TIERS[currentTierId].name} 승급전`
+        ? `${TIERS[examTierId].name} ${examTierId < currentTierId ? "복습 재응시" : "승급전"}`
         : (quizMode === "extra" ? "Extra Day TEST" : `Day TEST (${quizDayLabel})`);
 
       document.getElementById("printSheetTitle").textContent = "영어종결센터 능률VOCA 어원편 · 오답 3회 쓰기 학습지";
