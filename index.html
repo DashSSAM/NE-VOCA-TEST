@@ -2171,66 +2171,6 @@
       } catch (e) {}
     }
 
-    function playAdvanceVoiceSound() {
-      // 전쟁터: 굵은 남자 목소리로 "전진하라~~" (TTS + 저음 남자 음성 우선 선택)
-      if (!('speechSynthesis' in window)) return;
-      try {
-        const u = new SpeechSynthesisUtterance('전진하라!');
-        u.lang = 'ko-KR';
-        u.rate = 0.82;
-        u.pitch = 0.25;
-        u.volume = 1.0;
-        const voices = window.speechSynthesis.getVoices();
-        const koVoices = voices.filter(v => v.lang && v.lang.startsWith('ko'));
-        const koMale =
-          koVoices.find(v => /injoon|hyunsu|bongjin|gookmin|minho|jihoon|taemin|male|man|남/i.test(v.name)) ||
-          koVoices.find(v => !/sunhi|sora|heami|yuna|jiyeon|female|woman|여/i.test(v.name)) ||
-          koVoices[0];
-        if (koMale) u.voice = koMale;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
-    }
-
-    function playAlienHonoluluSound() {
-      // 우주: "호노룰루" 외계어처럼 소리 삽입 (TTS + 외계 변조 신디사이저)
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const freqs = [520, 780, 620, 960, 440, 880];
-        freqs.forEach((f, idx) => {
-          const osc = audioCtx.createOscillator();
-          const lfo = audioCtx.createOscillator();
-          const lfoGain = audioCtx.createGain();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, now + idx * 0.085);
-          osc.frequency.exponentialRampToValueAtTime(f * (idx % 2 === 0 ? 1.45 : 0.65), now + idx * 0.085 + 0.08);
-          lfo.frequency.setValueAtTime(32, now);
-          lfoGain.gain.setValueAtTime(90, now);
-          lfo.connect(lfoGain).connect(osc.frequency);
-          gain.gain.setValueAtTime(0.09, now + idx * 0.085);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.085 + 0.085);
-          osc.connect(gain).connect(audioCtx.destination);
-          osc.start(now + idx * 0.085);
-          lfo.start(now + idx * 0.085);
-          osc.stop(now + idx * 0.085 + 0.09);
-          lfo.stop(now + idx * 0.085 + 0.09);
-        });
-      } catch (e) {}
-      if (!('speechSynthesis' in window)) return;
-      try {
-        const u = new SpeechSynthesisUtterance('호~노~룰~루~');
-        u.lang = 'ko-KR';
-        u.rate = 1.45;
-        u.pitch = 1.95;
-        const voices = window.speechSynthesis.getVoices();
-        const koVoice = voices.find(v => v.lang && v.lang.startsWith('ko'));
-        if (koVoice) u.voice = koVoice;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
-    }
-
     function playGunSound() {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -2557,12 +2497,6 @@
         gameScore++;
         targetObj.el.classList.add('hit-correct');
         playHitSound(true);
-        const themeId = currentGameTheme ? currentGameTheme.id : 'mountain';
-        if (themeId === 'battlefield') {
-          playAdvanceVoiceSound();
-        } else if (themeId === 'space') {
-          playAlienHonoluluSound();
-        }
         fb.textContent = `명중! 🎯 ${q.w} (${getTopMeaning(q.m)})`;
       } else {
         gameWrong++;
