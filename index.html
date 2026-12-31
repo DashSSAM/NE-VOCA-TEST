@@ -642,6 +642,281 @@
       }
     }
 
+
+    /* === 단어 사격 게임 (Word Sniper) 스타일 === */
+    .game-launch-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+      border: 1.5px solid #f43f5e;
+      text-align: center;
+    }
+    .game-launch-box h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: #fda4af;
+    }
+    .game-launch-box p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .btn-game {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #fff;
+      font-size: 15px;
+      padding: 12px 22px;
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.35);
+    }
+    .btn-game:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fb7185, #f43f5e);
+    }
+
+    .game-hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      background: #0f172a;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .game-arena {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, rgba(15, 23, 42, 0.96) 75%),
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: crosshair;
+      user-select: none;
+    }
+    .game-target {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 16px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid #38bdf8;
+      color: #f8fafc;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      cursor: crosshair;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      z-index: 10;
+    }
+    .game-target-word {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .game-target-meaning {
+      font-size: 12px;
+      font-weight: 600;
+      color: #bae6fd;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+    .game-target.hit-correct .game-target-meaning {
+      color: #064e3b;
+    }
+    .game-target.hit-wrong .game-target-meaning {
+      color: #fee2e2;
+    }
+    .game-target:hover {
+      border-color: #fbbf24;
+      background: rgba(30, 41, 59, 0.95);
+      transform: scale(1.06);
+    }
+    .game-target.hit-correct {
+      background: rgba(34, 197, 94, 0.92);
+      border-color: #bbf7d0;
+      color: #052e16;
+      transform: scale(1.2);
+      pointer-events: none;
+    }
+    .game-target.hit-wrong {
+      background: rgba(239, 68, 68, 0.9);
+      border-color: #fecaca;
+      color: #fff;
+      transform: scale(0.92);
+      pointer-events: none;
+    }
+    .game-gun-wrap {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      width: 80px;
+      height: 120px;
+      transform-origin: 50% 92%;
+      transform: translateX(-50%) rotate(0deg);
+      pointer-events: none;
+      z-index: 30;
+    }
+    .game-muzzle-flash {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      transform: translateX(-50%) scale(0);
+      background: radial-gradient(circle, #fef08a 0%, #f97316 50%, transparent 75%);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .game-muzzle-flash.fire {
+      animation: muzzlePop 0.16s ease-out;
+    }
+    @keyframes muzzlePop {
+      0% { transform: translateX(-50%) scale(0.4); opacity: 1; }
+      50% { transform: translateX(-50%) scale(1.3); opacity: 1; }
+      100% { transform: translateX(-50%) scale(0.1); opacity: 0; }
+    }
+    .game-feedback-banner {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      color: #fff;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .game-rank-box {
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(245, 158, 11, 0.18), #0f172a 75%);
+      border: 2px solid var(--gold);
+    }
+    .game-rank-title {
+      font-size: 36px;
+      font-weight: 900;
+      color: #fbbf24;
+      margin: 10px 0 6px;
+    }
+
+
+    /* === 5가지 랜덤 테마 배경 (산, 우주, 전쟁터, 빈교실, 뉴욕) === */
+    .game-arena.theme-mountain {
+      background:
+        linear-gradient(180deg, #0284c7 0%, #38bdf8 38%, #bae6fd 58%, #1e293b 58.1%, #0f172a 100%);
+    }
+    .game-arena.theme-mountain::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 430' preserveAspectRatio='none'%3E%3Cpolygon points='0,430 140,170 300,430' fill='%23334155'/%3E%3Cpolygon points='140,170 182,240 155,232 140,250 120,230 98,240' fill='%23f8fafc'/%3E%3Cpolygon points='220,430 430,130 650,430' fill='%231e293b'/%3E%3Cpolygon points='430,130 486,208 455,198 430,222 405,198 374,208' fill='%23e2e8f0'/%3E%3Cpolygon points='560,430 740,190 920,430' fill='%23475569'/%3E%3Cpolygon points='740,190 778,240 755,234 740,248 725,234 702,240' fill='%23f1f5f9'/%3E%3Cpath d='M0,360 Q220,310 450,355 T900,340 L900,430 L0,430 Z' fill='%2315803d' opacity='0.85'/%3E%3Cpath d='M0,390 Q300,360 600,395 T900,380 L900,430 L0,430 Z' fill='%2314532d'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: bottom;
+      opacity: 0.95;
+    }
+
+    .game-arena.theme-space {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(168, 85, 247, 0.35), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.3), transparent 45%),
+        linear-gradient(180deg, #020617 0%, #0f172a 60%, #1e1b4b 100%);
+    }
+    .game-arena.theme-space::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 430'%3E%3Ccircle cx='80' cy='60' r='1.8' fill='white' opacity='0.9'/%3E%3Ccircle cx='170' cy='110' r='1.2' fill='white' opacity='0.7'/%3E%3Ccircle cx='290' cy='45' r='2' fill='%23bae6fd' opacity='0.9'/%3E%3Ccircle cx='420' cy='85' r='1.4' fill='white' opacity='0.8'/%3E%3Ccircle cx='560' cy='50' r='2.2' fill='%23fef08a' opacity='0.85'/%3E%3Ccircle cx='680' cy='120' r='1.5' fill='white' opacity='0.7'/%3E%3Ccircle cx='810' cy='70' r='2' fill='white' opacity='0.9'/%3E%3Ccircle cx='120' cy='210' r='1.3' fill='white' opacity='0.6'/%3E%3Ccircle cx='350' cy='240' r='1.6' fill='white' opacity='0.8'/%3E%3Ccircle cx='610' cy='210' r='1.4' fill='white' opacity='0.6'/%3E%3Ccircle cx='780' cy='260' r='1.8' fill='white' opacity='0.85'/%3E%3Ccircle cx='730' cy='140' r='46' fill='%236366f1' opacity='0.85'/%3E%3Cellipse cx='730' cy='140' rx='82' ry='16' fill='none' stroke='%23c4b5fd' stroke-width='6' transform='rotate(-15 730 140)' opacity='0.75'/%3E%3Ccircle cx='140' cy='310' r='28' fill='%23f97316' opacity='0.8'/%3E%3C/svg%3E");
+      background-size: cover;
+      opacity: 0.95;
+    }
+
+    .game-arena.theme-battlefield {
+      background:
+        linear-gradient(180deg, #451a03 0%, #7c2d12 35%, #b45309 58%, #292524 58.1%, #1c1917 100%);
+    }
+    .game-arena.theme-battlefield::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 430' preserveAspectRatio='none'%3E%3Ccircle cx='220' cy='220' r='90' fill='%23f97316' opacity='0.22'/%3E%3Ccircle cx='690' cy='180' r='110' fill='%23fb923c' opacity='0.18'/%3E%3Cpath d='M0,290 L120,250 L240,285 L380,235 L520,275 L660,240 L790,270 L900,245 L900,430 L0,430 Z' fill='%23292524'/%3E%3Cpath d='M0,340 Q200,315 450,345 T900,330 L900,430 L0,430 Z' fill='%231c1917'/%3E%3Crect x='90' y='295' width='48' height='24' rx='6' fill='%2344403c'/%3E%3Crect x='145' y='300' width='44' height='20' rx='6' fill='%2357534e'/%3E%3Crect x='710' y='288' width='52' height='26' rx='6' fill='%2344403c'/%3E%3Cline x1='0' y1='310' x2='900' y2='310' stroke='%2378716c' stroke-width='2' stroke-dasharray='12 8' opacity='0.5'/%3E%3C/svg%3E");
+      background-size: cover;
+      opacity: 0.95;
+    }
+
+    .game-arena.theme-classroom {
+      background:
+        linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 62%, #94a3b8 62.1%, #78350f 62.5%, #92400e 100%);
+    }
+    .game-arena.theme-classroom::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 430' preserveAspectRatio='none'%3E%3Crect x='170' y='55' width='560' height='190' rx='8' fill='%2314532d' stroke='%2392400e' stroke-width='14'/%3E%3Crect x='220' y='245' width='460' height='10' fill='%2378350f'/%3E%3Crect x='30' y='70' width='95' height='165' fill='%23bae6fd' stroke='%23f8fafc' stroke-width='6'/%3E%3Cline x1='77' y1='70' x2='77' y2='235' stroke='%23f8fafc' stroke-width='4'/%3E%3Cline x1='30' y1='152' x2='125' y2='152' stroke='%23f8fafc' stroke-width='4'/%3E%3Crect x='775' y='70' width='95' height='165' fill='%23bae6fd' stroke='%23f8fafc' stroke-width='6'/%3E%3Crect x='180' y='320' width='120' height='16' rx='2' fill='%23d97706'/%3E%3Crect x='190' y='336' width='8' height='60' fill='%23334155'/%3E%3Crect x='282' y='336' width='8' height='60' fill='%23334155'/%3E%3Crect x='390' y='320' width='120' height='16' rx='2' fill='%23d97706'/%3E%3Crect x='400' y='336' width='8' height='60' fill='%23334155'/%3E%3Crect x='492' y='336' width='8' height='60' fill='%23334155'/%3E%3Crect x='600' y='320' width='120' height='16' rx='2' fill='%23d97706'/%3E%3Crect x='610' y='336' width='8' height='60' fill='%23334155'/%3E%3Crect x='702' y='336' width='8' height='60' fill='%23334155'/%3E%3C/svg%3E");
+      background-size: cover;
+      opacity: 0.92;
+    }
+
+    .game-arena.theme-newyork {
+      background:
+        linear-gradient(180deg, #1e1b4b 0%, #312e81 35%, #6d28d9 62%, #111827 62.1%, #030712 100%);
+    }
+    .game-arena.theme-newyork::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 430' preserveAspectRatio='none'%3E%3Crect x='20' y='190' width='75' height='240' fill='%231f2937'/%3E%3Crect x='110' y='140' width='90' height='290' fill='%23111827'/%3E%3Crect x='215' y='170' width='70' height='260' fill='%23374151'/%3E%3Crect x='305' y='110' width='85' height='320' fill='%231f2937'/%3E%3Cpolygon points='347,30 355,110 339,110' fill='%23e5e7eb'/%3E%3Crect x='410' y='155' width='105' height='275' fill='%23111827'/%3E%3Crect x='535' y='125' width='80' height='305' fill='%23374151'/%3E%3Crect x='635' y='180' width='95' height='250' fill='%231f2937'/%3E%3Crect x='745' y='135' width='135' height='295' fill='%23111827'/%3E%3Crect x='125' y='160' width='12' height='12' fill='%23fde047'/%3E%3Crect x='150' y='160' width='12' height='12' fill='%23fde047'/%3E%3Crect x='175' y='195' width='12' height='12' fill='%2338bdf8'/%3E%3Crect x='320' y='140' width='14' height='14' fill='%23fde047'/%3E%3Crect x='350' y='175' width='14' height='14' fill='%23fde047'/%3E%3Crect x='430' y='185' width='16' height='16' fill='%23f472b6'/%3E%3Crect x='465' y='215' width='16' height='16' fill='%23fde047'/%3E%3Crect x='555' y='155' width='12' height='12' fill='%23fde047'/%3E%3Crect x='765' y='165' width='16' height='16' fill='%2338bdf8'/%3E%3Crect x='805' y='195' width='16' height='16' fill='%23fde047'/%3E%3Crect x='840' y='230' width='16' height='16' fill='%23f472b6'/%3E%3C/svg%3E");
+      background-size: cover;
+      opacity: 0.95;
+    }
+    .game-theme-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .game-theme-select {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      outline: none;
+    }
+    .game-theme-select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
   </style>
 </head>
 <body>
@@ -690,6 +965,30 @@
           <input type="number" id="dayEndInput" min="1" max="60" value="5" />
           <button class="btn-green" onclick="startDayTest()">Day TEST 시작</button>
           <button class="btn-primary" onclick="startExtraDayTest()">Extra Day TEST</button>
+        </div>
+      </div>
+      <!-- 스트레스 해소 단어 사격 게임 -->
+      <div class="game-launch-box">
+        <h3>🎯 발음 사격 단어게임 (구간별 랜덤 30문항)</h3>
+        <p>발음이 3번 반복됩니다. 레벨별 Day 구간을 선택해 랜덤 30문제를 사격하세요! (30개: 스나이퍼 · 15개~: 병장 · 14개 이하: 이등병)</p>
+        <div style="margin: 10px 0 6px; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
+          <label for="gameThemeSelectHome" style="font-size:13px; font-weight:700; color:#fde68a;">🎨 게임 배경 선택:</label>
+          <select id="gameThemeSelectHome" class="game-theme-select" onchange="onGameThemeChange(this.value)">
+            <option value="random">🎲 랜덤</option>
+            <option value="mountain">🏔️ 산</option>
+            <option value="space">🚀 우주</option>
+            <option value="battlefield">🔥 전쟁터</option>
+            <option value="classroom">🏫 빈교실</option>
+            <option value="newyork">🗽 뉴욕</option>
+          </select>
+        </div>
+        <div class="actions-row" style="margin-top:10px; gap:8px;">
+          <button class="btn-game" style="padding:10px 14px; font-size:13px;" onclick="startWordGame(0)">노예 (Day 1~12)</button>
+          <button class="btn-game" style="padding:10px 14px; font-size:13px;" onclick="startWordGame(1)">시민 (Day 13~24)</button>
+          <button class="btn-game" style="padding:10px 14px; font-size:13px;" onclick="startWordGame(2)">기사 (Day 25~36)</button>
+          <button class="btn-game" style="padding:10px 14px; font-size:13px;" onclick="startWordGame(3)">귀족 (Day 37~48)</button>
+          <button class="btn-game" style="padding:10px 14px; font-size:13px;" onclick="startWordGame(4)">왕 (Day 49~60)</button>
+          <button class="btn-gold" style="padding:10px 14px; font-size:13px;" onclick="startWordGame('all')">전체 랜덤 (Day 1~60)</button>
         </div>
       </div>
     </div>
@@ -765,6 +1064,71 @@
         <button class="btn-ghost" onclick="backToHome()">홈으로 돌아가기</button>
       </div>
     </div>
+
+    <!-- 단어 사격 게임 카드 -->
+    <div class="card hidden" id="gameCard">
+      <div class="game-hud-bar">
+        <span id="gameProgress">문제 1 / 30</span>
+        <span id="gameScore">명중 0 · 오답 0</span>
+        <select id="gameThemeSelectHud" class="game-theme-select" onchange="onGameThemeChange(this.value)" title="게임 배경 변경">
+          <option value="random">배경: 🎲 랜덤</option>
+          <option value="mountain">배경: 🏔️ 산</option>
+          <option value="space">배경: 🚀 우주</option>
+          <option value="battlefield">배경: 🔥 전쟁터</option>
+          <option value="classroom">배경: 🏫 빈교실</option>
+          <option value="newyork">배경: 🗽 뉴욕</option>
+        </select>
+        <span id="gameRepeatInfo" style="color:var(--accent);">🔊 발음 0 / 3</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="speak-btn" onclick="replayGameWord3x()">🔊 3번 다시 듣기</button>
+          <button type="button" class="btn-ghost" style="padding:8px 12px; font-size:12px;" onclick="exitWordGame()">나가기</button>
+        </div>
+      </div>
+
+      <div class="timer-wrap" id="gameTimerWrap" style="margin-bottom:12px;">
+        <div class="timer-header">
+          <span>남은 시간</span>
+          <span id="gameTimerText">5.0초</span>
+        </div>
+        <div class="timer-bar-bg">
+          <div class="timer-bar-fill" id="gameTimerBar"></div>
+        </div>
+      </div>
+
+      <div class="game-arena" id="gameArena">
+        <div class="game-feedback-banner" id="gameFeedback">발음을 듣고 맞는 단어를 클릭해 사격하세요!</div>
+        <!-- 떠다니는 단어 타겟들이 JS로 추가됨 -->
+        <div class="game-gun-wrap" id="gameGun">
+          <div class="game-muzzle-flash" id="gameMuzzleFlash"></div>
+          <svg viewBox="0 0 80 120" width="80" height="120" xmlns="http://www.w3.org/2000/svg">
+            <!-- 총신 -->
+            <rect x="33" y="4" width="14" height="68" rx="4" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
+            <!-- 총구 소염기 -->
+            <rect x="30" y="0" width="20" height="10" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+            <!-- 가늠쇠 -->
+            <rect x="38" y="10" width="4" height="8" fill="#f43f5e"/>
+            <!-- 몸체 -->
+            <rect x="26" y="64" width="28" height="36" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+            <!-- 그립 -->
+            <rect x="32" y="96" width="16" height="22" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div id="gameResultBox" class="hidden" style="margin-top:16px;">
+        <div class="game-rank-box">
+          <div id="gameRankIcon" style="font-size:64px;">🎯</div>
+          <div class="game-rank-title" id="gameRankTitle">스나이퍼</div>
+          <div style="font-size:20px; font-weight:800;" id="gameRankScore">30 / 30 명중</div>
+          <p style="color:var(--muted); margin:8px 0 0;" id="gameRankDesc"></p>
+          <div class="actions-row" style="margin-top:18px;">
+            <button class="btn-game" onclick="startWordGame(currentGameTierId)">같은 구간 다시 도전하기</button>
+            <button class="btn-ghost" onclick="exitWordGame()">홈으로 돌아가기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <div class="toast" id="toast">복사되었습니다!</div>
@@ -1611,6 +1975,642 @@
     function closePrintSheet() {
       const overlay = document.getElementById("printSheetOverlay");
       if (overlay) overlay.classList.add("hidden");
+    }
+
+
+    // === 단어 사격 게임 (Word Sniper) 로직 ===
+    let gameQuestions = [];
+    let currentGameTierId = 'all';
+    const GAME_QUESTION_COUNT = 30;
+    let gameIdx = 0;
+    let gameScore = 0;
+    let gameWrong = 0;
+    let gameLocked = false;
+    let gameRepeatTimer = null;
+    let gameTargets = []; // { el, x, y, vx, vy, word, isCorrect }
+    let gameAnimId = null;
+    let audioCtx = null;
+    let gameTimerInterval = null;
+    const GAME_QUESTION_MS = 5000;
+    let gameTimeLeftMs = GAME_QUESTION_MS;
+
+    const GAME_THEMES = [
+      { id: 'mountain', name: '🏔️ 산' },
+      { id: 'space', name: '🚀 우주' },
+      { id: 'battlefield', name: '🔥 전쟁터' },
+      { id: 'classroom', name: '🏫 빈교실' },
+      { id: 'newyork', name: '🗽 뉴욕' }
+    ];
+    let currentGameTheme = GAME_THEMES[0];
+    let selectedGameTheme = 'random';
+
+    function onGameThemeChange(val) {
+      selectedGameTheme = val;
+      const homeSel = document.getElementById('gameThemeSelectHome');
+      const hudSel = document.getElementById('gameThemeSelectHud');
+      if (homeSel && homeSel.value !== val) homeSel.value = val;
+      if (hudSel && hudSel.value !== val) hudSel.value = val;
+      const gameCard = document.getElementById('gameCard');
+      if (gameCard && !gameCard.classList.contains('hidden')) {
+        applyRandomGameTheme();
+      }
+    }
+
+    function applyRandomGameTheme() {
+      const arena = document.getElementById('gameArena');
+      if (!arena) return;
+      GAME_THEMES.forEach(t => arena.classList.remove('theme-' + t.id));
+      if (selectedGameTheme && selectedGameTheme !== 'random') {
+        currentGameTheme = GAME_THEMES.find(t => t.id === selectedGameTheme) || GAME_THEMES[0];
+      } else {
+        currentGameTheme = GAME_THEMES[Math.floor(Math.random() * GAME_THEMES.length)];
+      }
+      arena.classList.add('theme-' + currentGameTheme.id);
+      const hudSel = document.getElementById('gameThemeSelectHud');
+      if (hudSel && selectedGameTheme !== 'random') hudSel.value = currentGameTheme.id;
+    }
+
+    function playMountainGunSound(ctx, now) {
+      // 기존 경쾌한 총소리
+      const osc = ctx.createOscillator();
+      const oscGain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(95, now + 0.11);
+      oscGain.gain.setValueAtTime(0.35, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.connect(oscGain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.13);
+
+      const bufferSize = Math.floor(ctx.sampleRate * 0.09);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1800;
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.28, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      noise.connect(filter).connect(nGain).connect(ctx.destination);
+      noise.start(now);
+    }
+
+    function playBattlefieldGunSound(ctx, now) {
+      // 실제 총소리 (묵직한 저음 펀치 + 강한 파열 노이즈 + 짧은 잔향)
+      const boom = ctx.createOscillator();
+      const boomGain = ctx.createGain();
+      boom.type = 'sawtooth';
+      boom.frequency.setValueAtTime(160, now);
+      boom.frequency.exponentialRampToValueAtTime(38, now + 0.18);
+      boomGain.gain.setValueAtTime(0.45, now);
+      boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      boom.connect(boomGain).connect(ctx.destination);
+      boom.start(now);
+      boom.stop(now + 0.21);
+
+      const bufferSize = Math.floor(ctx.sampleRate * 0.28);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        const decay = i < bufferSize * 0.15 ? Math.exp(-i / (bufferSize * 0.08)) : 0.45 * Math.exp(-(i - bufferSize * 0.15) / (bufferSize * 0.22));
+        data[i] = (Math.random() * 2 - 1) * decay;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(3800, now);
+      filter.frequency.exponentialRampToValueAtTime(420, now + 0.26);
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.65, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      noise.connect(filter).connect(nGain).connect(ctx.destination);
+      noise.start(now);
+    }
+
+    function playSpaceLaserSound(ctx, now) {
+      // 우주총소리 (퓨우~! 레이저 블래스터)
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(1400, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.22);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2600, now);
+      filter.frequency.exponentialRampToValueAtTime(300, now + 0.22);
+      gain.gain.setValueAtTime(0.28, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(filter).connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+
+      const sub = ctx.createOscillator();
+      const subGain = ctx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(880, now);
+      sub.frequency.exponentialRampToValueAtTime(110, now + 0.16);
+      subGain.gain.setValueAtTime(0.18, now);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+      sub.connect(subGain).connect(ctx.destination);
+      sub.start(now);
+      sub.stop(now + 0.18);
+    }
+
+    function playEolssuSound() {
+      // 산: "얼쑤!" 음성 (TTS)
+      if (!('speechSynthesis' in window)) return;
+      try {
+        const u = new SpeechSynthesisUtterance('얼쑤!');
+        u.lang = 'ko-KR';
+        u.rate = 1.25;
+        u.pitch = 1.3;
+        const voices = window.speechSynthesis.getVoices();
+        const koVoice = voices.find(v => v.lang && v.lang.startsWith('ko'));
+        if (koVoice) u.voice = koVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function playAssaSound() {
+      // 빈교실: "아싸!" 음성 (TTS)
+      if (!('speechSynthesis' in window)) return;
+      try {
+        const u = new SpeechSynthesisUtterance('아싸!');
+        u.lang = 'ko-KR';
+        u.rate = 1.25;
+        u.pitch = 1.25;
+        const voices = window.speechSynthesis.getVoices();
+        const koVoice = voices.find(v => v.lang && v.lang.startsWith('ko'));
+        if (koVoice) u.voice = koVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function playNewYorkWowSound() {
+      // 뉴욕: 미국사람 "Wow!" 음성 (TTS)
+      if (!('speechSynthesis' in window)) return;
+      try {
+        const u = new SpeechSynthesisUtterance('Wow!');
+        u.lang = 'en-US';
+        u.rate = 1.0;
+        u.pitch = 1.1;
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice =
+          voices.find(v => v.lang === 'en-US' && /Google|Samantha|Microsoft|Zira|David|Alex/i.test(v.name)) ||
+          voices.find(v => v.lang === 'en-US') ||
+          voices.find(v => v.lang && v.lang.startsWith('en'));
+        if (enVoice) u.voice = enVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function playAdvanceVoiceSound() {
+      // 전쟁터: 굵은 남자 목소리로 "전진하라~~" (TTS + 저음 남자 음성 우선 선택)
+      if (!('speechSynthesis' in window)) return;
+      try {
+        const u = new SpeechSynthesisUtterance('전진하라!');
+        u.lang = 'ko-KR';
+        u.rate = 0.82;
+        u.pitch = 0.25;
+        u.volume = 1.0;
+        const voices = window.speechSynthesis.getVoices();
+        const koVoices = voices.filter(v => v.lang && v.lang.startsWith('ko'));
+        const koMale =
+          koVoices.find(v => /injoon|hyunsu|bongjin|gookmin|minho|jihoon|taemin|male|man|남/i.test(v.name)) ||
+          koVoices.find(v => !/sunhi|sora|heami|yuna|jiyeon|female|woman|여/i.test(v.name)) ||
+          koVoices[0];
+        if (koMale) u.voice = koMale;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function playAlienHonoluluSound() {
+      // 우주: "호노룰루" 외계어처럼 소리 삽입 (TTS + 외계 변조 신디사이저)
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const freqs = [520, 780, 620, 960, 440, 880];
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const lfo = audioCtx.createOscillator();
+          const lfoGain = audioCtx.createGain();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.085);
+          osc.frequency.exponentialRampToValueAtTime(f * (idx % 2 === 0 ? 1.45 : 0.65), now + idx * 0.085 + 0.08);
+          lfo.frequency.setValueAtTime(32, now);
+          lfoGain.gain.setValueAtTime(90, now);
+          lfo.connect(lfoGain).connect(osc.frequency);
+          gain.gain.setValueAtTime(0.09, now + idx * 0.085);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.085 + 0.085);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now + idx * 0.085);
+          lfo.start(now + idx * 0.085);
+          osc.stop(now + idx * 0.085 + 0.09);
+          lfo.stop(now + idx * 0.085 + 0.09);
+        });
+      } catch (e) {}
+      if (!('speechSynthesis' in window)) return;
+      try {
+        const u = new SpeechSynthesisUtterance('호~노~룰~루~');
+        u.lang = 'ko-KR';
+        u.rate = 1.45;
+        u.pitch = 1.95;
+        const voices = window.speechSynthesis.getVoices();
+        const koVoice = voices.find(v => v.lang && v.lang.startsWith('ko'));
+        if (koVoice) u.voice = koVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function playGunSound() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const themeId = currentGameTheme ? currentGameTheme.id : 'mountain';
+
+        if (themeId === 'battlefield') {
+          playBattlefieldGunSound(audioCtx, now);
+        } else if (themeId === 'space') {
+          playSpaceLaserSound(audioCtx, now);
+        } else if (themeId === 'classroom') {
+          playAssaSound();
+        } else if (themeId === 'newyork') {
+          playNewYorkWowSound();
+        } else {
+          playMountainGunSound(audioCtx, now);
+          playEolssuSound();
+        }
+      } catch (e) {}
+    }
+
+    function playHitSound(isCorrect) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        if (isCorrect) {
+          osc.frequency.setValueAtTime(660, now + 0.06);
+          osc.frequency.setValueAtTime(880, now + 0.13);
+          gain.gain.setValueAtTime(0.18, now + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now + 0.06);
+          osc.stop(now + 0.27);
+        } else {
+          osc.frequency.setValueAtTime(180, now + 0.05);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.2);
+          gain.gain.setValueAtTime(0.2, now + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now + 0.05);
+          osc.stop(now + 0.23);
+        }
+      } catch (e) {}
+    }
+
+    function triggerMuzzleFlash() {
+      const flash = document.getElementById('gameMuzzleFlash');
+      if (!flash) return;
+      flash.classList.remove('fire');
+      void flash.offsetWidth;
+      flash.classList.add('fire');
+    }
+
+    function pickGameWords30(tierId) {
+      let pool;
+      if (tierId === 'all' || tierId === undefined || tierId === null) {
+        pool = WORD_BANK.filter(w => !w.e);
+      } else {
+        const tier = TIERS[tierId];
+        pool = WORD_BANK.filter(w => !w.e && w.d >= tier.dayStart && w.d <= tier.dayEnd);
+      }
+      if (pool.length === 0) {
+        pool = WORD_BANK.filter(w => !w.e);
+      }
+      return shuffle(pool).slice(0, Math.min(GAME_QUESTION_COUNT, pool.length));
+    }
+
+    function startWordGame(tierId = 'all') {
+      stopSpeech();
+      clearTimeout(gameRepeatTimer);
+      clearInterval(gameTimerInterval);
+      if (gameAnimId) cancelAnimationFrame(gameAnimId);
+
+      currentGameTierId = tierId;
+      gameQuestions = pickGameWords30(tierId);
+      gameIdx = 0;
+      gameScore = 0;
+      gameWrong = 0;
+      gameLocked = false;
+
+      document.getElementById('homeCard').classList.add('hidden');
+      document.getElementById('quizCard').classList.add('hidden');
+      document.getElementById('resultCard').classList.add('hidden');
+      document.getElementById('gameCard').classList.remove('hidden');
+      document.getElementById('gameTimerWrap').classList.remove('hidden');
+      document.getElementById('gameArena').classList.remove('hidden');
+      document.getElementById('gameResultBox').classList.add('hidden');
+
+      applyRandomGameTheme();
+      bindGameArenaMouse();
+      showGameQuestion();
+    }
+
+    function exitWordGame() {
+      stopSpeech();
+      clearTimeout(gameRepeatTimer);
+      clearInterval(gameTimerInterval);
+      if (gameAnimId) cancelAnimationFrame(gameAnimId);
+      document.getElementById('gameCard').classList.add('hidden');
+      document.getElementById('homeCard').classList.remove('hidden');
+    }
+
+    function bindGameArenaMouse() {
+      const arena = document.getElementById('gameArena');
+      const gun = document.getElementById('gameGun');
+      if (!arena || arena.dataset.bound) return;
+      arena.dataset.bound = '1';
+
+      arena.addEventListener('mousemove', e => {
+        const rect = arena.getBoundingClientRect();
+        const pivotX = rect.left + rect.width / 2;
+        const pivotY = rect.bottom - 14;
+        const dx = e.clientX - pivotX;
+        const dy = e.clientY - pivotY;
+        let angleDeg = Math.atan2(dx, -dy) * (180 / Math.PI);
+        angleDeg = Math.max(-72, Math.min(72, angleDeg));
+        gun.style.transform = `translateX(-50%) rotate(${angleDeg}deg)`;
+      });
+
+      arena.addEventListener('click', e => {
+        if (gameLocked) return;
+        playGunSound();
+        triggerMuzzleFlash();
+      });
+    }
+
+    function speakGameWord3Times(word) {
+      clearTimeout(gameRepeatTimer);
+      stopSpeech();
+      let count = 0;
+      const infoEl = document.getElementById('gameRepeatInfo');
+
+      function speakOnce() {
+        if (count >= 3 || gameLocked || !gameQuestions[gameIdx] || gameQuestions[gameIdx].w !== word) return;
+        count++;
+        if (infoEl) infoEl.textContent = `🔊 발음 ${count} / 3`;
+        speakWord(word, () => {
+          if (count < 3 && !gameLocked) {
+            gameRepeatTimer = setTimeout(speakOnce, 650);
+          }
+        });
+      }
+      speakOnce();
+    }
+
+    function replayGameWord3x() {
+      if (gameLocked || !gameQuestions[gameIdx]) return;
+      speakGameWord3Times(gameQuestions[gameIdx].w);
+    }
+
+    function clearGameTargets() {
+      gameTargets.forEach(t => t.el.remove());
+      gameTargets = [];
+      if (gameAnimId) cancelAnimationFrame(gameAnimId);
+    }
+
+    function getTopMeaning(meaningStr) {
+      if (!meaningStr) return '';
+      return meaningStr.split(/[;,]/)[0].trim();
+    }
+
+    function showGameQuestion() {
+      clearGameTargets();
+      gameLocked = false;
+
+      const q = gameQuestions[gameIdx];
+      const tierLabel = currentGameTierId === 'all'
+        ? '전체'
+        : `${TIERS[currentGameTierId].name} (${TIERS[currentGameTierId].range})`;
+      document.getElementById('gameProgress').textContent = `[${tierLabel}] 문제 ${gameIdx + 1} / ${gameQuestions.length}`;
+      document.getElementById('gameScore').textContent = `명중 ${gameScore} · 오답 ${gameWrong}`;
+      document.getElementById('gameFeedback').textContent = '발음을 듣고 맞는 단어를 클릭해 사격하세요!';
+
+      // 정답 1개 + 오답 3개 (선택한 구간 우선)
+      let distractorPool = (currentGameTierId === 'all')
+        ? WORD_BANK.filter(w => !w.e && w.w !== q.w)
+        : WORD_BANK.filter(w => !w.e && w.w !== q.w && w.d >= TIERS[currentGameTierId].dayStart && w.d <= TIERS[currentGameTierId].dayEnd);
+      if (distractorPool.length < 3) {
+        distractorPool = WORD_BANK.filter(w => !w.e && w.w !== q.w);
+      }
+      const distractors = shuffle(distractorPool).slice(0, 3);
+      const options = shuffle([q, ...distractors]);
+
+      const arena = document.getElementById('gameArena');
+      const aw = arena.clientWidth || 800;
+      const ah = arena.clientHeight || 430;
+
+      // 타겟 초기 배치 (겹치지 않게 상단~중단 4구역에 분산)
+      const slotW = (aw - 160) / options.length;
+      options.forEach((item, idx) => {
+        const el = document.createElement('div');
+        el.className = 'game-target';
+        const wordEl = document.createElement('div');
+        wordEl.className = 'game-target-word';
+        wordEl.textContent = item.w;
+        const meaningEl = document.createElement('div');
+        meaningEl.className = 'game-target-meaning';
+        meaningEl.textContent = getTopMeaning(item.m);
+        el.appendChild(wordEl);
+        el.appendChild(meaningEl);
+        const startX = Math.max(20, Math.min(aw - 180, 40 + idx * slotW + (Math.random() * 20 - 10)));
+        const startY = 65 + Math.random() * (ah - 210);
+        // 빠르지 않게 천천히 움직이는 속도
+        const speed = 0.45 + Math.random() * 0.35;
+        const angle = Math.random() * Math.PI * 2;
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed;
+
+        el.style.left = startX + 'px';
+        el.style.top = startY + 'px';
+
+        const targetObj = { el, x: startX, y: startY, vx, vy, word: item.w, isCorrect: item.w === q.w };
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          handleGameShoot(targetObj, q);
+        });
+
+        arena.appendChild(el);
+        gameTargets.push(targetObj);
+      });
+
+      animateGameTargets();
+      speakGameWord3Times(q.w);
+      startGameTimer(q);
+    }
+
+    function startGameTimer(q) {
+      clearInterval(gameTimerInterval);
+      gameTimeLeftMs = GAME_QUESTION_MS;
+      const timerBar = document.getElementById('gameTimerBar');
+      const timerText = document.getElementById('gameTimerText');
+      if (timerBar) {
+        timerBar.classList.remove('danger');
+        timerBar.style.width = '100%';
+      }
+      if (timerText) timerText.textContent = '5.0초';
+
+      const startedAt = Date.now();
+      gameTimerInterval = setInterval(() => {
+        if (gameLocked) {
+          clearInterval(gameTimerInterval);
+          return;
+        }
+        const elapsed = Date.now() - startedAt;
+        gameTimeLeftMs = Math.max(0, GAME_QUESTION_MS - elapsed);
+        const pct = (gameTimeLeftMs / GAME_QUESTION_MS) * 100;
+        if (timerBar) {
+          timerBar.style.width = pct + '%';
+          if (gameTimeLeftMs <= 1500) timerBar.classList.add('danger');
+        }
+        if (timerText) timerText.textContent = (gameTimeLeftMs / 1000).toFixed(1) + '초';
+
+        if (gameTimeLeftMs <= 0) {
+          clearInterval(gameTimerInterval);
+          handleGameTimeout(q);
+        }
+      }, 80);
+    }
+
+    function handleGameTimeout(q) {
+      if (gameLocked) return;
+      gameLocked = true;
+      clearTimeout(gameRepeatTimer);
+      stopSpeech();
+      gameWrong++;
+      playHitSound(false);
+      const correctT = gameTargets.find(t => t.isCorrect);
+      if (correctT) correctT.el.classList.add('hit-correct');
+      const fb = document.getElementById('gameFeedback');
+      if (fb) fb.textContent = `시간 초과! 정답은 [${q.w}]`;
+      document.getElementById('gameScore').textContent = `명중 ${gameScore} · 오답 ${gameWrong}`;
+
+      setTimeout(() => {
+        gameIdx++;
+        if (gameIdx >= gameQuestions.length) {
+          finishWordGame();
+        } else {
+          showGameQuestion();
+        }
+      }, 950);
+    }
+
+    function animateGameTargets() {
+      const arena = document.getElementById('gameArena');
+      const aw = arena.clientWidth || 800;
+      const ah = arena.clientHeight || 430;
+
+      gameTargets.forEach(t => {
+        const w = t.el.offsetWidth || 120;
+        const h = t.el.offsetHeight || 44;
+        t.x += t.vx;
+        t.y += t.vy;
+
+        if (t.x <= 10) { t.x = 10; t.vx = Math.abs(t.vx); }
+        if (t.x + w >= aw - 10) { t.x = aw - 10 - w; t.vx = -Math.abs(t.vx); }
+        if (t.y <= 52) { t.y = 52; t.vy = Math.abs(t.vy); }
+        // 하단 총구 영역 침범 방지
+        if (t.y + h >= ah - 115) { t.y = ah - 115 - h; t.vy = -Math.abs(t.vy); }
+
+        t.el.style.left = t.x + 'px';
+        t.el.style.top = t.y + 'px';
+      });
+
+      if (!gameLocked) {
+        gameAnimId = requestAnimationFrame(animateGameTargets);
+      }
+    }
+
+    function handleGameShoot(targetObj, q) {
+      if (gameLocked) return;
+      gameLocked = true;
+      clearTimeout(gameRepeatTimer);
+      clearInterval(gameTimerInterval);
+      stopSpeech();
+      playGunSound();
+      triggerMuzzleFlash();
+
+      const fb = document.getElementById('gameFeedback');
+      if (targetObj.isCorrect) {
+        gameScore++;
+        targetObj.el.classList.add('hit-correct');
+        playHitSound(true);
+        const themeId = currentGameTheme ? currentGameTheme.id : 'mountain';
+        if (themeId === 'battlefield') {
+          playAdvanceVoiceSound();
+        } else if (themeId === 'space') {
+          playAlienHonoluluSound();
+        }
+        fb.textContent = `명중! 🎯 ${q.w} (${getTopMeaning(q.m)})`;
+      } else {
+        gameWrong++;
+        targetObj.el.classList.add('hit-wrong');
+        playHitSound(false);
+        const correctT = gameTargets.find(t => t.isCorrect);
+        if (correctT) correctT.el.classList.add('hit-correct');
+        fb.textContent = `빗나감! 정답은 [${q.w}]`;
+      }
+
+      document.getElementById('gameScore').textContent = `명중 ${gameScore} · 오답 ${gameWrong}`;
+
+      setTimeout(() => {
+        gameIdx++;
+        if (gameIdx >= gameQuestions.length) {
+          finishWordGame();
+        } else {
+          showGameQuestion();
+        }
+      }, 950);
+    }
+
+    function finishWordGame() {
+      clearGameTargets();
+      clearInterval(gameTimerInterval);
+      stopSpeech();
+      document.getElementById('gameTimerWrap').classList.add('hidden');
+      document.getElementById('gameArena').classList.add('hidden');
+      document.getElementById('gameResultBox').classList.remove('hidden');
+
+      const totalGameQ = gameQuestions.length;
+      let rank = '이등병';
+      let icon = '🪖';
+      let desc = '조금 더 훈련하면 진급할 수 있습니다! 다시 도전해 보세요.';
+      if (gameScore === totalGameQ && totalGameQ > 0) {
+        rank = '스나이퍼';
+        icon = '🏆🎯';
+        desc = `완벽합니다! ${totalGameQ}문제 전탄 명중, 전설의 스나이퍼 등급입니다!`;
+      } else if (gameScore >= Math.ceil(totalGameQ / 2)) {
+        rank = '병장';
+        icon = '🎖️';
+        desc = '훌륭한 사격 실력입니다! 스나이퍼 등급까지 도전해 보세요!';
+      }
+
+      document.getElementById('gameRankIcon').textContent = icon;
+      document.getElementById('gameRankTitle').textContent = rank;
+      document.getElementById('gameRankScore').textContent = `${gameScore} / ${totalGameQ} 명중 (오답 ${gameWrong}개)`;
+      document.getElementById('gameRankDesc').textContent = desc;
     }
 
     init();
