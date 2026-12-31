@@ -650,7 +650,7 @@
   <div class="container">
     <div class="header-title">
       <h1>영어종결센터 능률VOCA 어원편 5단계 승급 테스트</h1>
-      <p>문항당 10초 · 자동 발음 듣기(단축키 R/Space) · 레벨 테스트 3개 오답 시 즉시 탈락 · 자유 Day TEST</p>
+      <p>문항당 10초 · 자동 발음 듣기(단축키 R/Space) · 레벨 테스트 5개 오답까지 허용(6개 오답 시 탈락) · 자유 Day TEST</p>
     </div>
 
     <!-- 시작/대시보드 카드 -->
@@ -663,7 +663,7 @@
       <div class="tier-grid" id="tierGrid"></div>
 
       <div class="actions-row" id="startActions" style="margin-top:20px;">
-        <button class="btn-gold" id="startExamBtn" onclick="startExam()" disabled>승급 시험 시작 (최대 100문항 · 3오답 즉시 탈락)</button>
+        <button class="btn-gold" id="startExamBtn" onclick="startExam()" disabled>승급 시험 시작 (최대 100문항 · 6오답 시 탈락)</button>
         <button class="btn-ghost" onclick="resetStudentData()">현재 학생 기록 초기화</button>
         <button class="btn-ghost" onclick="exportAllData()">기록 백업(JSON)</button>
         <button class="btn-ghost" onclick="document.getElementById('importFileInput').click()">기록 복원</button>
@@ -690,7 +690,7 @@
     <div class="card hidden" id="quizCard">
       <div class="quiz-top">
         <span id="quizProgress">문제 1 / 100</span>
-        <span id="quizScore">정답 0 · <span class="wrong-pill">오답 0 / 3</span></span>
+        <span id="quizScore">정답 0 · <span class="wrong-pill">오답 0 / 6</span></span>
         <span id="quizTierLabel">단계: 노예</span>
       </div>
 
@@ -883,7 +883,7 @@
     let qIndex = 0;
     let correctCount = 0;
     let wrongCount = 0;
-    const MAX_WRONG_TIER = 3; // 레벨 테스트 3개 틀리면 탈락
+    const MAX_WRONG_TIER = 6; // 레벨 테스트 5개 오답까지 허용, 6개 오답 시 즉시 탈락
     let wrongList = [];
     let timerInterval = null;
     let timeLeftMs = 10000;
@@ -1032,7 +1032,7 @@
     function updateStartBtnText() {
       const btn = document.getElementById("startExamBtn");
       if (currentTierId >= 5) {
-        btn.textContent = "종결자 유지 테스트 시작 (100문항 · 3오답 탈락)";
+        btn.textContent = "종결자 유지 테스트 시작 (100문항 · 6오답 탈락)";
       } else {
         const nextName = TIERS[currentTierId + 1].name;
         btn.textContent = `${TIERS[currentTierId].name} → ${nextName} 승급 시험 시작`;
@@ -1135,8 +1135,9 @@
       }
       quizMode = "day";
       quizDayLabel = `Day ${ds} ~ ${de}`;
-      quizQuestions = shuffle(pool);
-      beginQuiz(`Day TEST (${quizDayLabel} · 총 ${quizQuestions.length}문항)`);
+      quizQuestions = shuffle(pool).slice(0, 100);
+      const dayLabelNote = pool.length > 100 ? `총 ${pool.length}개 중 랜덤 100문항` : `총 ${quizQuestions.length}문항`;
+      beginQuiz(`Day TEST (${quizDayLabel} · ${dayLabelNote})`);
     }
 
     function startExtraDayTest() {
@@ -1266,7 +1267,7 @@
     }
 
     function proceedAfterAnswer() {
-      // 레벨 테스트에서 3개 틀리면 즉시 탈락
+      // 레벨 테스트에서 6개 틀리면 즉시 탈락 (5개까지 허용)
       if (quizMode === "tier" && wrongCount >= MAX_WRONG_TIER) {
         lastEliminated = true;
         document.getElementById("quizScore").innerHTML = `정답 ${correctCount} · <span class="wrong-pill">오답 ${wrongCount} / ${MAX_WRONG_TIER} (탈락)</span>`;
@@ -1408,7 +1409,7 @@
 날짜: ${today}
 학생: ${currentStudent}
 구분: ${modeText}
-점수: ${correctCount} / ${quizMode === "tier" && lastEliminated ? (qIndex + 1) + " (3오답 탈락)" : quizQuestions.length}
+점수: ${correctCount} / ${quizMode === "tier" && lastEliminated ? (qIndex + 1) + " (6오답 탈락)" : quizQuestions.length}
 오답(${wrongList.length}): ${wrongSummary}`;
 
       navigator.clipboard.writeText(text).then(() => {
